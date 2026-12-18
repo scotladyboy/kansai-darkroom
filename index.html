@@ -3,164 +3,233 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#162638" />
+  <meta name="theme-color" content="#0b5d44" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>旅拍輕暗房｜Kansai Darkroom</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>旅拍輕暗房｜QuickSnap Darkroom</title>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" href="./icons/icon192.png" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <div class="shell">
-    <!-- Top Slim Header (TPS-L2 Matte Cobalt + Warm Silver Strip) -->
-    <header class="topbar">
-      <div class="brand-badge">
-        <span class="silver-tag">KD-80</span>
-        <div class="brand-meta">
-          <div class="brand-title">旅拍輕暗房</div>
-          <div class="brand-sub" id="statusSub">OFFLINE · 雙軌省記憶體模式</div>
+  <div class="camera-shell">
+    <!-- 機頂狀態列：富士即可拍視覺邏輯 -->
+    <header class="top-plate">
+      <div class="top-left">
+        <div class="counter-box" title="模擬底片張數">
+          <span class="counter-label">EXP</span>
+          <span id="frameCounter" class="counter-num">27</span>
+        </div>
+        <div class="film-readout">
+          <span id="activeFilmCode" class="film-code">QS 400</span>
+          <span id="activeFilmSub" class="film-sub">写ルンです日常</span>
         </div>
       </div>
+
       <div class="top-actions">
-        <button id="btnZebra" class="chip-btn" type="button" title="直方圖與過曝斑馬紋">HIST</button>
-        <label class="file-btn" for="fileInput" title="選擇照片">選圖</label>
-        <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/*" hidden />
-        <button id="btnExport" class="export-btn" type="button" disabled>存檔</button>
+        <label class="hw-btn" for="fileInput" title="載入照片">
+          <span>裝片</span>
+        </label>
+        <input id="fileInput" type="file" accept="image/*" hidden />
+
+        <button id="tipsToggleBtn" class="hw-btn flash-btn" type="button" aria-expanded="false" title="開啟底片盒拍攝小抄">
+          <span class="flash-lamp" aria-hidden="true"></span>
+          <span>小抄</span>
+        </button>
+
+        <button id="exportBtn" class="hw-btn shutter-btn" type="button" disabled title="沖印輸出照片">
+          <span>出片</span>
+        </button>
       </div>
     </header>
 
-    <!-- Top 54%: Clean Viewfinder Area -->
-    <main class="viewfinder" id="viewfinder">
-      <div class="empty-stage" id="emptyStage">
-        <div class="empty-card">
-          <div class="empty-stripes"><span></span><span></span><span></span></div>
-          <div class="empty-title">KANSAI DARKROOM v1.0</div>
-          <p class="empty-desc">純本機離線暗房 · 支援舊機省記憶體雙軌渲染<br/>點選下方載入旅拍原圖，長按畫面即時對比原圖</p>
-          <label class="big-pick-btn" for="fileInput">開啟手機相簿選取照片</label>
-        </div>
+    <!-- 經典富士綠飾條 -->
+    <div class="fuji-stripe" aria-hidden="true">
+      <span class="stripe-brand">SIMPLE DARKROOM 400</span>
+      <span class="stripe-spec">OFFLINE / 35MM</span>
+    </div>
+
+    <!-- 中央取景／相紙台 -->
+    <main class="stage-area" id="stageArea">
+      <div id="emptyState" class="viewfinder-empty" role="button" tabindex="0">
+        <div class="vf-bracket tl"></div>
+        <div class="vf-bracket tr"></div>
+        <div class="vf-bracket bl"></div>
+        <div class="vf-bracket br"></div>
+        <div class="vf-cross">+</div>
+        <p class="vf-title">裝入相片開始沖印</p>
+        <p class="vf-desc">純本機離線運算・不壓縮原檔・長按畫面可看原圖</p>
+        <span class="vf-cta">點此選擇相片</span>
       </div>
 
-      <div class="canvas-stage" id="canvasStage" hidden>
+      <div id="canvasWrap" class="canvas-wrap hidden">
         <canvas id="previewCanvas"></canvas>
-        <div class="compare-pill" id="comparePill" hidden>原圖 BEFORE</div>
-        <div class="hud-overlay" id="hudOverlay" hidden>
-          <canvas id="histCanvas" width="128" height="44"></canvas>
-          <div class="hud-stats" id="hudStats">R-CLIP 0% · HI 0%</div>
-        </div>
+        <div id="compareBadge" class="compare-badge hidden">ORIGINAL</div>
+        <div id="compareHint" class="compare-hint">長按對照原圖</div>
       </div>
     </main>
 
-    <!-- Bottom 46%: Glove-Friendly Thumb Control Dock -->
-    <section class="dock">
-      <div class="panel-scroll">
-        <!-- TAB 1: FILTERS -->
-        <div class="tab-panel" id="panel-filter">
-          <div class="quick-bar">
-            <button id="btnApplyLast" class="mini-pill" type="button">套用上一張配方</button>
-            <button id="btnResetAll" class="mini-pill" type="button">重設原圖</button>
-            <select id="selExportSize" class="mini-select" title="匯出長邊上限">
-              <option value="1600" selected>輸出 1600px (舊機最穩)</option>
-              <option value="2048">輸出 2048px (高解析)</option>
-            </select>
-          </div>
-          <div class="preset-grid" id="presetGrid"></div>
-          <div class="slider-row compact">
-            <div class="slider-head"><span>濾鏡強度</span><strong id="valStrength">85%</strong></div>
-            <input id="rngStrength" type="range" min="0" max="100" value="85" />
+    <!-- 底部機身操作區 -->
+    <section class="control-deck">
+      <!-- 模式切換列 -->
+      <nav class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-panel="film" role="tab" aria-selected="true">底片捲</button>
+        <button class="mode-tab" data-panel="adjust" role="tab" aria-selected="false">暗房微調</button>
+        <button class="mode-tab" data-panel="frame" role="tab" aria-selected="false">相紙與日期</button>
+      </nav>
+
+      <!-- 面板 1：底片捲 + 即可拍齒紋過片撥輪 -->
+      <div id="panel-film" class="deck-panel active">
+        <div class="quick-bar">
+          <button id="autoBtn" class="pill-btn" type="button">
+            <span class="dot"></span>一鍵自動校正
+          </button>
+          <div class="inline-slider">
+            <label for="intensitySlider">濾鏡濃度</label>
+            <input id="intensitySlider" type="range" min="0" max="100" value="88" />
+            <span id="intensityVal" class="mono-val">88%</span>
           </div>
         </div>
 
-        <!-- TAB 2: TUNE -->
-        <div class="tab-panel" id="panel-tune" hidden>
-          <div class="quick-bar">
-            <button id="btnDeBlue" class="mini-pill accent" type="button">一鍵去雪地藍偏</button>
-            <button id="btnDateStamp" class="mini-pill" type="button">復古日期章：關</button>
-            <button id="btnHalation" class="mini-pill" type="button">夜間紅暈：自動</button>
+        <div class="winder-housing">
+          <div class="winder-teeth top" aria-hidden="true"></div>
+          <div id="filmWheel" class="film-wheel" role="listbox" aria-label="底片選擇撥輪">
+            <!-- JS 動態填入七捲底片 -->
           </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>曝光補償 (EV)</span><strong id="valExposure">0.0</strong></div>
-            <input id="rngExposure" type="range" min="-15" max="15" value="0" />
+          <div class="winder-teeth bottom" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- 面板 2：暗房微調 -->
+      <div id="panel-adjust" class="deck-panel">
+        <div class="panel-header-row">
+          <div class="crop-group" role="group" aria-label="裁切比例">
+            <button class="chip-btn active" data-crop="orig" type="button">原圖</button>
+            <button class="chip-btn" data-crop="3:2" type="button">3:2</button>
+            <button class="chip-btn" data-crop="4:5" type="button">4:5</button>
+            <button class="chip-btn" data-crop="1:1" type="button">1:1</button>
           </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>陰天去霧 / 反差</span><strong id="valDehaze">0</strong></div>
-            <input id="rngDehaze" type="range" min="-30" max="40" value="0" />
-          </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>冷暖色溫 (藍 ⇄ 暖)</span><strong id="valTemp">0</strong></div>
-            <input id="rngTemp" type="range" min="-35" max="35" value="0" />
-          </div>
-          <div class="slider-row">
-            <div class="slider-head"><span>單色底片顆粒 (化彩噪為肌理)</span><strong id="valGrain">18</strong></div>
-            <input id="rngGrain" type="range" min="0" max="60" value="18" />
-          </div>
+          <button id="resetAdjustBtn" class="text-btn" type="button">重設參數</button>
         </div>
 
-        <!-- TAB 3: LAYOUT -->
-        <div class="tab-panel" id="panel-layout" hidden>
-          <div class="chip-strip" id="layoutStrip"></div>
-          <div class="ratio-row">
-            <span class="field-lbl">輸出畫幅</span>
-            <div class="ratio-chips" id="ratioChips"></div>
+        <div class="sliders-scroll">
+          <div class="slider-row">
+            <label for="slExposure">曝光</label>
+            <input id="slExposure" type="range" min="-100" max="100" value="0" />
+            <span id="valExposure" class="mono-val">0</span>
           </div>
-          <div class="palette-row" id="paletteRow">
-            <span class="field-lbl">主色自動吸取</span>
-            <div class="swatches" id="swatchList"></div>
+          <div class="slider-row">
+            <label for="slHighlights">高光拉回</label>
+            <input id="slHighlights" type="range" min="-100" max="100" value="0" />
+            <span id="valHighlights" class="mono-val">0</span>
           </div>
-          <div class="form-grid">
-            <label class="field-box">
-              <span>主標題 / 景點名</span>
-              <input id="inpTitle" type="text" value="舞鶴冬港" maxlength="28" />
-            </label>
-            <label class="field-box">
-              <span>副標 / 車站區間 / 曲目</span>
-              <input id="inpSub" type="text" value="西舞鶴 → 天橋立" maxlength="36" />
-            </label>
-            <label class="field-box">
-              <span>日期 / 氣溫 / 備註</span>
-              <input id="inpDate" type="text" value="2027.01.15 · 3°C" maxlength="28" />
-            </label>
-            <label class="field-box">
-              <span>印章漢字 / 底片代號</span>
-              <input id="inpStamp" type="text" value="舞" maxlength="14" />
-            </label>
+          <div class="slider-row">
+            <label for="slShadows">陰影提亮</label>
+            <input id="slShadows" type="range" min="-100" max="100" value="0" />
+            <span id="valShadows" class="mono-val">0</span>
           </div>
-          <div class="exif-line" id="exifLine">EXIF：尚未讀取照片（可留空自動套用底片代號）</div>
-        </div>
-
-        <!-- TAB 4: GEMINI PRO RELAY -->
-        <div class="tab-panel" id="panel-ai" hidden>
-          <div class="ai-note">黃金接力順序：先送 Gemini Pro 清路人／除反光，再回本機套底片與壓印銳利文字（零額外 API 費用）</div>
-          <div class="ai-group">
-            <div class="ai-lbl">畫面救援（建議每輪單選 1 項避免飄移）</div>
-            <div class="ai-chips" id="aiFixChips"></div>
+          <div class="slider-row">
+            <label for="slTemp">色溫</label>
+            <input id="slTemp" type="range" min="-100" max="100" value="0" />
+            <span id="valTemp" class="mono-val">0</span>
           </div>
-          <div class="ai-group">
-            <div class="ai-lbl">風格轉繪（選填）</div>
-            <div class="ai-chips" id="aiStyleChips"></div>
+          <div class="slider-row">
+            <label for="slTint">色調</label>
+            <input id="slTint" type="range" min="-100" max="100" value="0" />
+            <span id="valTint" class="mono-val">0</span>
           </div>
-          <div class="ai-group">
-            <div class="ai-lbl">防變形結構鎖定（預設保護古寺建築與日文招牌）</div>
-            <div class="ai-chips" id="aiGuardChips"></div>
+          <div class="slider-row">
+            <label for="slClarity">去霧對比</label>
+            <input id="slClarity" type="range" min="-50" max="100" value="0" />
+            <span id="valClarity" class="mono-val">0</span>
           </div>
-          <textarea id="aiPromptOut" class="ai-prompt" rows="3" readonly></textarea>
-          <div class="ai-actions">
-            <button id="btnCopyPrompt" class="ai-btn secondary" type="button">複製提示詞</button>
-            <button id="btnShareGemini" class="ai-btn primary" type="button">複製並分享照片給 Gemini</button>
+          <div class="slider-row">
+            <label for="slGrain">底片顆粒</label>
+            <input id="slGrain" type="range" min="0" max="100" value="18" />
+            <span id="valGrain" class="mono-val">18</span>
+          </div>
+          <div class="slider-row">
+            <label for="slMist">黑柔焦</label>
+            <input id="slMist" type="range" min="0" max="100" value="0" />
+            <span id="valMist" class="mono-val">0</span>
+          </div>
+          <div class="slider-row">
+            <label for="slStraighten">水平校正</label>
+            <input id="slStraighten" type="range" min="-50" max="50" value="0" />
+            <span id="valStraighten" class="mono-val">0.0°</span>
           </div>
         </div>
       </div>
 
-      <!-- Bottom Navigation Tabs (48px+ tall for winter gloves) -->
-      <nav class="tabbar" role="tablist">
-        <button class="tab-btn is-active" data-tab="filter" type="button">底片濾鏡</button>
-        <button class="tab-btn" data-tab="tune" type="button">暗房微調</button>
-        <button class="tab-btn" data-tab="layout" type="button">跨界排版</button>
-        <button class="tab-btn" data-tab="ai" type="button">AI 接力</button>
-      </nav>
+      <!-- 面板 3：相紙與石英日期章 -->
+      <div id="panel-frame" class="deck-panel">
+        <div class="frame-style-row" role="group" aria-label="相紙樣式">
+          <button class="frame-opt active" data-frame="none" type="button">純圖無框</button>
+          <button class="frame-opt" data-frame="paper" type="button">相紙留白</button>
+          <button class="frame-opt" data-frame="film35" type="button">35mm 黑邊</button>
+        </div>
+
+        <div class="stamp-controls">
+          <label class="toggle-line">
+            <input id="dateStampToggle" type="checkbox" checked />
+            <span>90s 石英日期章（暗橘微光）</span>
+          </label>
+          <div class="input-inline">
+            <label for="dateStampInput">日期</label>
+            <input id="dateStampInput" type="text" maxlength="12" value="'26 12 18" placeholder="'26 12 18" />
+          </div>
+
+          <div id="paperCaptionBlock" class="caption-block hidden">
+            <label class="toggle-line">
+              <input id="paperMetaToggle" type="checkbox" checked />
+              <span>相紙底緣極簡刻印</span>
+            </label>
+            <div class="input-inline">
+              <label for="paperNoteInput">備註</label>
+              <input id="paperNoteInput" type="text" maxlength="24" value="" placeholder="留空只印底片型號與日期" />
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </div>
 
-  <div class="toast" id="toast" hidden></div>
+  <!-- 底片盒背面拍攝小抄（抽屜式卡片） -->
+  <aside id="tipsSheet" class="tips-sheet hidden" aria-hidden="true">
+    <div class="tips-backdrop" id="tipsBackdrop"></div>
+    <div class="tips-card">
+      <div class="tips-head">
+        <div>
+          <span class="tips-kicker">FILM BOX BACK / 拍攝小抄</span>
+          <h2 id="tipsFilmTitle">QuickSnap 400｜写ルンです日常</h2>
+        </div>
+        <button id="tipsCloseBtn" class="hw-btn small" type="button">收起</button>
+      </div>
+
+      <div class="tips-section">
+        <h3>目前底片建議拍法</h3>
+        <ul id="filmTipsList" class="tips-list"></ul>
+      </div>
+
+      <div class="tips-divider"></div>
+
+      <div class="tips-section">
+        <h3>四種現場速查卡（原生相機拍前瞄三秒）</h3>
+        <div class="scene-tabs" id="sceneTabs">
+          <button class="scene-tab active" data-scene="overcast" type="button">陰天街景</button>
+          <button class="scene-tab" data-scene="night" type="button">夜間招牌</button>
+          <button class="scene-tab" data-scene="table" type="button">室內餐桌</button>
+          <button class="scene-tab" data-scene="portrait" type="button">人物與大景</button>
+        </div>
+        <ul id="sceneTipsList" class="tips-list compact"></ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 輕量狀態提示 -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
   <script src="./app.js"></script>
 </body>
 </html>
