@@ -386,18 +386,25 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 7px;
 }
 
 .cat-pills {
   display: flex;
   gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cat-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .cat-pill {
+  flex: 0 0 auto;
   height: 26px;
-  padding: 0 9px;
+  padding: 0 8px;
   border-radius: 3px;
   border: 1px solid #323734;
   background: #171a18;
@@ -405,6 +412,7 @@ body::before {
   font-size: 11px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .cat-pill.active {
@@ -418,7 +426,7 @@ body::before {
   align-items: center;
   gap: 5px;
   height: 26px;
-  padding: 0 9px;
+  padding: 0 8px;
   border-radius: 3px;
   border: 1px solid var(--plastic-border);
   background: #181b19;
@@ -499,7 +507,7 @@ body::before {
 .film-chip {
   flex: 0 0 auto;
   scroll-snap-align: center;
-  width: 122px;
+  width: 124px;
   padding: 7px 9px;
   background: #232725;
   border: 1px solid #353b38;
@@ -558,6 +566,11 @@ body::before {
 .fc-tag.art {
   background: rgba(217, 83, 47, 0.2);
   color: #f0a489;
+}
+
+.fc-tag.loc {
+  background: rgba(68, 156, 132, 0.24);
+  color: #9ad8c6;
 }
 
 .film-chip .fc-name {
@@ -659,9 +672,7 @@ input[type="range"]::-webkit-slider-thumb {
   cursor: pointer;
 }
 
-/* =========================================================
-   面板 3：釘選相紙列 + 獨立三子分頁（絕不互相遮擋）
-   ========================================================= */
+/* 面板 3：釘選相紙列 + 獨立三子分頁 */
 .frame-pinned-bar {
   padding-bottom: 8px;
   border-bottom: 1px solid #2e3330;
@@ -730,7 +741,7 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .frame-subbody {
-  min-height: 76px;
+  min-height: 78px;
   padding-top: 2px;
 }
 
@@ -796,6 +807,45 @@ input[type="range"]::-webkit-slider-thumb {
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px dashed #313633;
+}
+
+.style-extra-row.compact-top {
+  margin-top: 6px;
+  padding-top: 6px;
+}
+
+.style-extra-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.collage-pick-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-hw-btn {
+  flex: 0 0 auto;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 3px;
+  border: 1px solid #1f8666;
+  background: var(--fuji-green);
+  color: #f4f1e8;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.collage-status {
+  flex: 1 1 auto;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .extra-label {

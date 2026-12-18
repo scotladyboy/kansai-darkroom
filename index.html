@@ -28,10 +28,11 @@
       </div>
 
       <div class="top-actions">
-        <label class="hw-btn" for="fileInput" title="載入照片">
+        <label class="hw-btn" for="fileInput" title="載入主照片">
           <span>裝片</span>
         </label>
         <input id="fileInput" type="file" accept="image/*" hidden />
+        <input id="collageFilesInput" type="file" accept="image/*" multiple hidden />
 
         <button id="tipsToggleBtn" class="hw-btn flash-btn" type="button" aria-expanded="false" title="開啟底片盒拍攝小抄">
           <span class="flash-lamp" aria-hidden="true"></span>
@@ -47,7 +48,7 @@
     <!-- 富士綠機身飾條 -->
     <div class="fuji-stripe" aria-hidden="true">
       <span class="stripe-brand">SIMPLE DARKROOM 400</span>
-      <span class="stripe-spec">FILM &amp; ARTIST / 35MM</span>
+      <span class="stripe-spec">DAILY · LOCAL · ARTIST</span>
     </div>
 
     <!-- 中央取景／相紙台 -->
@@ -59,7 +60,7 @@
         <div class="vf-bracket br"></div>
         <div class="vf-cross">+</div>
         <p class="vf-title">裝入相片開始沖印</p>
-        <p class="vf-desc">純本機離線運算・日常底片與攝影師風格・長按畫面可看原圖</p>
+        <p class="vf-desc">純本機離線運算・日常底片、地區感性與攝影師風格・長按看原圖</p>
         <span class="vf-cta">點此選擇相片</span>
       </div>
 
@@ -78,13 +79,14 @@
         <button class="mode-tab" data-panel="frame" role="tab" aria-selected="false">相紙與字體</button>
       </nav>
 
-      <!-- 面板 1：底片捲 -->
+      <!-- 面板 1：底片捲（日常 7 + 地區感性 5 + 攝影師 5 = 17 捲） -->
       <div id="panel-film" class="deck-panel active">
         <div class="film-toolbar">
           <div class="cat-pills" role="group" aria-label="濾鏡分類">
             <button class="cat-pill active" data-cat="all" type="button">全部</button>
-            <button class="cat-pill" data-cat="daily" type="button">日常底片</button>
-            <button class="cat-pill" data-cat="artist" type="button">攝影師藝術</button>
+            <button class="cat-pill" data-cat="daily" type="button">日常</button>
+            <button class="cat-pill" data-cat="regional" type="button">地區感性</button>
+            <button class="cat-pill" data-cat="artist" type="button">攝影師</button>
           </div>
           <button id="autoBtn" class="pill-btn" type="button">
             <span class="dot"></span>自動校正
@@ -165,9 +167,8 @@
         </div>
       </div>
 
-      <!-- 面板 3：相紙與字體（相紙列永久釘選在最上方，絕不被遮住） -->
+      <!-- 面板 3：相紙與字體（相紙列永久釘選在最上方） -->
       <div id="panel-frame" class="deck-panel">
-        <!-- 釘選區 1：六款相紙版型，隨時一鍵切換與回復純圖 -->
         <div class="frame-pinned-bar">
           <div class="frame-style-scroll" id="frameStyleScroll" role="group" aria-label="相紙版型">
             <button class="frame-opt active" data-frame="none" type="button">純圖無框</button>
@@ -175,11 +176,11 @@
             <button class="frame-opt" data-frame="film35" type="button">35mm 黑邊</button>
             <button class="frame-opt" data-frame="album" type="button">黑膠唱片</button>
             <button class="frame-opt" data-frame="lyric" type="button">歌詞明信片</button>
+            <button class="frame-opt" data-frame="collage" type="button">拼貼印樣</button>
             <button class="frame-opt" data-frame="ticket" type="button">登機證票根</button>
           </div>
         </div>
 
-        <!-- 釘選區 2：三顆子分頁（字體樣式 / 加印文字 / 石英日期），互不推擠 -->
         <div class="frame-subnav">
           <div class="subtab-group" role="tablist" aria-label="相紙細項">
             <button id="subtabFont" class="subtab-btn active" data-sub="font" type="button">字體與樣式</button>
@@ -189,11 +190,10 @@
           <button id="frameQuickResetBtn" class="text-btn" type="button">回復純圖</button>
         </div>
 
-        <!-- 子內容區（固定緊湊高度，切換乾淨俐落） -->
         <div class="frame-subbody">
           <!-- 子頁 A：字體與版面專屬樣式 -->
           <div id="subpanel-font" class="subpanel active">
-            <div id="fontDisabledHint" class="empty-subhint">目前為「純圖無框」，選上方任一相紙即可切換簡約字體。</div>
+            <div id="fontDisabledHint" class="empty-subhint">目前為「純圖無框」，選上方任一相紙即可切換簡約字體與版式。</div>
 
             <div id="fontActiveArea" class="hidden">
               <div class="font-grid" role="group" aria-label="簡約字體">
@@ -203,7 +203,7 @@
                 <button class="font-opt" data-font="condensed" type="button">窄版印刷</button>
               </div>
 
-              <!-- 依目前相紙顯示對應的樣式開關（只顯示一行，不佔空間） -->
+              <!-- 沖印相紙選項 -->
               <div id="optPaperRow" class="style-extra-row hidden">
                 <label class="toggle-line">
                   <input id="paperMetaToggle" type="checkbox" checked />
@@ -211,6 +211,7 @@
                 </label>
               </div>
 
+              <!-- 黑膠唱片側標選項（無假陰影） -->
               <div id="optAlbumRow" class="style-extra-row hidden">
                 <span class="extra-label">日盤側標</span>
                 <div class="seg-mini" role="group" aria-label="側標色系">
@@ -220,6 +221,7 @@
                 </div>
               </div>
 
+              <!-- 歌詞明信片排向 -->
               <div id="optLyricRow" class="style-extra-row hidden">
                 <span class="extra-label">詩頁排版</span>
                 <div class="seg-mini" role="group" aria-label="明信片排向">
@@ -228,13 +230,39 @@
                 </div>
               </div>
 
+              <!-- 拼貼印樣選項（版式＋多圖選片） -->
+              <div id="optCollageRow" class="style-extra-col hidden">
+                <div class="style-extra-row compact-top">
+                  <span class="extra-label">拼貼格數</span>
+                  <div class="seg-mini" role="group" aria-label="拼貼版型">
+                    <button class="seg-btn active" data-collage="2up" type="button">雙格</button>
+                    <button class="seg-btn" data-collage="3strip" type="button">三格電影</button>
+                    <button class="seg-btn" data-collage="4grid" type="button">四格印樣</button>
+                  </div>
+                </div>
+                <div class="collage-pick-row">
+                  <button id="addCollageBtn" class="mini-hw-btn" type="button">+ 加選拼貼照</button>
+                  <span id="collageCountLabel" class="collage-status">目前 1 張（未補圖會自動帶細節裁切）</span>
+                  <button id="clearCollageBtn" class="text-btn hidden" type="button">清副圖</button>
+                </div>
+              </div>
+
+              <!-- 登機證方向選項（新增橫式登機證） -->
+              <div id="optTicketRow" class="style-extra-row hidden">
+                <span class="extra-label">票根方向</span>
+                <div class="seg-mini" role="group" aria-label="機票票根方向">
+                  <button class="seg-btn active" data-tdir="vert" type="button">直式票根</button>
+                  <button class="seg-btn" data-tdir="horiz" type="button">橫式登機證</button>
+                </div>
+              </div>
+
               <div id="optSimpleHint" class="style-extra-hint hidden">
-                可點上方「加印文字」填入自訂內容，相紙列會一直留在頂部不會跑掉。
+                35mm 暗房黑邊自動帶入底片編號與日期，可切換上方四款字體微調氣質。
               </div>
             </div>
           </div>
 
-          <!-- 子頁 B：加印文字（依目前相紙只顯示需要的那幾欄，附收起鍵盤按鈕） -->
+          <!-- 子頁 B：加印文字 -->
           <div id="subpanel-text" class="subpanel">
             <div id="textDisabledHint" class="empty-subhint">「純圖無框」與「35mm 黑邊」不需手動輸入文字，可直接切換日期章。</div>
 
@@ -247,7 +275,7 @@
               </div>
             </div>
 
-            <!-- 黑膠唱片封套文字（專注專輯／歌名與演出者，與明信片分開） -->
+            <!-- 黑膠唱片封套文字 -->
             <div id="fieldsAlbum" class="fields-group hidden">
               <div class="input-inline">
                 <label for="albumTitleInput">曲名</label>
@@ -261,7 +289,7 @@
               </div>
             </div>
 
-            <!-- 歌詞明信片文字（主角為兩行歌詞＋落款） -->
+            <!-- 歌詞明信片文字 -->
             <div id="fieldsLyric" class="fields-group hidden">
               <div class="input-inline">
                 <label for="lyricBodyInput">歌詞</label>
@@ -276,6 +304,22 @@
                 <div class="input-inline compact">
                   <label for="lyricArtistInput">歌手</label>
                   <input id="lyricArtistInput" type="text" maxlength="18" value="" placeholder="演出者" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 拼貼印樣文字 -->
+            <div id="fieldsCollage" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="collageTitleInput">註記</label>
+                <input id="collageTitleInput" type="text" maxlength="28" value="" placeholder="選填卷名或地點（留空印底片型號）" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+              <div class="style-extra-row compact-top">
+                <span class="extra-label">印樣底紙</span>
+                <div class="seg-mini" role="group" aria-label="拼貼底色">
+                  <button class="seg-btn active" data-cbg="cream" type="button">暖白棉紙</button>
+                  <button class="seg-btn" data-cbg="dark" type="button">暗房炭黑</button>
                 </div>
               </div>
             </div>

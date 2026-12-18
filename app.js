@@ -2,9 +2,10 @@
   'use strict';
 
   // =========================================================
-  // 十二捲底片：7 捲日常流行底片 + 5 捲攝影師藝術風格
+  // 十七捲底片：7 日常底片 + 5 地區感性 + 5 攝影師藝術
   // =========================================================
   const FILMS = [
+    // --- 日常底片 (daily) ---
     {
       id: 'quicksnap400',
       category: 'daily',
@@ -183,6 +184,137 @@
         '略微拉高「去霧對比（+15～+30）」能讓建築石材與陰影質地更立體。'
       ]
     },
+
+    // --- 地區感性 (regional) ---
+    {
+      id: 'taiwansens',
+      category: 'regional',
+      code: 'TW SENS',
+      label: 'TAIWAN SENSIBILITY',
+      name: '台灣感性・潮濕微暖',
+      accent: '#2e826d',
+      defaultGrain: 21,
+      halation: 0.16,
+      pastelBloom: 0.18,
+      coarseGrain: false,
+      vignette: 0.14,
+      grade: {
+        lift: 12, contrast: 0.96, sat: 0.91,
+        rGain: 1.02, gGain: 1.03, bGain: 0.98,
+        shR: -8, shG: 9, shB: 8,
+        hiR: 11, hiG: 6, hiB: -7,
+        mono: false
+      },
+      tips: [
+        '鎖定台灣日常街景元素：騎樓陰影、老舊磁磚、鐵窗花、紅綠燈、斑駁招牌、機車陣與便利商店燈光。',
+        '不必躲開凌亂電線或微陰濕氣，稍微拉一點黑柔焦（10–20）更能帶出南國午後溫熱潮濕的懷舊感。',
+        '構圖放輕鬆，把人物或街角小店當成生活片段，配「拼貼印樣」三格電影模式特別有國片感。'
+      ]
+    },
+    {
+      id: 'kyotowabi',
+      category: 'regional',
+      code: 'KYOTO',
+      label: 'KYOTO MACHIYA / 町家',
+      name: '京都感性・町家侘寂',
+      accent: '#596b56',
+      defaultGrain: 16,
+      halation: 0,
+      pastelBloom: 0.06,
+      coarseGrain: false,
+      vignette: 0.16,
+      grade: {
+        lift: 5, contrast: 1.09, sat: 0.83,
+        rGain: 0.99, gGain: 1.01, bGain: 0.97,
+        shR: -7, shG: 4, shB: 6,
+        hiR: 7, hiG: 4, hiB: -5,
+        mono: false
+      },
+      tips: [
+        '專為深色格柵木造町家、雨後青苔、石板參道與低調暖簾調校，刻意壓低浮躁彩度。',
+        '陰天或清晨沒人時最出片，拍神社鳥居或木窗時微調 -0.3 EV，深木紋層次不會糊成一團。',
+        '搭「細明宋體」與「歌詞明信片」日文書頁直排，很有古都散步隨筆的靜氣。'
+      ]
+    },
+    {
+      id: 'hokkaidosnow',
+      category: 'regional',
+      code: 'NORTH',
+      label: 'HOKKAIDO WINTER / 北國',
+      name: '北國感性・雪藍清冷',
+      accent: '#5b8ea8',
+      defaultGrain: 12,
+      halation: 0,
+      pastelBloom: 0.14,
+      coarseGrain: false,
+      vignette: 0.06,
+      grade: {
+        lift: 13, contrast: 1.04, sat: 0.87,
+        rGain: 0.96, gGain: 1.01, bGain: 1.09,
+        shR: -11, shG: 3, shB: 16,
+        hiR: 2, hiG: 4, hiB: 9,
+        deYellow: 0.22,
+        mono: false
+      },
+      tips: [
+        '拍雪景、海港冬季陰天或清冷清晨時，手機常把白雪拍成髒灰或偏黃，這捲會自動淨化黃濁感。',
+        '拍攝現場手動拉亮 +0.3 至 +0.7 EV，留出一點紅色郵筒、車站標牌或路燈當冷色畫面裡的暖點。',
+        '很適合搭「橫式登機證」票根，記下飛往冬日北國或關西海線的移動瞬間。'
+      ]
+    },
+    {
+      id: 'setouchi',
+      category: 'regional',
+      code: 'SETOUCHI',
+      label: 'SETOUCHI SALT / 瀨戶內',
+      name: '瀨戶內海・海風鹽白',
+      accent: '#3e8c96',
+      defaultGrain: 13,
+      halation: 0,
+      pastelBloom: 0.12,
+      coarseGrain: false,
+      vignette: 0.07,
+      grade: {
+        lift: 12, contrast: 0.98, sat: 0.94,
+        rGain: 0.99, gGain: 1.04, bGain: 1.05,
+        shR: -9, shG: 8, shB: 12,
+        hiR: 6, hiG: 4, hiB: -2,
+        deYellow: 0.14,
+        mono: false
+      },
+      tips: [
+        '適合渡輪甲板、海邊小鎮（像伊根舟屋或港町）、清水模建築與陽光曬白的馬路。',
+        '構圖保留大面積海面與淡藍天空，讓建築線條安靜停在畫面下三分之一。',
+        '水平線歪一點點就會破壞海景寧靜感，進「暗房微調」用水平校正把海平面拉直。'
+      ]
+    },
+    {
+      id: 'seoulmono',
+      category: 'regional',
+      code: 'SEOUL',
+      label: 'SEOUL CONCRETE / 聖水',
+      name: '首爾感性・冷灰水泥',
+      accent: '#6d747a',
+      defaultGrain: 10,
+      halation: 0,
+      pastelBloom: 0,
+      coarseGrain: false,
+      vignette: 0.09,
+      grade: {
+        lift: 8, contrast: 1.08, sat: 0.78,
+        rGain: 0.97, gGain: 0.99, bGain: 1.03,
+        shR: -4, shG: -1, shB: 7,
+        hiR: 1, hiG: 2, hiB: 4,
+        mono: false
+      },
+      tips: [
+        '專攻極簡咖啡廳、清水模牆面、紅磚改造空間、金屬桌椅與極簡穿搭街拍。',
+        '降低環境雜色干擾，讓畫面自然收斂成冷灰、白、黑與溫潤木色四個色階。',
+        '配「極簡黑體」或「窄版印刷」的「沖印相紙」與「黑膠唱片」炭黑側標非常乾淨。'
+      ]
+    },
+
+    // --- 攝影師藝術風格 (artist) ---
     {
       id: 'hamada',
       category: 'artist',
@@ -258,7 +390,7 @@
       tips: [
         '參考森山大道「粗粒、搖晃、失焦」美學：別追求工整水平，邊走邊低腰盲拍或稍微傾斜更有街頭心跳感。',
         '專挑鐵網、柏油路斑馬線、潮濕暗巷、電線桿海報與擦肩而過的人影。',
-        '本捲內建 2x2 粗銀鹽團塊顆粒與重黑反差，配 35mm 黑邊特別像暗房直接放大出來的銀鹽印樣。'
+        '本捲內建 2x2 粗銀鹽團塊顆粒與重黑反差，配 35mm 黑邊或暗房炭黑拼貼很有印樣氣勢。'
       ]
     },
     {
@@ -309,7 +441,7 @@
       tips: [
         '參考王家衛與杜可風 90 年代銀幕色調：鎖定老舊日光燈走廊、深夜冰室、霓虹雨夜與狹窄巷弄。',
         '試著把主體塞進門框、鏡子反射或半開的百葉窗裡，帶出偷窺與疏離的電影感。',
-        '高光會自然暈開微弱琥珀紅光暈，搭「黑膠唱片」封套很有原聲帶質感。'
+        '高光會自然暈開微弱琥珀紅光暈，搭「黑膠唱片」或「拼貼印樣」三格電影模式很有畫面感。'
       ]
     }
   ];
@@ -317,7 +449,7 @@
   const SCENE_TIPS = {
     overcast: [
       '陰天是天然柔光箱，但天空容易過曝成死白；構圖時把天空壓到 1/4 以內，多拍街道建築與地面材質。',
-      '尋找畫面裡的一小塊高彩度點綴（紅郵筒、暖色燈籠、招牌字），陰天配 Classic Neg 或 Leiter 會特別出挑。',
+      '尋找畫面裡的一小塊高彩度點綴（紅郵筒、暖色燈籠、招牌字），陰天配 Classic Neg、台灣感性或 Leiter 會特別出挑。',
       '手機開格線，先抓建築垂直線，進暗房就不用大幅旋轉裁切。'
     ],
     night: [
@@ -375,9 +507,11 @@
   const state = {
     sourceImage: null,
     previewBase: null,
+    // 拼貼用額外照片陣列（最多 3 張副圖，連主圖共 4 張）
+    extraImages: [],         // [{ source, preview }]
     autoValues: null,
     autoActive: false,
-    filmCategory: 'all',
+    filmCategory: 'all',     // 'all' | 'daily' | 'regional' | 'artist'
     filmId: 'quicksnap400',
     intensity: 88,
     exposure: 0,
@@ -390,23 +524,28 @@
     mist: 0,
     straighten: 0,
     crop: 'orig',
-    frame: 'none',           // 'none' | 'paper' | 'film35' | 'album' | 'lyric' | 'ticket'
+    frame: 'none',           // 'none' | 'paper' | 'film35' | 'album' | 'lyric' | 'collage' | 'ticket'
     frameSubtab: 'font',     // 'font' | 'text' | 'date'
     fontStyle: 'gothic',
     dateStamp: true,
     dateText: formatQuartzDate(new Date()),
     paperMeta: true,
     paperNote: '',
-    // 黑膠唱片獨立狀態
-    albumObi: 'dark',        // 'dark' | 'cream' | 'fuji'
+    // 黑膠唱片
+    albumObi: 'dark',
     albumTitle: '',
     albumArtist: '',
-    // 歌詞明信片獨立狀態
+    // 歌詞明信片
     lyricVertical: false,
     lyricBody: '',
     lyricSong: '',
     lyricArtist: '',
-    // 登機證票根狀態
+    // 拼貼印樣
+    collageLayout: '2up',    // '2up' | '3strip' | '4grid'
+    collageBg: 'cream',      // 'cream' | 'dark'
+    collageTitle: '',
+    // 登機證票根
+    ticketDir: 'vert',       // 'vert' | 'horiz'
     ticketFrom: 'TPE',
     ticketTo: 'KIX',
     ticketNo: 'CI 156',
@@ -417,6 +556,7 @@
 
   const $ = (id) => document.getElementById(id);
   const elFileInput = $('fileInput');
+  const elCollageFilesInput = $('collageFilesInput');
   const elEmptyState = $('emptyState');
   const elCanvasWrap = $('canvasWrap');
   const elCanvas = $('previewCanvas');
@@ -446,12 +586,19 @@
   const elOptPaperRow = $('optPaperRow');
   const elOptAlbumRow = $('optAlbumRow');
   const elOptLyricRow = $('optLyricRow');
+  const elOptCollageRow = $('optCollageRow');
+  const elOptTicketRow = $('optTicketRow');
   const elOptSimpleHint = $('optSimpleHint');
+
+  const elAddCollageBtn = $('addCollageBtn');
+  const elCollageCountLabel = $('collageCountLabel');
+  const elClearCollageBtn = $('clearCollageBtn');
 
   const elTextDisabledHint = $('textDisabledHint');
   const elFieldsPaper = $('fieldsPaper');
   const elFieldsAlbum = $('fieldsAlbum');
   const elFieldsLyric = $('fieldsLyric');
+  const elFieldsCollage = $('fieldsCollage');
   const elFieldsTicket = $('fieldsTicket');
 
   const elDateStampToggle = $('dateStampToggle');
@@ -464,6 +611,7 @@
   const elLyricBodyInput = $('lyricBodyInput');
   const elLyricSongInput = $('lyricSongInput');
   const elLyricArtistInput = $('lyricArtistInput');
+  const elCollageTitleInput = $('collageTitleInput');
   const elTicketFromInput = $('ticketFromInput');
   const elTicketToInput = $('ticketToInput');
   const elTicketNoInput = $('ticketNoInput');
@@ -553,6 +701,7 @@
     updateFilmHeaderAndTips();
     renderSceneTips('overcast');
     syncFrameControlVisibility();
+    updateCollageStatus();
 
     // 濾鏡分類
     document.querySelectorAll('.cat-pill').forEach((btn) => {
@@ -578,11 +727,26 @@
       });
     });
 
-    // 匯入相片
+    // 匯入主相片
     elFileInput.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (file) loadPhotoFile(file);
       e.target.value = '';
+    });
+
+    // 匯入拼貼副照片（可一次多選 1–3 張）
+    elCollageFilesInput.addEventListener('change', (e) => {
+      const files = e.target.files ? Array.from(e.target.files) : [];
+      if (files.length > 0) loadExtraCollageFiles(files);
+      e.target.value = '';
+    });
+
+    elAddCollageBtn.addEventListener('click', () => elCollageFilesInput.click());
+    elClearCollageBtn.addEventListener('click', () => {
+      clearExtraImages();
+      updateCollageStatus();
+      scheduleRender();
+      showToast('已清除拼貼副圖');
     });
 
     elEmptyState.addEventListener('click', () => elFileInput.click());
@@ -659,13 +823,9 @@
       showToast('暗房參數已歸零');
     });
 
-    // =========================================================
     // 面板 3：釘選相紙切換 + 三子分頁
-    // =========================================================
     document.querySelectorAll('.frame-opt').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        selectFrame(btn.dataset.frame);
-      });
+      btn.addEventListener('click', () => selectFrame(btn.dataset.frame));
     });
 
     elFrameQuickResetBtn.addEventListener('click', () => {
@@ -674,9 +834,7 @@
     });
 
     document.querySelectorAll('.subtab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        switchFrameSubtab(btn.dataset.sub);
-      });
+      btn.addEventListener('click', () => switchFrameSubtab(btn.dataset.sub));
     });
 
     // 字體切換
@@ -689,7 +847,7 @@
       });
     });
 
-    // 黑膠唱片側標色系
+    // 黑膠側標色系
     document.querySelectorAll('.seg-btn[data-obi]').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.seg-btn[data-obi]').forEach((b) => b.classList.remove('active'));
@@ -709,7 +867,37 @@
       });
     });
 
-    // 一鍵收起手機鍵盤按鈕
+    // 拼貼格數與底紙
+    document.querySelectorAll('.seg-btn[data-collage]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn[data-collage]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.collageLayout = btn.dataset.collage;
+        updateCollageStatus();
+        scheduleRender();
+      });
+    });
+
+    document.querySelectorAll('.seg-btn[data-cbg]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn[data-cbg]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.collageBg = btn.dataset.cbg;
+        scheduleRender();
+      });
+    });
+
+    // 登機證方向（直式／橫式）
+    document.querySelectorAll('.seg-btn[data-tdir]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn[data-tdir]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.ticketDir = btn.dataset.tdir;
+        scheduleRender();
+      });
+    });
+
+    // 收鍵盤按鈕
     document.querySelectorAll('[data-blur]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (document.activeElement && document.activeElement.blur) {
@@ -718,7 +906,7 @@
       });
     });
 
-    // 各輸入欄綁定
+    // 文字輸入綁定
     elDateStampToggle.addEventListener('change', () => {
       state.dateStamp = elDateStampToggle.checked;
       scheduleRender();
@@ -762,6 +950,11 @@
     });
     elLyricArtistInput.addEventListener('input', () => {
       state.lyricArtist = elLyricArtistInput.value;
+      scheduleRender();
+    });
+
+    elCollageTitleInput.addEventListener('input', () => {
+      state.collageTitle = elCollageTitleInput.value;
       scheduleRender();
     });
 
@@ -840,7 +1033,6 @@
         b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
     });
-    // 切換相紙時順手收起鍵盤，避免鍵盤擋畫面
     if (document.activeElement && document.activeElement.tagName === 'INPUT') {
       document.activeElement.blur();
     }
@@ -864,21 +1056,43 @@
 
     elFrameQuickResetBtn.classList.toggle('hidden', isNone);
 
-    // 子頁 A（字體與樣式）
     elFontDisabledHint.classList.toggle('hidden', !isNone);
     elFontActiveArea.classList.toggle('hidden', isNone);
     elOptPaperRow.classList.toggle('hidden', f !== 'paper');
     elOptAlbumRow.classList.toggle('hidden', f !== 'album');
     elOptLyricRow.classList.toggle('hidden', f !== 'lyric');
-    elOptSimpleHint.classList.toggle('hidden', !(f === 'film35' || f === 'ticket'));
+    elOptCollageRow.classList.toggle('hidden', f !== 'collage');
+    elOptTicketRow.classList.toggle('hidden', f !== 'ticket');
+    elOptSimpleHint.classList.toggle('hidden', f !== 'film35');
 
-    // 子頁 B（加印文字）
     const noTextFields = (f === 'none' || f === 'film35');
     elTextDisabledHint.classList.toggle('hidden', !noTextFields);
     elFieldsPaper.classList.toggle('hidden', f !== 'paper');
     elFieldsAlbum.classList.toggle('hidden', f !== 'album');
     elFieldsLyric.classList.toggle('hidden', f !== 'lyric');
+    elFieldsCollage.classList.toggle('hidden', f !== 'collage');
     elFieldsTicket.classList.toggle('hidden', f !== 'ticket');
+  }
+
+  function updateCollageStatus() {
+    const need = state.collageLayout === '4grid' ? 4 : state.collageLayout === '3strip' ? 3 : 2;
+    const loaded = (state.sourceImage ? 1 : 0) + state.extraImages.length;
+    if (state.extraImages.length > 0) {
+      elCollageCountLabel.textContent = `已裝 ${Math.min(loaded, need)}/${need} 張（同捲底片調色）`;
+      elClearCollageBtn.classList.remove('hidden');
+    } else {
+      elCollageCountLabel.textContent = `目前 ${loaded}/${need} 張（未補圖將自動切細節格）`;
+      elClearCollageBtn.classList.add('hidden');
+    }
+  }
+
+  function clearExtraImages() {
+    state.extraImages.forEach((item) => {
+      if (item.source && item.source.close) {
+        try { item.source.close(); } catch (_) {}
+      }
+    });
+    state.extraImages = [];
   }
 
   function buildFilmWheel() {
@@ -893,9 +1107,9 @@
       btn.className = 'film-chip' + (film.id === state.filmId ? ' active' : '');
       btn.dataset.filmId = film.id;
       btn.style.setProperty('--chip-accent', film.accent);
-      const tagHtml = film.category === 'artist'
-        ? '<span class="fc-tag art">ART</span>'
-        : '<span class="fc-tag">FILM</span>';
+      let tagHtml = '<span class="fc-tag">FILM</span>';
+      if (film.category === 'artist') tagHtml = '<span class="fc-tag art">ART</span>';
+      else if (film.category === 'regional') tagHtml = '<span class="fc-tag loc">LOC</span>';
       btn.innerHTML = `<div class="fc-top"><span class="fc-code">${film.code}</span>${tagHtml}</div><span class="fc-name">${film.name}</span>`;
       btn.addEventListener('click', () => selectFilm(film.id));
       elFilmWheel.appendChild(btn);
@@ -931,13 +1145,17 @@
     const film = getActiveFilm();
     elActiveFilmCode.textContent = film.code;
     elActiveFilmSub.textContent = film.name;
-    elTipsKicker.textContent = film.category === 'artist'
-      ? 'PHOTOGRAPHER STUDY / 攝影師風格小抄'
-      : 'FILM BOX BACK / 底片盒拍攝小抄';
+    if (film.category === 'artist') {
+      elTipsKicker.textContent = 'PHOTOGRAPHER STUDY / 攝影師風格小抄';
+      elTipsFilmHeading.textContent = '這套藝術風格怎麼拍最對味';
+    } else if (film.category === 'regional') {
+      elTipsKicker.textContent = 'REGIONAL SENSIBILITY / 地區感性小抄';
+      elTipsFilmHeading.textContent = '這捲地區感性怎麼拍最對味';
+    } else {
+      elTipsKicker.textContent = 'FILM BOX BACK / 底片盒拍攝小抄';
+      elTipsFilmHeading.textContent = '目前底片建議拍法';
+    }
     elTipsFilmTitle.textContent = `${film.code}｜${film.name}`;
-    elTipsFilmHeading.textContent = film.category === 'artist'
-      ? '這套藝術風格怎麼拍最對味'
-      : '目前底片建議拍法';
     elFilmTipsList.innerHTML = film.tips.map((t) => `<li>${t}</li>`).join('');
   }
 
@@ -947,21 +1165,28 @@
   }
 
   // =========================================================
-  // 圖片載入與降採樣
+  // 圖片解碼與多圖拼貼載入
   // =========================================================
+  async function decodeImageFile(file) {
+    if (window.createImageBitmap) {
+      return await createImageBitmap(file, { imageOrientation: 'from-image' });
+    }
+    return await new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
+      img.src = url;
+    });
+  }
+
   async function loadPhotoFile(file) {
     try {
       const detectedDate = await extractExifDate(file);
       state.dateText = detectedDate;
       elDateStampInput.value = detectedDate;
 
-      let imgObj;
-      if (window.createImageBitmap) {
-        imgObj = await createImageBitmap(file, { imageOrientation: 'from-image' });
-      } else {
-        imgObj = await loadHtmlImage(file);
-      }
-
+      const imgObj = await decodeImageFile(file);
       if (state.sourceImage && state.sourceImage.close) {
         try { state.sourceImage.close(); } catch (_) {}
       }
@@ -975,6 +1200,7 @@
       elCanvasWrap.classList.remove('hidden');
       elExportBtn.disabled = false;
 
+      updateCollageStatus();
       renderPreview();
       showToast('底片已裝妥');
     } catch (err) {
@@ -983,14 +1209,31 @@
     }
   }
 
-  function loadHtmlImage(file) {
-    return new Promise((resolve, reject) => {
-      const url = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-      img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
-      img.src = url;
-    });
+  async function loadExtraCollageFiles(files) {
+    try {
+      const slice = files.slice(0, 3);
+      clearExtraImages();
+      for (const f of slice) {
+        const imgObj = await decodeImageFile(f);
+        const prev = createResizedCanvas(imgObj, 720);
+        state.extraImages.push({ source: imgObj, preview: prev });
+      }
+      // 若尚未裝主圖，直接把第一張升級為主圖
+      if (!state.sourceImage && state.extraImages.length > 0) {
+        const first = state.extraImages.shift();
+        state.sourceImage = first.source;
+        state.previewBase = createResizedCanvas(first.source, 1080);
+        elEmptyState.classList.add('hidden');
+        elCanvasWrap.classList.remove('hidden');
+        elExportBtn.disabled = false;
+      }
+      updateCollageStatus();
+      renderPreview();
+      showToast(`已補入 ${state.extraImages.length} 張拼貼副圖`);
+    } catch (err) {
+      console.error(err);
+      showToast('讀取拼貼照失敗');
+    }
   }
 
   function createResizedCanvas(src, maxEdge) {
@@ -1060,7 +1303,7 @@
   }
 
   // =========================================================
-  // 影像處理管線
+  // 影像處理管線（拆分「單張調色」與「相紙外框」以便拼貼複用）
   // =========================================================
   let rafId = null;
   function scheduleRender() {
@@ -1074,19 +1317,16 @@
 
   function renderPreview() {
     if (!state.previewBase) return;
-    const out = processPipeline(state.previewBase, state.comparing);
+    const out = renderComposite(state.previewBase, state.extraImages.map((e) => e.preview), state.comparing, false);
     elCanvas.width = out.width;
     elCanvas.height = out.height;
     const ctx = elCanvas.getContext('2d');
     ctx.drawImage(out, 0, 0);
   }
 
-  function processPipeline(sourceCanvas, rawOnly) {
-    // 若選「黑膠唱片」，裁切階段直接以 1:1 滿版構圖，打造真正實體唱片封套比例
-    const effectiveCrop = (!rawOnly && state.frame === 'album') ? '1:1' : state.crop;
-    const geoCanvas = applyGeometry(sourceCanvas, effectiveCrop, rawOnly ? 0 : state.straighten / 10);
-    if (rawOnly) return geoCanvas;
-
+  // 單張照片的幾何 + 暗房調色 + 膠片 + 顆粒 + 光暈（不含相紙）
+  function gradeSingleCanvas(sourceCanvas, cropOverride, applyStamp) {
+    const geoCanvas = applyGeometry(sourceCanvas, cropOverride, state.straighten / 10);
     const w = geoCanvas.width;
     const h = geoCanvas.height;
     const ctx = geoCanvas.getContext('2d', { willReadFrequently: true });
@@ -1266,23 +1506,45 @@
       applyOpticalBloom(geoCanvas, film.halation * intensity * 0.58, 204, [255, 76, 32]);
     }
 
-    if (state.dateStamp && state.dateText.trim()) {
+    if (applyStamp && state.dateStamp && state.dateText.trim()) {
       drawQuartzDateStamp(geoCanvas, state.dateText.trim());
     }
 
+    return geoCanvas;
+  }
+
+  function renderComposite(mainCanvas, extraCanvases, rawOnly, isHighRes) {
+    if (rawOnly) {
+      return applyGeometry(mainCanvas, state.crop, 0);
+    }
+
+    const film = getActiveFilm();
+
+    // 拼貼印樣模式：將主圖與副圖統一走同一捲底片調色後排版
+    if (state.frame === 'collage') {
+      const gradedMain = gradeSingleCanvas(mainCanvas, 'orig', false);
+      const gradedExtras = extraCanvases.map((c) => gradeSingleCanvas(c, 'orig', false));
+      return wrapCollageSheet(gradedMain, gradedExtras, film, isHighRes);
+    }
+
+    const effectiveCrop = state.frame === 'album' ? '1:1' : state.crop;
+    const graded = gradeSingleCanvas(mainCanvas, effectiveCrop, true);
+
     switch (state.frame) {
       case 'paper':
-        return wrapPaperFrame(geoCanvas, film);
+        return wrapPaperFrame(graded, film);
       case 'film35':
-        return wrap35mmFrame(geoCanvas, film);
+        return wrap35mmFrame(graded, film);
       case 'album':
-        return wrapVinylObiCover(geoCanvas, film);
+        return wrapVinylObiCover(graded, film);
       case 'lyric':
-        return wrapLyricPostcard(geoCanvas, film);
+        return wrapLyricPostcard(graded, film);
       case 'ticket':
-        return wrapTicketFrame(geoCanvas, film);
+        return state.ticketDir === 'horiz'
+          ? wrapTicketHorizontal(graded, film)
+          : wrapTicketVertical(graded, film);
       default:
-        return geoCanvas;
+        return graded;
     }
   }
 
@@ -1515,7 +1777,7 @@
   }
 
   // =========================================================
-  // 共通紙紋與排版工具
+  // 共通紙紋、裁切貼圖與極簡排版工具
   // =========================================================
   function fillPaperTexture(ctx, w, h, hexColor, strength) {
     ctx.fillStyle = hexColor;
@@ -1531,6 +1793,33 @@
       d[i + 2] = clamp(d[i + 2] + n, 0, 255);
     }
     ctx.putImageData(pData, 0, 0);
+  }
+
+  // 以 Cover 方式將圖片乾淨填入指定矩形（可選偏移焦點 fx, fy 與倍率 zoom，單張拼貼自動取不同細節）
+  function drawCoverRect(ctx, src, dx, dy, dw, dh, fx, fy, zoom) {
+    const sw = src.width;
+    const sh = src.height;
+    const targetRatio = dw / dh;
+    const srcRatio = sw / sh;
+    let cw = sw, ch = sh;
+    if (srcRatio > targetRatio) {
+      cw = sh * targetRatio;
+    } else {
+      ch = sw / targetRatio;
+    }
+    const z = zoom || 1;
+    cw /= z;
+    ch /= z;
+    const focusX = fx !== undefined ? fx : 0.5;
+    const focusY = fy !== undefined ? fy : 0.5;
+    const sx = clamp(sw * focusX - cw / 2, 0, Math.max(0, sw - cw));
+    const sy = clamp(sh * focusY - ch / 2, 0, Math.max(0, sh - ch));
+
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(src, sx, sy, cw, ch, dx, dy, dw, dh);
+    ctx.restore();
   }
 
   function makeFontStr(weight, sizePx, forceMono) {
@@ -1604,7 +1893,7 @@
   }
 
   // =========================================================
-  // 1. 沖印相紙留白框（傳統相館窄邊，純攝影紀錄）
+  // 1. 沖印相紙留白框
   // =========================================================
   function wrapPaperFrame(photoCanvas, film) {
     const pw = photoCanvas.width;
@@ -1690,8 +1979,7 @@
   }
 
   // =========================================================
-  // 3. 黑膠唱片封套（1:1 滿版封面 ＋ 日盤實體 OBI 側標紙帶）
-  //    徹底與明信片脫鉤：零外圍相紙白邊、純正方黑膠封套與真實側標壓影
+  // 3. 黑膠唱片封套（1:1 滿版封面 ＋ 乾淨平貼日盤 OBI 側標，完全移除假陰影）
   // =========================================================
   function wrapVinylObiCover(photoCanvas, film) {
     const size = photoCanvas.width; // 1:1 square
@@ -1700,43 +1988,36 @@
     out.height = size;
     const ctx = out.getContext('2d');
 
-    // 1. 滿版貼上正方形封面照
-    ctx.drawImage(photoCanvas, 0, 0, size, size);
+    // 1. 左側日盤 OBI 側標寬度（17.5%），右側完整放照片不再被陰影遮髒
+    const obiW = Math.round(size * 0.175);
+    const artW = size - obiW;
 
-    // 2. 極細微黑膠封套表面磨損光影（仿紙盒反光與右側唱片開口壓痕，極克制）
-    const ringGrad = ctx.createRadialGradient(size * 0.56, size * 0.5, size * 0.36, size * 0.56, size * 0.5, size * 0.5);
-    ringGrad.addColorStop(0, 'rgba(255,255,255,0)');
-    ringGrad.addColorStop(0.84, 'rgba(255,255,255,0.035)');
-    ringGrad.addColorStop(0.92, 'rgba(0,0,0,0.04)');
-    ringGrad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = ringGrad;
-    ctx.fillRect(0, 0, size, size);
+    // 照片以乾淨 Cover 完整填入側標右側區域（不會被切臉、也不會有陰影蓋圖）
+    drawCoverRect(ctx, photoCanvas, obiW, 0, artW, size, 0.5, 0.5, 1);
 
-    // 3. 左側日盤 OBI 側標紙帶（約佔寬度 17.5%，帶真實折痕與柔和陰影）
-    const obiW = Math.round(size * 0.178);
     const obiThemes = {
-      dark:  { bg: '#181a19', ink: '#ece8dc', sub: '#9e9a8f', accent: '#d9532f', line: 'rgba(236,232,220,0.18)' },
-      cream: { bg: '#efeae0', ink: '#1b1c1b', sub: '#6f6b62', accent: '#0b5d44', line: 'rgba(27,28,27,0.16)' },
-      fuji:  { bg: '#0b5d44', ink: '#f2eee4', sub: '#bad3c8', accent: '#e87643', line: 'rgba(242,238,228,0.22)' }
+      dark:  { bg: '#181a19', ink: '#ece8dc', sub: '#9e9a8f', accent: '#d9532f', line: 'rgba(236,232,220,0.18)', seam: 'rgba(255,255,255,0.12)' },
+      cream: { bg: '#efeae0', ink: '#1b1c1b', sub: '#6f6b62', accent: '#0b5d44', line: 'rgba(27,28,27,0.16)', seam: 'rgba(27,28,27,0.14)' },
+      fuji:  { bg: '#0b5d44', ink: '#f2eee4', sub: '#bad3c8', accent: '#e87643', line: 'rgba(242,238,228,0.22)', seam: 'rgba(242,238,228,0.18)' }
     };
     const th = obiThemes[state.albumObi] || obiThemes.dark;
 
-    // 紙帶右側投射在封面上的真實細微陰影
-    const shGrad = ctx.createLinearGradient(obiW, 0, obiW + size * 0.022, 0);
-    shGrad.addColorStop(0, 'rgba(0,0,0,0.34)');
-    shGrad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = shGrad;
-    ctx.fillRect(obiW, 0, Math.round(size * 0.022), size);
-
-    // 紙帶底色與紙質細紋
+    // 紙帶底色與紙紋（零假投影陰影）
     const obiBuf = document.createElement('canvas');
     obiBuf.width = obiW;
     obiBuf.height = size;
     const octx = obiBuf.getContext('2d');
-    fillPaperTexture(octx, obiW, size, th.bg, 6);
+    fillPaperTexture(octx, obiW, size, th.bg, 5);
     ctx.drawImage(obiBuf, 0, 0);
 
-    // 側標頂部極簡色塊與型錄編號
+    // 側標與相片交界僅保留 1px 俐落紙邊切線
+    ctx.strokeStyle = th.seam;
+    ctx.lineWidth = Math.max(1, size * 0.0012);
+    ctx.beginPath();
+    ctx.moveTo(obiW + 0.5, 0);
+    ctx.lineTo(obiW + 0.5, size);
+    ctx.stroke();
+
     const padX = Math.round(obiW * 0.14);
     const fMeta = getActiveFont();
     const catSize = Math.max(9, Math.round(size * 0.0145));
@@ -1754,7 +2035,6 @@
     ctx.font = makeFontStr(500, smallSize, true);
     drawSpacedText(ctx, `SDR-${String(state.frameCount).padStart(2, '0')}`, obiW / 2, size * 0.074, smallSize * 0.10, obiW - padX * 2);
 
-    // 上分隔細線
     ctx.strokeStyle = th.line;
     ctx.lineWidth = Math.max(1, size * 0.0014);
     ctx.beginPath();
@@ -1762,15 +2042,14 @@
     ctx.lineTo(obiW - padX, size * 0.105);
     ctx.stroke();
 
-    // 側標主體：專輯／曲名與演出者（中文／日文直書、純英文旋轉 90 度如真實日盤側標）
     const title = state.albumTitle.trim() || film.name;
     const artist = state.albumArtist.trim() || film.label;
     const bodyTop = size * 0.145;
     const bodyBot = size * 0.815;
     const bodyH = bodyBot - bodyTop;
 
-    const titleSize = Math.max(14, Math.round(size * 0.032));
-    const artistSize = Math.max(10, Math.round(size * 0.0185));
+    const titleSize = Math.max(14, Math.round(size * 0.031));
+    const artistSize = Math.max(10, Math.round(size * 0.018));
 
     if (isMostlyLatin(title)) {
       ctx.save();
@@ -1804,14 +2083,12 @@
       drawVerticalTextColumn(ctx, artist, obiW * 0.28, bodyTop + artistSize * 1.4, artistSize * 1.25, bodyH * 0.76);
     }
 
-    // 下分隔細線
     ctx.strokeStyle = th.line;
     ctx.beginPath();
     ctx.moveTo(padX, size * 0.845);
     ctx.lineTo(obiW - padX, size * 0.845);
     ctx.stroke();
 
-    // 側標底端：黑膠極簡標記與年份
     const discR = Math.round(size * 0.017);
     const discY = size * 0.895;
     ctx.strokeStyle = th.ink;
@@ -1832,7 +2109,6 @@
     const yearStr = formatPaperDate(state.dateText).slice(0, 4);
     drawSpacedText(ctx, `33⅓ · ${yearStr}`, obiW / 2, size * 0.948, smallSize * 0.08, obiW - padX * 1.5);
 
-    // 封面最外圈 1px 細微封套輪廓
     ctx.strokeStyle = 'rgba(255,255,255,0.08)';
     ctx.lineWidth = Math.max(1, size * 0.0014);
     ctx.strokeRect(0.5, 0.5, size - 1, size - 1);
@@ -1841,7 +2117,7 @@
   }
 
   // =========================================================
-  // 4. 歌詞明信片（寬留白文藝詩頁：橫排非對稱留白 / 日文書頁直排）
+  // 4. 歌詞明信片
   // =========================================================
   function wrapLyricPostcard(photoCanvas, film) {
     const pw = photoCanvas.width;
@@ -1857,7 +2133,6 @@
     const artist = state.lyricArtist.trim();
 
     if (state.lyricVertical) {
-      // 日文書頁直排：左側相片、右側留寬白邊直排歌詞，左下角留極簡頁碼感
       const pad = Math.round(base * 0.064);
       const rightCol = Math.round(base * 0.30);
       const out = document.createElement('canvas');
@@ -1888,7 +2163,6 @@
         drawVerticalTextColumn(ctx, song || film.name, colRightX, pad + lyricSize * 0.9, stepY, maxColH);
       }
 
-      // 右下角安靜詩集落款
       const metaSize = Math.max(9, Math.round(base * 0.015));
       const rightEdge = out.width - pad;
       const botY = pad + ph;
@@ -1907,7 +2181,6 @@
       return out;
     }
 
-    // 橫排文藝明信片：寬裕美術館留白，歌詞左對齊像詩集摘錄，落款安靜退至右下角
     const padSide = Math.round(base * 0.075);
     const padTop = padSide;
     const padBottom = Math.round(base * 0.30);
@@ -1942,7 +2215,6 @@
       drawSpacedText(ctx, song || film.name, padSide, blockTop + lyricSize * 0.4, lyricSize * fMeta.trackTitle, pw * 0.9);
     }
 
-    // 右下角安靜分隔短線與歌名落款
     const creditY = padTop + ph + padBottom * 0.80;
     const creditParts = [];
     if (song) creditParts.push(`「${song}」`);
@@ -1956,7 +2228,6 @@
     ctx.textAlign = 'right';
     drawSpacedText(ctx, creditTxt, out.width - padSide, creditY, metaSize * fMeta.trackSub, pw * 0.72);
 
-    // 左下角淡日期（有歌名時呼應平衡）
     if (creditParts.length > 0) {
       ctx.fillStyle = '#a29c91';
       ctx.font = makeFontStr(400, metaSize * 0.9, true);
@@ -1968,9 +2239,124 @@
   }
 
   // =========================================================
-  // 5. 登機證／車票票根
+  // 5. 拼貼印樣（雙格 / 三格電影 / 四格印樣；支援多圖與單圖自動細節切格）
   // =========================================================
-  function wrapTicketFrame(photoCanvas, film) {
+  function wrapCollageSheet(mainPhoto, extraPhotos, film, isHighRes) {
+    const allPhotos = [mainPhoto, ...extraPhotos];
+    const isDark = state.collageBg === 'dark';
+    const bgHex = isDark ? '#151716' : '#f3f0e8';
+    const inkMain = isDark ? '#dedad0' : '#4a4740';
+    const inkSub = isDark ? '#8e8a80' : '#7f7a70';
+    const borderStroke = isDark ? 'rgba(255,255,255,0.09)' : 'rgba(28,26,22,0.10)';
+
+    const unit = isHighRes ? 1800 : 960;
+    let outW, outH, slots;
+    const pad = Math.round(unit * 0.055);
+    const gap = Math.round(unit * 0.024);
+    const footH = Math.round(unit * 0.095);
+
+    if (state.collageLayout === '2up') {
+      // 雙格並排（類似開本攝影書跨頁）
+      const cellW = Math.round(unit * 0.48);
+      const cellH = Math.round(cellW * 1.25);
+      outW = pad * 2 + cellW * 2 + gap;
+      outH = pad + cellH + footH;
+      slots = [
+        { x: pad, y: pad, w: cellW, h: cellH, fx: 0.42, fy: 0.5, z: 1.0 },
+        { x: pad + cellW + gap, y: pad, w: cellW, h: cellH, fx: 0.62, fy: 0.46, z: 1.38 }
+      ];
+    } else if (state.collageLayout === '3strip') {
+      // 三格電影感寬銀幕直列（16:9 三聯幀）
+      const cellW = Math.round(unit * 0.88);
+      const cellH = Math.round(cellW * 0.56);
+      outW = pad * 2 + cellW;
+      outH = pad + cellH * 3 + gap * 2 + footH;
+      slots = [
+        { x: pad, y: pad, w: cellW, h: cellH, fx: 0.5, fy: 0.30, z: 1.15 },
+        { x: pad, y: pad + cellH + gap, w: cellW, h: cellH, fx: 0.5, fy: 0.50, z: 1.0 },
+        { x: pad, y: pad + (cellH + gap) * 2, w: cellW, h: cellH, fx: 0.5, fy: 0.72, z: 1.22 }
+      ];
+    } else {
+      // 四格印樣（2x2 經典底片接觸印樣）
+      const cell = Math.round(unit * 0.45);
+      outW = pad * 2 + cell * 2 + gap;
+      outH = pad + cell * 2 + gap + footH;
+      slots = [
+        { x: pad, y: pad, w: cell, h: cell, fx: 0.36, fy: 0.38, z: 1.15 },
+        { x: pad + cell + gap, y: pad, w: cell, h: cell, fx: 0.65, fy: 0.38, z: 1.30 },
+        { x: pad, y: pad + cell + gap, w: cell, h: cell, fx: 0.36, fy: 0.66, z: 1.28 },
+        { x: pad + cell + gap, y: pad + cell + gap, w: cell, h: cell, fx: 0.5, fy: 0.5, z: 1.0 }
+      ];
+    }
+
+    const out = document.createElement('canvas');
+    out.width = outW;
+    out.height = outH;
+    const ctx = out.getContext('2d');
+    fillPaperTexture(ctx, outW, outH, bgHex, isDark ? 4 : 5);
+
+    const numSize = Math.max(9, Math.round(unit * 0.0135));
+    slots.forEach((slot, idx) => {
+      const hasOwnImg = idx < allPhotos.length;
+      const src = hasOwnImg ? allPhotos[idx] : mainPhoto;
+      if (hasOwnImg) {
+        drawCoverRect(ctx, src, slot.x, slot.y, slot.w, slot.h, 0.5, 0.5, 1);
+      } else {
+        // 單圖時自動呈現遠景／局部細節呼應，不會像死板複製貼上
+        drawCoverRect(ctx, src, slot.x, slot.y, slot.w, slot.h, slot.fx, slot.fy, slot.z);
+      }
+
+      ctx.strokeStyle = borderStroke;
+      ctx.lineWidth = Math.max(1, unit * 0.0014);
+      ctx.strokeRect(slot.x, slot.y, slot.w, slot.h);
+
+      // 極小格號刻印（位於各格上方邊緣外一點點或右下角）
+      if (state.dateStamp && idx === slots.length - 1 && state.dateText.trim()) {
+        // 在最後一格打上石英日期章
+        const tmp = document.createElement('canvas');
+        tmp.width = slot.w;
+        tmp.height = slot.h;
+        tmp.getContext('2d').drawImage(out, slot.x, slot.y, slot.w, slot.h, 0, 0, slot.w, slot.h);
+        drawQuartzDateStamp(tmp, state.dateText.trim());
+        ctx.drawImage(tmp, slot.x, slot.y);
+      }
+
+      // 極克制片格號碼（僅 4grid 與 2up 印於上方細微處）
+      if (state.collageLayout !== '3strip') {
+        ctx.fillStyle = inkSub;
+        ctx.font = makeFontStr(500, numSize, true);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText(`0${idx + 1}`, slot.x, slot.y - Math.max(3, gap * 0.2));
+      }
+    });
+
+    // 底部印樣刻印資訊
+    const fMeta = getActiveFont();
+    const footSize = Math.max(11, Math.round(unit * 0.0185));
+    const footY = outH - footH * 0.46;
+    ctx.textBaseline = 'middle';
+
+    const leftTxt = state.collageTitle.trim() || film.label;
+    const rightTxt = `${film.code}  ·  ${formatPaperDate(state.dateText)}`;
+
+    ctx.fillStyle = inkMain;
+    ctx.font = makeFontStr(fMeta.weightTitle, footSize, false);
+    ctx.textAlign = 'left';
+    drawSpacedText(ctx, leftTxt, pad, footY, footSize * fMeta.trackTitle, (outW - pad * 2) * 0.56);
+
+    ctx.fillStyle = inkSub;
+    ctx.font = makeFontStr(fMeta.weightSub, footSize * 0.92, true);
+    ctx.textAlign = 'right';
+    drawSpacedText(ctx, rightTxt, outW - pad, footY, footSize * 0.09, (outW - pad * 2) * 0.42);
+
+    return out;
+  }
+
+  // =========================================================
+  // 6A. 登機證票根：直式
+  // =========================================================
+  function wrapTicketVertical(photoCanvas, film) {
     const pw = photoCanvas.width;
     const ph = photoCanvas.height;
     const base = Math.min(pw, ph);
@@ -2070,6 +2456,148 @@
     return out;
   }
 
+  // =========================================================
+  // 6B. 登機證票根：橫式（真實航空登機證比例，左圖主票＋垂直撕線＋右票根）
+  // =========================================================
+  function wrapTicketHorizontal(photoCanvas, film) {
+    const pw = photoCanvas.width;
+    const ph = photoCanvas.height;
+    const base = Math.max(640, Math.min(Math.max(pw, ph), 1600));
+    const fMeta = getActiveFont();
+
+    // 橫式登機證經典 2.15 : 1 比例
+    const outW = Math.round(base * 1.48);
+    const outH = Math.round(outW / 2.08);
+    const headH = Math.round(outH * 0.13);
+    const pad = Math.round(outH * 0.07);
+    const splitX = Math.round(outW * 0.685);
+
+    const out = document.createElement('canvas');
+    out.width = outW;
+    out.height = outH;
+    const ctx = out.getContext('2d');
+
+    fillPaperTexture(ctx, outW, outH, '#f0ece1', 6);
+
+    // 頂部貫穿式富士墨綠票頭
+    ctx.fillStyle = '#0b5d44';
+    ctx.fillRect(0, 0, outW, headH);
+
+    const headSize = Math.max(10, Math.round(outH * 0.036));
+    ctx.font = makeFontStr(600, headSize, true);
+    ctx.fillStyle = '#eae6dc';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    drawSpacedText(ctx, 'BOARDING PASS  /  35MM', pad, headH * 0.52, headSize * 0.14, splitX - pad * 2);
+
+    ctx.textAlign = 'left';
+    drawSpacedText(ctx, `STUB  NO.${String(state.frameCount).padStart(3, '0')}`, splitX + pad * 0.85, headH * 0.52, headSize * 0.10, outW - splitX - pad * 1.5);
+
+    // 左側主票區：內嵌完整相片與底緣細字
+    const photoX = pad;
+    const photoY = headH + pad * 0.85;
+    const photoW = splitX - pad * 1.9;
+    const photoH = outH - headH - pad * 2.45;
+    drawCoverRect(ctx, photoCanvas, photoX, photoY, photoW, photoH, 0.5, 0.5, 1);
+
+    ctx.strokeStyle = 'rgba(25, 24, 21, 0.14)';
+    ctx.lineWidth = Math.max(1, outH * 0.0022);
+    ctx.strokeRect(photoX, photoY, photoW, photoH);
+
+    // 相片下方細小捲標與日期
+    const capSize = Math.max(9, Math.round(outH * 0.025));
+    const capY = photoY + photoH + pad * 0.8;
+    ctx.font = makeFontStr(500, capSize, true);
+    ctx.fillStyle = '#7b766c';
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    drawSpacedText(ctx, film.label, photoX, capY, capSize * 0.12, photoW * 0.6);
+    ctx.textAlign = 'right';
+    drawSpacedText(ctx, formatPaperDate(state.dateText), photoX + photoW, capY, capSize * 0.10, photoW * 0.38);
+
+    // 垂直虛線撕口與上下半圓切口
+    const notchR = Math.round(outH * 0.042);
+    ctx.save();
+    ctx.strokeStyle = 'rgba(35, 33, 29, 0.26)';
+    ctx.lineWidth = Math.max(1, outH * 0.0028);
+    ctx.setLineDash([Math.max(4, outH * 0.018), Math.max(4, outH * 0.015)]);
+    ctx.beginPath();
+    ctx.moveTo(splitX, notchR * 1.2);
+    ctx.lineTo(splitX, outH - notchR * 1.2);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#171918';
+    ctx.beginPath();
+    ctx.arc(splitX, 0, notchR, 0, Math.PI);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(splitX, outH, notchR, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // 右側登機證副聯資訊區
+    const fromTxt = (state.ticketFrom.trim() || 'TPE').toUpperCase();
+    const toTxt = (state.ticketTo.trim() || 'KIX').toUpperCase();
+    const noTxt = (state.ticketNo.trim() || 'CI 156').toUpperCase();
+    const noteTxt = (state.ticketNote.trim() || film.code).toUpperCase();
+    const dateStr = formatPaperDate(state.dateText);
+
+    const stubX = splitX + pad * 0.85;
+    const stubW = outW - stubX - pad * 0.85;
+
+    const codeSize = Math.max(18, Math.round(outH * 0.088));
+    const lblSize = Math.max(8, Math.round(outH * 0.024));
+    const valSize = Math.max(11, Math.round(outH * 0.036));
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+
+    // FROM -> TO
+    ctx.fillStyle = '#1d1e1c';
+    ctx.font = makeFontStr(fMeta.weightTitle, codeSize, false);
+    drawSpacedText(ctx, `${fromTxt} → ${toTxt}`, stubX, headH + outH * 0.145, codeSize * fMeta.trackTitle * 0.7, stubW);
+
+    // 細分隔線
+    const sepY = headH + outH * 0.245;
+    ctx.strokeStyle = 'rgba(35, 33, 29, 0.14)';
+    ctx.lineWidth = Math.max(1, outH * 0.002);
+    ctx.beginPath();
+    ctx.moveTo(stubX, sepY);
+    ctx.lineTo(stubX + stubW, sepY);
+    ctx.stroke();
+
+    // 兩列資訊欄位
+    const r1Y = sepY + outH * 0.075;
+    const r2Y = sepY + outH * 0.225;
+
+    // Row 1: TRANSIT & DATE
+    ctx.fillStyle = '#858075';
+    ctx.font = makeFontStr(500, lblSize, true);
+    drawSpacedText(ctx, 'TRANSIT', stubX, r1Y, lblSize * 0.12);
+    drawSpacedText(ctx, 'DATE', stubX + stubW * 0.52, r1Y, lblSize * 0.12);
+
+    ctx.fillStyle = '#252522';
+    ctx.font = makeFontStr(fMeta.weightSub, valSize, false);
+    drawSpacedText(ctx, noTxt, stubX, r1Y + valSize * 1.15, valSize * 0.06, stubW * 0.48);
+    drawSpacedText(ctx, dateStr, stubX + stubW * 0.52, r1Y + valSize * 1.15, valSize * 0.04, stubW * 0.48);
+
+    // Row 2: NOTE / FILM
+    ctx.fillStyle = '#858075';
+    ctx.font = makeFontStr(500, lblSize, true);
+    drawSpacedText(ctx, 'SEAT / NOTE', stubX, r2Y, lblSize * 0.12);
+
+    ctx.fillStyle = '#252522';
+    ctx.font = makeFontStr(fMeta.weightSub, valSize, false);
+    drawSpacedText(ctx, noteTxt, stubX, r2Y + valSize * 1.15, valSize * 0.08, stubW);
+
+    // 副聯底部極簡條碼
+    const bcH = Math.round(outH * 0.16);
+    const bcY = outH - pad * 0.9 - bcH;
+    drawMinimalBarcode(ctx, `${fromTxt}${toTxt}${noTxt}${dateStr}`, stubX, bcY, stubW, bcH);
+
+    return out;
+  }
+
   function drawMinimalBarcode(ctx, seedStr, x, y, w, h) {
     let hash = 2166136261;
     for (let i = 0; i < seedStr.length; i++) {
@@ -2103,8 +2631,12 @@
 
     setTimeout(() => {
       try {
-        const hiBase = createResizedCanvas(state.sourceImage, 2400);
-        const resultCanvas = processPipeline(hiBase, false);
+        const isCollage = state.frame === 'collage';
+        const hiMain = createResizedCanvas(state.sourceImage, isCollage ? 1500 : 2400);
+        const hiExtras = isCollage
+          ? state.extraImages.map((item) => createResizedCanvas(item.source, 1400))
+          : [];
+        const resultCanvas = renderComposite(hiMain, hiExtras, false, true);
 
         resultCanvas.toBlob((blob) => {
           elExportBtn.disabled = false;
