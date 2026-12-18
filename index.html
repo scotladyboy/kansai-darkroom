@@ -53,7 +53,7 @@
     <!-- 富士綠機身飾條 -->
     <div class="fuji-stripe" aria-hidden="true">
       <span class="stripe-brand">SIMPLE DARKROOM 400</span>
-      <span class="stripe-spec">NIGHT · FOCUS · OFFLINE</span>
+      <span class="stripe-spec">32 FILMS · POSTCARD · OFFLINE</span>
     </div>
 
     <!-- 中央取景／相紙台 -->
@@ -106,6 +106,7 @@
         <div class="film-toolbar">
           <div class="cat-pills" role="group" aria-label="濾鏡分類">
             <button class="cat-pill active" data-cat="all" type="button">全部</button>
+            <button class="cat-pill" data-cat="fuji" type="button">富士效果</button>
             <button class="cat-pill" data-cat="daily" type="button">日常</button>
             <button class="cat-pill" data-cat="night" type="button">夜景</button>
             <button class="cat-pill" data-cat="regional" type="button">地區</button>
@@ -299,6 +300,7 @@
             <button class="frame-opt" data-frame="film35" type="button">35mm 黑邊</button>
             <button class="frame-opt" data-frame="album" type="button">黑膠唱片</button>
             <button class="frame-opt" data-frame="lyric" type="button">歌詞明信片</button>
+            <button class="frame-opt" data-frame="postcard" type="button">手寫明信片</button>
             <button class="frame-opt" data-frame="collage" type="button">拼貼印樣</button>
             <button class="frame-opt" data-frame="ticket" type="button">登機證票根</button>
           </div>
@@ -324,6 +326,7 @@
                 <button class="font-opt" data-font="mincho" type="button">細明宋體</button>
                 <button class="font-opt" data-font="mono" type="button">機械等寬</button>
                 <button class="font-opt" data-font="condensed" type="button">窄版印刷</button>
+                <button class="font-opt" data-font="hand" type="button">手寫筆意</button>
               </div>
 
               <div id="optPaperRow" class="style-extra-row hidden">
@@ -347,6 +350,26 @@
                 <div class="seg-mini" role="group" aria-label="明信片排向">
                   <button class="seg-btn active" data-lydir="horiz" type="button">橫排寬留白</button>
                   <button class="seg-btn" data-lydir="vert" type="button">日文書頁直排</button>
+                </div>
+              </div>
+
+              <div id="optPostcardRow" class="style-extra-col hidden">
+                <div class="style-extra-row compact-top">
+                  <span class="extra-label">版式與墨水</span>
+                  <div class="seg-mini" role="group" aria-label="明信片版式">
+                    <button class="seg-btn active" data-pcdir="horiz" type="button">橫版郵戳</button>
+                    <button class="seg-btn" data-pcdir="vert" type="button">直排書信</button>
+                  </div>
+                  <div class="ink-dots" role="group" aria-label="鋼筆墨水色">
+                    <button class="ink-dot active" data-pcink="navy" type="button" title="鋼筆藍黑" aria-label="鋼筆藍黑"></button>
+                    <button class="ink-dot" data-pcink="graphite" type="button" title="炭筆灰" aria-label="炭筆灰"></button>
+                    <button class="ink-dot" data-pcink="sepia" type="button" title="復古棕" aria-label="復古棕"></button>
+                  </div>
+                </div>
+                <div class="slot-manager-row">
+                  <button id="openHandPadBtn" class="mini-hw-btn" type="button">✎ 親筆手寫 / 簽名板</button>
+                  <span id="handStrokeStatus" class="collage-status">可打字或直接手寫親筆簽名</span>
+                  <button id="clearHandQuickBtn" class="text-btn hidden" type="button">清筆跡</button>
                 </div>
               </div>
 
@@ -424,6 +447,24 @@
                 <div class="input-inline compact">
                   <label for="lyricArtistInput">歌手</label>
                   <input id="lyricArtistInput" type="text" maxlength="18" value="" placeholder="演出者" />
+                </div>
+              </div>
+            </div>
+
+            <div id="fieldsPostcard" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="pcMsgInput">手記</label>
+                <input id="pcMsgInput" type="text" maxlength="60" value="" placeholder="寫一段小字（用 / 可換行，最多三行）" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+              <div class="ticket-pair">
+                <div class="input-inline compact">
+                  <label for="pcSignInput">署名</label>
+                  <input id="pcSignInput" type="text" maxlength="18" value="" placeholder="落款／名字" />
+                </div>
+                <div class="input-inline compact">
+                  <label for="pcPlaceInput">郵戳</label>
+                  <input id="pcPlaceInput" type="text" maxlength="16" value="" placeholder="地名（如 KYOTO）" />
                 </div>
               </div>
             </div>
@@ -524,6 +565,38 @@
       <div class="export-actions-grid">
         <button id="nativeShareBtn" class="export-big-btn primary hidden" type="button">原生分享 / 存至相簿</button>
         <button id="directDownloadBtn" class="export-big-btn" type="button">直接下載 JPG 檔案</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 親筆手寫板抽屜（真實鋼筆粗細平滑向量筆跡，高解析度輸出不糊） -->
+  <aside id="handPadSheet" class="tips-sheet hidden" aria-hidden="true">
+    <div class="tips-backdrop" id="handPadBackdrop"></div>
+    <div class="tips-card dark-sheet handpad-card">
+      <div class="tips-head">
+        <div>
+          <span class="tips-kicker light-kicker">HANDWRITING PAD / 親筆手寫板</span>
+          <h2>直接以手指書寫留言或落款簽名</h2>
+        </div>
+        <button id="handPadCloseBtn" class="hw-btn small" type="button">完成</button>
+      </div>
+
+      <div class="handpad-canvas-wrap">
+        <canvas id="handPadCanvas" width="640" height="280"></canvas>
+        <div id="handPadPlaceholder" class="handpad-placeholder">在此處書寫文字或簽名（支援鋼筆連筆粗細）</div>
+      </div>
+
+      <div class="handpad-toolbar">
+        <div class="seg-mini" role="group" aria-label="筆尖粗細">
+          <button class="seg-btn active" data-penw="fine" type="button">細尖</button>
+          <button class="seg-btn" data-penw="med" type="button">中楷</button>
+          <button class="seg-btn" data-penw="bold" type="button">粗筆</button>
+        </div>
+        <div class="handpad-actions">
+          <button id="handUndoBtn" class="mini-sub-btn" type="button">復原</button>
+          <button id="handClearBtn" class="mini-sub-btn" type="button">重寫</button>
+          <button id="handApplyBtn" class="mini-hw-btn" type="button">套用至明信片</button>
+        </div>
       </div>
     </div>
   </aside>

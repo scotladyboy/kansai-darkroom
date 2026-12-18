@@ -956,18 +956,20 @@ input[type="range"]::-webkit-slider-thumb {
 
 .font-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 5px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
 }
 
 .font-opt {
   height: 29px;
+  padding: 0 2px;
   background: #161918;
   border: 1px solid #343a37;
   border-radius: 3px;
   color: var(--ink-muted);
-  font-size: 11.5px;
+  font-size: 10.5px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .font-opt[data-font="mincho"] {
@@ -1406,4 +1408,97 @@ input[type="range"]::-webkit-slider-thumb {
 
 .hidden {
   display: none !important;
+}
+
+/* v3.4 新增：富士標籤、墨水圓點、手寫楷體預覽、親筆手寫板 */
+.fc-tag.fuji {
+  background: rgba(11, 138, 98, 0.28);
+  color: #8ee0c1;
+}
+
+.font-opt[data-font="hand"] {
+  font-family: "Klee One", "YuKyokasho", "DFKai-SB", "BiauKai", "Hiragino Maru Gothic ProN", serif;
+}
+
+.ink-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ink-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #3a403d;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ink-dot[data-pcink="navy"] { background: #1f334a; }
+.ink-dot[data-pcink="graphite"] { background: #3b3c39; }
+.ink-dot[data-pcink="sepia"] { background: #5a3e2c; }
+
+.ink-dot.active {
+  border-color: #f0823c;
+  box-shadow: 0 0 0 1px rgba(240, 130, 60, 0.5);
+}
+
+.collage-status {
+  flex: 1 1 auto;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.handpad-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  background: #f5f1e6;
+  border: 1px solid #494e4b;
+  border-radius: 6px;
+  overflow: hidden;
+  touch-action: none;
+  margin-bottom: 10px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    rgba(90, 84, 74, 0.12) 35px,
+    rgba(90, 84, 74, 0.12) 36px
+  );
+}
+
+#handPadCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.handpad-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: rgba(74, 70, 62, 0.45);
+  pointer-events: none;
+}
+
+.handpad-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.handpad-actions {
+  display: flex;
+  gap: 5px;
 }

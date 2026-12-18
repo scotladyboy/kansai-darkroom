@@ -160,6 +160,166 @@
       ]
     },
 
+
+    // --- 富士軟片模擬與效果底片 (fuji) ---
+    {
+      id: 'classicchrome',
+      category: 'fuji',
+      code: 'CL CHROME',
+      label: 'CLASSIC CHROME / 紀實',
+      name: '經典正片・冷靜紀實',
+      accent: '#4f6d7a',
+      defaultGrain: 16,
+      halation: 0,
+      pastelBloom: 0,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.16,
+      grade: {
+        lift: 3, contrast: 1.16, sat: 0.78,
+        rGain: 0.99, gGain: 1.00, bGain: 0.96,
+        shR: -6, shG: 2, shB: 8,
+        hiR: 4, hiG: 3, hiB: -4,
+        deBlueRed: 0.18,
+        mono: false
+      },
+      tips: [
+        '富士最受街拍歡迎的經典正片：刻意收斂紅與藍的浮躁彩度，呈現上世紀紀實雜誌的冷靜印刷感。',
+        '陰天、城市街道、金屬與水泥建築特別耐看，測光稍微偏暗 -0.3 EV 陰影更紮實。',
+        '配「極簡黑體」的沖印相紙或 35mm 黑邊，幾乎不需要額外調色就很俐落。'
+      ]
+    },
+    {
+      id: 'nostalgicneg',
+      category: 'fuji',
+      code: 'NOSTALGIC',
+      label: 'NOSTALGIC NEG / 懷舊',
+      name: '懷舊負片・琥珀暖調',
+      accent: '#c26d3a',
+      defaultGrain: 20,
+      halation: 0.10,
+      pastelBloom: 0.08,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.14,
+      grade: {
+        lift: 9, contrast: 1.05, sat: 0.96,
+        rGain: 1.06, gGain: 1.01, bGain: 0.90,
+        shR: -2, shG: 6, shB: 6,
+        hiR: 17, hiG: 9, hiB: -12,
+        mono: false
+      },
+      tips: [
+        '致敬 70 年代美式新彩色攝影：高光帶著溫潤琥珀暖橘，暗部則藏著一點點青灰空氣感。',
+        '拍老屋、夕陽斜照的客廳、復古招牌或木質咖啡桌特別迷人。',
+        '跟「手寫明信片」的復古棕墨水搭在一起，就像從舊行李箱翻出來的旅行明信片。'
+      ]
+    },
+    {
+      id: 'realaace',
+      category: 'fuji',
+      code: 'REALA ACE',
+      label: 'REALA ACE / 真實立體',
+      name: '真實負片・自然立體',
+      accent: '#287a5e',
+      defaultGrain: 13,
+      halation: 0,
+      pastelBloom: 0,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.10,
+      grade: {
+        lift: 4, contrast: 1.12, sat: 0.97,
+        rGain: 1.01, gGain: 1.01, bGain: 1.00,
+        shR: -3, shG: 2, shB: 3,
+        hiR: 3, hiG: 2, hiB: -2,
+        mono: false
+      },
+      tips: [
+        '富士新一代旗艦模擬：忠實還原現場白平衡與膚色，同時維持硬朗立體的高反差與柔順高光。',
+        '不知道現場該選哪一捲、又怕套完濾鏡顏色失真時，切 REALA ACE 最萬用耐看。',
+        '無論晴天風景、人物或旅途隨手記錄都很穩，長期保存也不會看膩。'
+      ]
+    },
+    {
+      id: 'bleachbypass',
+      category: 'fuji',
+      code: 'BLEACH',
+      label: 'ETERNA BLEACH / 跳漂白',
+      name: '電影跳漂白・冷冽硬調',
+      accent: '#545c5e',
+      defaultGrain: 26,
+      halation: 0,
+      pastelBloom: 0,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.28,
+      grade: {
+        lift: -10, contrast: 1.36, sat: 0.42,
+        rGain: 0.98, gGain: 1.00, bGain: 1.02,
+        shR: -6, shG: 0, shB: 7,
+        hiR: 5, hiG: 4, hiB: 0,
+        mono: false
+      },
+      tips: [
+        '重現電影暗房「留銀跳漂白」工藝：極低飽和度搭配鋼鐵般的重黑高反差，故事感極強。',
+        '專拍陰雨鐵道、港灣倉庫、冷清地鐵站、金屬建築或濃重雲層。',
+        '搭配「拼貼印樣」三格電影模式與暗房炭黑底紙，直接像電影劇照分鏡。'
+      ]
+    },
+    {
+      id: 'velvia50',
+      category: 'fuji',
+      code: 'VELVIA 50',
+      label: 'FUJICHROME VELVIA 50',
+      name: '濃郁正片・風景彩度',
+      accent: '#1a8048',
+      defaultGrain: 11,
+      halation: 0,
+      pastelBloom: 0,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.14,
+      grade: {
+        lift: -4, contrast: 1.18, sat: 1.28,
+        rGain: 1.04, gGain: 1.04, bGain: 1.03,
+        shR: -4, shG: 2, shB: 6,
+        hiR: 6, hiG: 2, hiB: 4,
+        mono: false
+      },
+      tips: [
+        '傳奇風景反轉片：飽和度濃郁、綠葉與晚霞洋紅特別飽滿，最適合日出日落、山海與楓葉。',
+        '人像膚色套這捲容易偏紅，建議專攻自然大景、花季與藍天建築；若覺得太濃可把濾鏡濃度降到 65%。',
+        '對準天空亮處測光，深藍天空與濃綠山色會非常通透。'
+      ]
+    },
+    {
+      id: 'expiredleak',
+      category: 'fuji',
+      code: 'EXPIRED',
+      label: 'EXPIRED 400 / 過期漏光',
+      name: '過期底片・暖紅漏光',
+      accent: '#c94c2c',
+      defaultGrain: 30,
+      halation: 0.22,
+      pastelBloom: 0.12,
+      lightLeak: 0.56,
+      coarseGrain: false,
+      vignette: 0.22,
+      grade: {
+        lift: 15, contrast: 0.94, sat: 0.88,
+        rGain: 1.04, gGain: 1.02, bGain: 0.93,
+        shR: 6, shG: 10, shB: -4,
+        hiR: 15, hiG: 6, hiB: -10,
+        mono: false
+      },
+      tips: [
+        '呼應底片玩家與 X half 玩味濾鏡：模擬放了十年的過期膠捲，暗部微褪青黃並在片緣疊上自然光學漏光。',
+        '邊緣漏光會跟著濾鏡濃度同步縮放，想收斂一點把濃度拉到 60–75% 就很耐看。',
+        '適合日常抓拍、海邊散步或隨性的生活片段，不必追求構圖完美反而最有記憶感。'
+      ]
+    },
+
     // --- 夜景強化 (night) ---
     {
       id: 'night800t',
@@ -550,6 +710,142 @@
         '試著把主體塞進門框、鏡子反射或半開的百葉窗裡，帶出偷窺與疏離的電影感。',
         '高光會自然暈開微弱琥珀紅光暈，搭「黑膠唱片」或「拼貼印樣」三格電影模式很有畫面感。'
       ]
+    },
+    {
+      id: 'fanho',
+      category: 'artist',
+      code: 'FAN HO',
+      label: 'SHADOW & LIGHT / 何藩',
+      name: '何藩・香港光影銀鹽',
+      accent: '#3b352e',
+      defaultGrain: 24,
+      halation: 0,
+      pastelBloom: 0.08,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.36,
+      grade: {
+        lift: -10, contrast: 1.44, sat: 0,
+        rGain: 1, gGain: 1, bGain: 1,
+        shR: 0, shG: 0, shB: 0,
+        hiR: 0, hiG: 0, hiB: 0,
+        mono: true,
+        sCurve: 0.56,
+        monoTint: [10, 5, -6]
+      },
+      tips: [
+        '致敬香港光影大師何藩：鎖定清晨或午後低角度斜射光束、長階梯、巷口剪影與強烈明暗幾何切割。',
+        '對著亮部測光把周邊環境放心壓暗，這捲帶極微弱的暖紙銀鹽調性，能讓單一光柱更有戲劇舞台感。',
+        '拍人物時等對方走進唯一那塊陽光裡再按快門，簡潔的構圖最出大作氣勢。'
+      ]
+    },
+    {
+      id: 'eggleston',
+      category: 'artist',
+      code: 'EGGLESTON',
+      label: 'DYE TRANSFER / W.E.',
+      name: '艾格斯頓・染印濃彩',
+      accent: '#b83227',
+      defaultGrain: 18,
+      halation: 0,
+      pastelBloom: 0,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.14,
+      grade: {
+        lift: 2, contrast: 1.15, sat: 1.24,
+        rGain: 1.06, gGain: 1.00, bGain: 0.96,
+        shR: -4, shG: 0, shB: 6,
+        hiR: 11, hiG: 5, hiB: -8,
+        richReds: 0.32,
+        mono: false
+      },
+      tips: [
+        '致敬彩色攝影之父威廉·艾格斯頓的染印法（Dye-Transfer）：讓紅、黃、藍原色擁有沉甸甸的繪畫存在感。',
+        '專拍平常沒人注意的日常小景：加油站招牌、紅色天花板、復古車尾、塑膠椅或餐桌上的汽水杯。',
+        '試著把手機放低一點仰角拍，平凡物件會立刻產生荒誕又迷人的電影張力。'
+      ]
+    },
+    {
+      id: 'maier',
+      category: 'artist',
+      code: 'MAIER',
+      label: 'ROLLEI 6X6 / V.M.',
+      name: '薇薇安邁爾・中片幅街拍',
+      accent: '#786e5d',
+      defaultGrain: 17,
+      halation: 0,
+      pastelBloom: 0,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.18,
+      grade: {
+        lift: 5, contrast: 1.12, sat: 0.90,
+        rGain: 1.02, gGain: 1.01, bGain: 0.95,
+        shR: -3, shG: 3, shB: 4,
+        hiR: 9, hiG: 6, hiB: -7,
+        mono: false
+      },
+      tips: [
+        '致敬薇薇安·邁爾的 6x6 雙眼相機街拍：把手機放在腰部高度平視取景，拍城市路人、櫥窗倒影與鏡中自拍。',
+        '色彩克制微暖，沒有浮誇偏色，保留 50-60 年代紀實彩色中片幅的紮實中調。',
+        '進「暗房 → 裁切水平」切到 1:1 正方形比例，最能抓回雙眼腰平取景器的端正節奏。'
+      ]
+    },
+    {
+      id: 'ueda',
+      category: 'artist',
+      code: 'UEDA',
+      label: 'SAND DUNE BW / 植田調',
+      name: '植田正治・砂丘銀鹽',
+      accent: '#8a8e8c',
+      defaultGrain: 15,
+      halation: 0,
+      pastelBloom: 0.14,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.08,
+      grade: {
+        lift: 15, contrast: 1.03, sat: 0,
+        rGain: 1, gGain: 1, bGain: 1,
+        shR: 0, shG: 0, shB: 0,
+        hiR: 0, hiG: 0, hiB: 0,
+        mono: true,
+        sCurve: 0.20,
+        monoTint: [-2, 0, 4]
+      },
+      tips: [
+        '致敬鳥取大師植田正治的「植田調」：清透高雅的銀灰色階、暗部不死黑，像鋪開在沙丘上的極簡版畫。',
+        '刻意留出超大面積乾淨天空、沙地或海面，把人或傘安排在遠處當畫面裡的幾何音符。',
+        '和森山大道的狂野粗黑剛好相反，這捲講究的是安靜、留白與超現實的幽默感。'
+      ]
+    },
+    {
+      id: 'herzog',
+      category: 'artist',
+      code: 'HERZOG',
+      label: 'VANCOUVER SLIDE / F.H.',
+      name: '赫爾佐格・柯達克羅姆',
+      accent: '#9c4e2e',
+      defaultGrain: 20,
+      halation: 0,
+      pastelBloom: 0,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.19,
+      grade: {
+        lift: -2, contrast: 1.19, sat: 1.06,
+        rGain: 1.05, gGain: 1.00, bGain: 0.94,
+        shR: -8, shG: 1, shB: 10,
+        hiR: 13, hiG: 7, hiB: -11,
+        richReds: 0.22,
+        mono: false
+      },
+      tips: [
+        '致敬溫哥華街拍先驅弗雷德·赫爾佐格：模擬早期 Kodachrome 幻燈片，鐵鏽紅、琥珀黃與冷藍陰影層次極厚。',
+        '最適合有老式手繪招牌、理髮店紅藍燈、紅磚牆、斜陽街道與過街人群的復古街角。',
+        '陰影與高光都紮實飽滿，搭「沖印相紙」與「窄版印刷」字體很有時代檔案感。'
+      ]
     }
   ];
 
@@ -604,6 +900,13 @@
       weightSub: 500,
       trackTitle: 0.04,
       trackSub: 0.09
+    },
+    hand: {
+      family: '"Klee One", "YuKyokasho", "Hiragino Maru Gothic ProN", "DFKai-SB", "BiauKai", "KaiTi", "Noto Serif TC", cursive',
+      weightTitle: 500,
+      weightSub: 400,
+      trackTitle: 0.09,
+      trackSub: 0.11
     }
   };
 
@@ -613,6 +916,7 @@
     film35: '35mm黑邊',
     album: '黑膠唱片',
     lyric: '歌詞明信片',
+    postcard: '手寫明信片',
     collage: '拼貼印樣',
     ticket: '登機證'
   };
@@ -680,6 +984,14 @@
     lyricBody: '',
     lyricSong: '',
     lyricArtist: '',
+    // 手寫明信片與親筆向量筆跡
+    pcDir: 'horiz',          // 'horiz' | 'vert'
+    pcInk: 'navy',           // 'navy' | 'graphite' | 'sepia'
+    pcMsg: '',
+    pcSign: '',
+    pcPlace: '',
+    handPenWidth: 'fine',    // 'fine' | 'med' | 'bold'
+    handStrokes: [],         // [{ wFactor, pts: [{x, y, p}] }] normalized 0..1
     collageLayout: '2up',
     collageBg: 'cream',
     collageTitle: '',
@@ -776,7 +1088,19 @@
   const elOptPaperRow = $('optPaperRow');
   const elOptAlbumRow = $('optAlbumRow');
   const elOptLyricRow = $('optLyricRow');
+  const elOptPostcardRow = $('optPostcardRow');
   const elOptCollageRow = $('optCollageRow');
+  const elOpenHandPadBtn = $('openHandPadBtn');
+  const elHandStrokeStatus = $('handStrokeStatus');
+  const elClearHandQuickBtn = $('clearHandQuickBtn');
+  const elHandPadSheet = $('handPadSheet');
+  const elHandPadBackdrop = $('handPadBackdrop');
+  const elHandPadCloseBtn = $('handPadCloseBtn');
+  const elHandPadCanvas = $('handPadCanvas');
+  const elHandPadPlaceholder = $('handPadPlaceholder');
+  const elHandUndoBtn = $('handUndoBtn');
+  const elHandClearBtn = $('handClearBtn');
+  const elHandApplyBtn = $('handApplyBtn');
   const elOptTicketRow = $('optTicketRow');
   const elOptSimpleHint = $('optSimpleHint');
 
@@ -790,6 +1114,7 @@
   const elFieldsPaper = $('fieldsPaper');
   const elFieldsAlbum = $('fieldsAlbum');
   const elFieldsLyric = $('fieldsLyric');
+  const elFieldsPostcard = $('fieldsPostcard');
   const elFieldsCollage = $('fieldsCollage');
   const elFieldsTicket = $('fieldsTicket');
 
@@ -803,6 +1128,9 @@
   const elLyricBodyInput = $('lyricBodyInput');
   const elLyricSongInput = $('lyricSongInput');
   const elLyricArtistInput = $('lyricArtistInput');
+  const elPcMsgInput = $('pcMsgInput');
+  const elPcSignInput = $('pcSignInput');
+  const elPcPlaceInput = $('pcPlaceInput');
   const elCollageTitleInput = $('collageTitleInput');
   const elTicketFromInput = $('ticketFromInput');
   const elTicketToInput = $('ticketToInput');
@@ -919,7 +1247,7 @@
     'straighten', 'crop',
     'focusMode', 'focusAperture', 'focusSize', 'focusCrisp', 'focusAngle',
     'frame', 'fontStyle', 'dateStamp', 'paperMeta', 'albumObi',
-    'lyricVertical', 'collageLayout', 'collageBg', 'ticketDir',
+    'lyricVertical', 'pcDir', 'pcInk', 'collageLayout', 'collageBg', 'ticketDir',
     'ticketFrom', 'ticketTo', 'ticketNo', 'ticketNote'
   ];
 
@@ -1101,6 +1429,13 @@
     document.querySelectorAll('.seg-btn[data-lydir]').forEach((b) => {
       b.classList.toggle('active', b.dataset.lydir === (state.lyricVertical ? 'vert' : 'horiz'));
     });
+    document.querySelectorAll('.seg-btn[data-pcdir]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.pcdir === state.pcDir);
+    });
+    document.querySelectorAll('.ink-dot[data-pcink]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.pcink === state.pcInk);
+    });
+    updateHandStrokeStatus();
     document.querySelectorAll('.seg-btn[data-collage]').forEach((b) => {
       b.classList.toggle('active', b.dataset.collage === state.collageLayout);
     });
@@ -1421,6 +1756,45 @@
         scheduleRender(false);
       });
     });
+
+    // 手寫明信片版式與鋼筆墨水色
+    document.querySelectorAll('.seg-btn[data-pcdir]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(5);
+        document.querySelectorAll('.seg-btn[data-pcdir]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.pcDir = btn.dataset.pcdir;
+        schedulePersistLast();
+        scheduleRender(false);
+      });
+    });
+
+    document.querySelectorAll('.ink-dot[data-pcink]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(5);
+        document.querySelectorAll('.ink-dot[data-pcink]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.pcInk = btn.dataset.pcink;
+        redrawHandPadCanvas();
+        schedulePersistLast();
+        scheduleRender(false);
+      });
+    });
+
+    elPcMsgInput.addEventListener('input', () => {
+      state.pcMsg = elPcMsgInput.value;
+      scheduleRender(false);
+    });
+    elPcSignInput.addEventListener('input', () => {
+      state.pcSign = elPcSignInput.value;
+      scheduleRender(false);
+    });
+    elPcPlaceInput.addEventListener('input', () => {
+      state.pcPlace = elPcPlaceInput.value;
+      scheduleRender(false);
+    });
+
+    setupHandwritingPad();
 
     document.querySelectorAll('.seg-btn[data-collage]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1895,6 +2269,7 @@
     elOptPaperRow.classList.toggle('hidden', f !== 'paper');
     elOptAlbumRow.classList.toggle('hidden', f !== 'album');
     elOptLyricRow.classList.toggle('hidden', f !== 'lyric');
+    elOptPostcardRow.classList.toggle('hidden', f !== 'postcard');
     elOptCollageRow.classList.toggle('hidden', f !== 'collage');
     elOptTicketRow.classList.toggle('hidden', f !== 'ticket');
     elOptSimpleHint.classList.toggle('hidden', f !== 'film35');
@@ -1904,6 +2279,7 @@
     elFieldsPaper.classList.toggle('hidden', f !== 'paper');
     elFieldsAlbum.classList.toggle('hidden', f !== 'album');
     elFieldsLyric.classList.toggle('hidden', f !== 'lyric');
+    elFieldsPostcard.classList.toggle('hidden', f !== 'postcard');
     elFieldsCollage.classList.toggle('hidden', f !== 'collage');
     elFieldsTicket.classList.toggle('hidden', f !== 'ticket');
 
@@ -1949,6 +2325,7 @@
       if (film.category === 'artist') tagHtml = '<span class="fc-tag art">ART</span>';
       else if (film.category === 'regional') tagHtml = '<span class="fc-tag loc">LOC</span>';
       else if (film.category === 'night') tagHtml = '<span class="fc-tag ngt">NIGHT</span>';
+      else if (film.category === 'fuji') tagHtml = '<span class="fc-tag fuji">FUJI</span>';
       btn.innerHTML = `<div class="fc-top"><span class="fc-code">${film.code}</span>${tagHtml}</div><span class="fc-name">${film.name}</span>`;
       btn.addEventListener('click', () => selectFilm(film.id));
       elFilmWheel.appendChild(btn);
@@ -2004,6 +2381,9 @@
     } else if (film.category === 'night') {
       elTipsKicker.textContent = 'NIGHT RESCUE / 夜景強化小抄';
       elTipsFilmHeading.textContent = '這捲夜景底片怎麼拍最穩';
+    } else if (film.category === 'fuji') {
+      elTipsKicker.textContent = 'FUJI SIMULATION / 軟片模擬小抄';
+      elTipsFilmHeading.textContent = '這捲富士效果怎麼拍最對味';
     } else {
       elTipsKicker.textContent = 'FILM BOX BACK / 底片盒拍攝小抄';
       elTipsFilmHeading.textContent = '目前底片建議拍法';
@@ -2549,7 +2929,15 @@
             const s = t * t * (3 - 2 * t);
             const sc = g.sCurve || 0.35;
             const outY = (t * (1 - sc) + s * sc) * 255;
-            fr = fg = fb = outY;
+            if (g.monoTint) {
+              const midW = 1 - Math.abs(t - 0.5) * 1.4;
+              const tw = clamp(midW, 0.25, 1);
+              fr = outY + g.monoTint[0] * tw;
+              fg = outY + g.monoTint[1] * tw;
+              fb = outY + g.monoTint[2] * tw;
+            } else {
+              fr = fg = fb = outY;
+            }
           } else {
             fr = (fr - 128) * g.contrast + 128 + g.lift;
             fg = (fg - 128) * g.contrast + 128 + g.lift;
@@ -2580,6 +2968,18 @@
             if (g.deYellow && fr > fb && fg > fb) {
               const yell = clamp((Math.min(fr, fg) - fb) / 255, 0, 1);
               fb += yell * 26 * g.deYellow * 4;
+            }
+
+            if (g.deBlueRed) {
+              // Classic Chrome 標誌性抑制高彩度藍天與刺眼紅橘
+              const lRef = 0.299 * fr + 0.587 * fg + 0.114 * fb;
+              if (fb > lRef + 12) {
+                fb -= (fb - lRef) * g.deBlueRed * 1.35;
+                fg += (fb - lRef) * g.deBlueRed * 0.22;
+              }
+              if (fr > lRef + 14) {
+                fr -= (fr - lRef) * g.deBlueRed * 1.1;
+              }
             }
 
             if (g.sat !== 1) {
@@ -2644,6 +3044,10 @@
 
     if (film.halation > 0 && intensity > 0) {
       applyOpticalBloom(geoCanvas, film.halation * intensity * 0.58, 204, [255, 76, 32]);
+    }
+
+    if (film.lightLeak > 0 && intensity > 0) {
+      applyOpticalLightLeak(geoCanvas, film.lightLeak * intensity);
     }
 
     // 13. 光學景深與焦點微銳化對焦系統
@@ -2797,6 +3201,8 @@
         return wrapVinylObiCover(gradedMain, film);
       case 'lyric':
         return wrapLyricPostcard(gradedMain, film);
+      case 'postcard':
+        return wrapHandwrittenPostcard(gradedMain, film);
       case 'collage':
         return wrapCollageSheet(gradedMain, gradedSlots, film, isHighRes);
       case 'ticket':
@@ -2943,6 +3349,40 @@
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(soft, 0, 0, w, h);
+    ctx.restore();
+  }
+
+  // 光學邊緣漏光效果（模擬底片盒縫隙漏光，溫和紅橘琥珀漸層，不搶主體）
+  function applyOpticalLightLeak(targetCanvas, strength) {
+    const w = targetCanvas.width;
+    const h = targetCanvas.height;
+    const ctx = targetCanvas.getContext('2d');
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+
+    // 左側垂直暗橘紅柔光帶
+    const g1 = ctx.createLinearGradient(0, 0, w * 0.34, 0);
+    g1.addColorStop(0, `rgba(248, 78, 24, ${(0.52 * strength).toFixed(3)})`);
+    g1.addColorStop(0.42, `rgba(255, 138, 48, ${(0.22 * strength).toFixed(3)})`);
+    g1.addColorStop(1, 'rgba(255, 138, 48, 0)');
+    ctx.fillStyle = g1;
+    ctx.fillRect(0, 0, w * 0.36, h);
+
+    // 左上角柔和琥珀光斑
+    const g2 = ctx.createRadialGradient(w * 0.04, h * 0.14, 0, w * 0.06, h * 0.16, Math.max(w, h) * 0.42);
+    g2.addColorStop(0, `rgba(255, 196, 86, ${(0.38 * strength).toFixed(3)})`);
+    g2.addColorStop(0.5, `rgba(240, 88, 32, ${(0.16 * strength).toFixed(3)})`);
+    g2.addColorStop(1, 'rgba(240, 88, 32, 0)');
+    ctx.fillStyle = g2;
+    ctx.fillRect(0, 0, w, h);
+
+    // 右下極微弱呼應餘光
+    const g3 = ctx.createRadialGradient(w * 0.98, h * 0.88, 0, w * 0.96, h * 0.86, Math.max(w, h) * 0.26);
+    g3.addColorStop(0, `rgba(235, 72, 28, ${(0.22 * strength).toFixed(3)})`);
+    g3.addColorStop(1, 'rgba(235, 72, 28, 0)');
+    ctx.fillStyle = g3;
+    ctx.fillRect(0, 0, w, h);
+
     ctx.restore();
   }
 
@@ -3534,6 +3974,472 @@
       ctx.textAlign = 'left';
       drawSpacedText(ctx, formatPaperDate(state.dateText), padSide, creditY, metaSize * 0.10, pw * 0.25);
     }
+
+    return {
+      canvas: out,
+      meta: { canvasW: out.width, canvasH: out.height, photoRect: { x: padSide, y: padTop, w: pw, h: ph }, collageRects: [] }
+    };
+  }
+
+
+  // =========================================================
+  // 親筆手寫板（鋼筆壓力速度感平滑貝茲筆跡，向量縮放高解析無鋸齒）
+  // =========================================================
+  const INK_PALETTE = {
+    navy:     { main: '#1f334a', sub: '#506275', stamp: '#2c4259', rule: 'rgba(31, 51, 74, 0.14)' },
+    graphite: { main: '#333431', sub: '#6b6c67', stamp: '#4a4b47', rule: 'rgba(51, 52, 49, 0.14)' },
+    sepia:    { main: '#4f3728', sub: '#7d6554', stamp: '#6e4730', rule: 'rgba(79, 55, 40, 0.15)' }
+  };
+
+  function getPostcardInk() {
+    return INK_PALETTE[state.pcInk] || INK_PALETTE.navy;
+  }
+
+  function updateHandStrokeStatus() {
+    const n = state.handStrokes.length;
+    if (n > 0) {
+      elHandStrokeStatus.textContent = `已有親筆筆跡（${n} 筆，可改墨水色）`;
+      elClearHandQuickBtn.classList.remove('hidden');
+    } else {
+      elHandStrokeStatus.textContent = '可打字或直接手寫親筆簽名';
+      elClearHandQuickBtn.classList.add('hidden');
+    }
+    if (elHandPadPlaceholder) {
+      elHandPadPlaceholder.classList.toggle('hidden', n > 0);
+    }
+  }
+
+  function renderStrokesToContext(ctx, strokes, rx, ry, rw, rh, inkHex) {
+    if (!strokes || strokes.length === 0) return;
+    const baseThick = Math.max(1.6, Math.min(rw, rh) * 0.014);
+    ctx.save();
+    ctx.strokeStyle = inkHex;
+    ctx.fillStyle = inkHex;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    strokes.forEach((stroke) => {
+      const pts = stroke.pts;
+      if (!pts || pts.length === 0) return;
+      const mult = stroke.wFactor || 1;
+
+      if (pts.length === 1) {
+        const px = rx + pts[0].x * rw;
+        const py = ry + pts[0].y * rh;
+        ctx.beginPath();
+        ctx.arc(px, py, baseThick * mult * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+        return;
+      }
+
+      for (let i = 1; i < pts.length; i++) {
+        const p0 = pts[i - 1];
+        const p1 = pts[i];
+        const x0 = rx + p0.x * rw;
+        const y0 = ry + p0.y * rh;
+        const x1 = rx + p1.x * rw;
+        const y1 = ry + p1.y * rh;
+
+        const prevMidX = i === 1 ? x0 : rx + ((pts[i - 2].x + p0.x) * 0.5) * rw;
+        const prevMidY = i === 1 ? y0 : ry + ((pts[i - 2].y + p0.y) * 0.5) * rh;
+        const midX = (x0 + x1) * 0.5;
+        const midY = (y0 + y1) * 0.5;
+
+        const pressure = p1.p !== undefined ? p1.p : 1;
+        ctx.lineWidth = Math.max(1, baseThick * mult * pressure);
+        ctx.beginPath();
+        ctx.moveTo(prevMidX, prevMidY);
+        ctx.quadraticCurveTo(x0, y0, midX, midY);
+        ctx.stroke();
+      }
+    });
+    ctx.restore();
+  }
+
+  function redrawHandPadCanvas() {
+    if (!elHandPadCanvas) return;
+    const ctx = elHandPadCanvas.getContext('2d');
+    ctx.clearRect(0, 0, elHandPadCanvas.width, elHandPadCanvas.height);
+    renderStrokesToContext(
+      ctx,
+      state.handStrokes,
+      0, 0,
+      elHandPadCanvas.width,
+      elHandPadCanvas.height,
+      getPostcardInk().main
+    );
+    updateHandStrokeStatus();
+  }
+
+  function setupHandwritingPad() {
+    let drawing = false;
+    let curStroke = null;
+    let lastTime = 0;
+
+    const openPad = () => {
+      haptic(8);
+      elHandPadSheet.classList.remove('hidden');
+      elHandPadSheet.setAttribute('aria-hidden', 'false');
+      redrawHandPadCanvas();
+    };
+    const closePad = () => {
+      elHandPadSheet.classList.add('hidden');
+      elHandPadSheet.setAttribute('aria-hidden', 'true');
+      scheduleRender(false);
+    };
+
+    elOpenHandPadBtn.addEventListener('click', openPad);
+    elHandPadBackdrop.addEventListener('click', closePad);
+    elHandPadCloseBtn.addEventListener('click', closePad);
+    elHandApplyBtn.addEventListener('click', () => {
+      haptic(10);
+      closePad();
+      showToast(state.handStrokes.length > 0 ? '親筆筆跡已套用至明信片' : '已返回明信片預覽');
+    });
+
+    elClearHandQuickBtn.addEventListener('click', () => {
+      haptic(6);
+      state.handStrokes = [];
+      redrawHandPadCanvas();
+      scheduleRender(false);
+      showToast('已清除親筆筆跡');
+    });
+
+    elHandUndoBtn.addEventListener('click', () => {
+      haptic(5);
+      state.handStrokes.pop();
+      redrawHandPadCanvas();
+    });
+
+    elHandClearBtn.addEventListener('click', () => {
+      haptic(6);
+      state.handStrokes = [];
+      redrawHandPadCanvas();
+    });
+
+    document.querySelectorAll('.seg-btn[data-penw]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(5);
+        document.querySelectorAll('.seg-btn[data-penw]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.handPenWidth = btn.dataset.penw;
+      });
+    });
+
+    const getNormPt = (e) => {
+      const rect = elHandPadCanvas.getBoundingClientRect();
+      return {
+        x: clamp((e.clientX - rect.left) / Math.max(1, rect.width), 0, 1),
+        y: clamp((e.clientY - rect.top) / Math.max(1, rect.height), 0, 1)
+      };
+    };
+
+    const penFactor = () => state.handPenWidth === 'bold' ? 1.85 : state.handPenWidth === 'med' ? 1.3 : 0.85;
+
+    elHandPadCanvas.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      elHandPadCanvas.setPointerCapture && elHandPadCanvas.setPointerCapture(e.pointerId);
+      drawing = true;
+      const pt = getNormPt(e);
+      lastTime = performance.now();
+      curStroke = { wFactor: penFactor(), pts: [{ x: pt.x, y: pt.y, p: 1.05 }] };
+      state.handStrokes.push(curStroke);
+      redrawHandPadCanvas();
+    });
+
+    elHandPadCanvas.addEventListener('pointermove', (e) => {
+      if (!drawing || !curStroke) return;
+      e.preventDefault();
+      const pt = getNormPt(e);
+      const prev = curStroke.pts[curStroke.pts.length - 1];
+      const dist = Math.hypot(pt.x - prev.x, pt.y - prev.y);
+      if (dist < 0.004) return;
+      const now = performance.now();
+      const dt = Math.max(6, now - lastTime);
+      lastTime = now;
+      // 鋼筆速度感：慢寫微粗、快撇微細
+      const vel = dist / dt;
+      const p = clamp(1.25 - vel * 110, 0.58, 1.25);
+      curStroke.pts.push({ x: pt.x, y: pt.y, p });
+      redrawHandPadCanvas();
+    });
+
+    const finishStroke = () => {
+      drawing = false;
+      curStroke = null;
+    };
+    elHandPadCanvas.addEventListener('pointerup', finishStroke);
+    elHandPadCanvas.addEventListener('pointercancel', finishStroke);
+  }
+
+  // =========================================================
+  // 4B. 手寫字明信片相紙（橫版郵戳 / 直排書信，支援鋼筆字體＋親筆筆跡）
+  // =========================================================
+  function drawMinimalPostmark(ctx, cx, cy, r, placeText, dateStr, inkColor) {
+    ctx.save();
+    ctx.strokeStyle = inkColor;
+    ctx.fillStyle = inkColor;
+    ctx.globalAlpha = 0.58;
+    ctx.lineWidth = Math.max(1, r * 0.055);
+
+    // 外圓與內圓（經典日系圓形郵戳，乾淨克制無雜亂裝飾）
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.lineWidth = Math.max(0.8, r * 0.028);
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 0.84, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // 中間水平日期槽線
+    const barY1 = cy - r * 0.24;
+    const barY2 = cy + r * 0.24;
+    const chord = Math.sqrt(Math.max(0, r * r * 0.84 * 0.84 - r * r * 0.24 * 0.24));
+    ctx.beginPath();
+    ctx.moveTo(cx - chord, barY1);
+    ctx.lineTo(cx + chord, barY1);
+    ctx.moveTo(cx - chord, barY2);
+    ctx.lineTo(cx + chord, barY2);
+    ctx.stroke();
+
+    // 郵戳地名、日期與底部標記
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const topLabel = (placeText || 'DARKROOM').toUpperCase().slice(0, 10);
+    const fTop = Math.max(7, Math.round(r * 0.24));
+    const fMid = Math.max(7, Math.round(r * 0.26));
+
+    ctx.font = makeFontStr(600, fTop, true);
+    ctx.fillText(topLabel, cx, cy - r * 0.50, r * 1.25);
+
+    ctx.font = makeFontStr(600, fMid, true);
+    ctx.fillText(dateStr, cx, cy + r * 0.02, r * 1.45);
+
+    ctx.font = makeFontStr(500, fTop * 0.85, true);
+    ctx.fillText('POST', cx, cy + r * 0.52, r * 1.1);
+
+    // 三道極細波浪郵戳線（僅向右延伸）
+    ctx.lineWidth = Math.max(0.8, r * 0.032);
+    for (let k = -1; k <= 1; k++) {
+      const wy = cy + k * r * 0.24;
+      ctx.beginPath();
+      ctx.moveTo(cx + r * 1.12, wy);
+      ctx.quadraticCurveTo(cx + r * 1.38, wy - r * 0.09, cx + r * 1.62, wy);
+      ctx.quadraticCurveTo(cx + r * 1.86, wy + r * 0.09, cx + r * 2.08, wy);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function wrapHandwrittenPostcard(photoCanvas, film) {
+    const pw = photoCanvas.width;
+    const ph = photoCanvas.height;
+    const base = Math.min(pw, ph);
+    const ink = getPostcardInk();
+    const fMeta = state.fontStyle === 'gothic' ? FONTS.hand : getActiveFont();
+    const useHandFam = state.fontStyle === 'hand' ? FONTS.hand.family : fMeta.family;
+
+    const rawMsg = state.pcMsg.trim();
+    const msgLines = rawMsg ? rawMsg.split(/\s*\/\s*/).filter(Boolean).slice(0, 3) : [];
+    const signTxt = state.pcSign.trim();
+    const placeTxt = state.pcPlace.trim();
+    const dateStr = formatPaperDate(state.dateText);
+
+    if (state.pcDir === 'vert') {
+      // 日系直排手寫明信片（左相片＋右信箋留白＋直書文字／親筆筆跡＋淡郵戳）
+      const pad = Math.round(base * 0.058);
+      const colW = Math.round(base * 0.38);
+      const out = document.createElement('canvas');
+      out.width = pw + pad * 2 + colW;
+      out.height = ph + pad * 2;
+      const ctx = out.getContext('2d');
+
+      fillPaperTexture(ctx, out.width, out.height, '#f5f1e6', 6);
+      ctx.drawImage(photoCanvas, pad, pad);
+      maybeStampInRect(ctx, pad, pad, pw, ph);
+
+      ctx.strokeStyle = 'rgba(28, 26, 22, 0.10)';
+      ctx.lineWidth = Math.max(1, base * 0.0014);
+      ctx.strokeRect(pad, pad, pw, ph);
+
+      const zoneX = pad + pw + Math.round(pad * 0.72);
+      const zoneW = out.width - zoneX - pad;
+
+      // 極細直排信箋格線
+      ctx.strokeStyle = ink.rule;
+      ctx.lineWidth = Math.max(0.8, base * 0.001);
+      const cols = 3;
+      const colStep = zoneW / cols;
+      for (let i = 0; i < cols; i++) {
+        const lx = zoneX + colStep * i;
+        ctx.beginPath();
+        ctx.moveTo(lx, pad + ph * 0.04);
+        ctx.lineTo(lx, pad + ph * 0.76);
+        ctx.stroke();
+      }
+
+      // 寫入打字手記（直排從右向左）
+      if (msgLines.length > 0) {
+        const mSize = Math.max(13, Math.round(base * 0.026));
+        ctx.fillStyle = ink.main;
+        ctx.font = `400 ${mSize}px ${useHandFam}`;
+        msgLines.forEach((line, i) => {
+          const cx = zoneX + zoneW - colStep * (i + 0.5);
+          drawVerticalTextColumn(ctx, line, cx, pad + ph * 0.08, mSize * 1.32, ph * 0.66);
+        });
+      }
+
+      // 疊入親筆手寫向量筆跡
+      if (state.handStrokes.length > 0) {
+        const drawY = msgLines.length > 0 ? pad + ph * 0.52 : pad + ph * 0.16;
+        const drawH = msgLines.length > 0 ? ph * 0.24 : ph * 0.52;
+        renderStrokesToContext(ctx, state.handStrokes, zoneX, drawY, zoneW, drawH, ink.main);
+      }
+
+      // 右下角極簡郵戳與落款
+      const pmR = Math.round(base * 0.044);
+      drawMinimalPostmark(ctx, zoneX + pmR * 1.08, pad + ph - pmR * 1.05, pmR, placeTxt || film.code, dateStr, ink.stamp);
+
+      const metaSize = Math.max(9, Math.round(base * 0.016));
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = ink.main;
+      ctx.font = `400 ${Math.round(metaSize * 1.15)}px ${useHandFam}`;
+      drawSpacedText(ctx, signTxt || film.name, out.width - pad, pad + ph - metaSize * 1.5, metaSize * 0.08, zoneW * 0.65);
+
+      ctx.fillStyle = ink.sub;
+      ctx.font = makeFontStr(400, metaSize * 0.85, true);
+      drawSpacedText(ctx, dateStr, out.width - pad, pad + ph, metaSize * 0.08, zoneW * 0.65);
+
+      return {
+        canvas: out,
+        meta: { canvasW: out.width, canvasH: out.height, photoRect: { x: pad, y: pad, w: pw, h: ph }, collageRects: [] }
+      };
+    }
+
+    // 橫版手寫明信片（上方相片＋下方左側手寫信箋行線區＋右側極簡郵票框與郵戳）
+    const padSide = Math.round(base * 0.062);
+    const padTop = padSide;
+    const padBottom = Math.round(base * 0.34);
+
+    const out = document.createElement('canvas');
+    out.width = pw + padSide * 2;
+    out.height = ph + padTop + padBottom;
+    const ctx = out.getContext('2d');
+
+    fillPaperTexture(ctx, out.width, out.height, '#f5f1e6', 6);
+    ctx.drawImage(photoCanvas, padSide, padTop);
+    maybeStampInRect(ctx, padSide, padTop, pw, ph);
+
+    ctx.strokeStyle = 'rgba(28, 26, 22, 0.10)';
+    ctx.lineWidth = Math.max(1, base * 0.0014);
+    ctx.strokeRect(padSide, padTop, pw, ph);
+
+    const areaTop = padTop + ph + Math.round(padBottom * 0.14);
+    const areaH = padBottom - Math.round(padBottom * 0.26);
+    const splitX = padSide + Math.round(pw * 0.67);
+
+    // 左側手寫行線（三道極淡信箋線）
+    const noteW = splitX - padSide - Math.round(base * 0.036);
+    ctx.strokeStyle = ink.rule;
+    ctx.lineWidth = Math.max(0.8, base * 0.0011);
+    const lineYs = [
+      areaTop + areaH * 0.30,
+      areaTop + areaH * 0.58,
+      areaTop + areaH * 0.86
+    ];
+    lineYs.forEach((ly) => {
+      ctx.beginPath();
+      ctx.moveTo(padSide, ly);
+      ctx.lineTo(padSide + noteW, ly);
+      ctx.stroke();
+    });
+
+    // 打字手寫留言
+    const msgSize = Math.max(13, Math.round(base * 0.0255));
+    ctx.fillStyle = ink.main;
+    ctx.font = `400 ${msgSize}px ${useHandFam}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+
+    if (msgLines.length > 0) {
+      msgLines.forEach((line, idx) => {
+        drawSpacedText(ctx, line, padSide + 2, lineYs[idx] - Math.max(4, msgSize * 0.24), msgSize * 0.08, noteW - 4);
+      });
+    } else if (state.handStrokes.length === 0) {
+      ctx.fillStyle = ink.sub;
+      drawSpacedText(ctx, film.name, padSide + 2, lineYs[0] - Math.max(4, msgSize * 0.24), msgSize * 0.10, noteW - 4);
+    }
+
+    // 親筆手寫向量筆跡（若有打字則當親筆落款疊於下半部，若沒打字則鋪滿整個書寫區）
+    if (state.handStrokes.length > 0) {
+      const hasTyped = msgLines.length > 0;
+      const hx = padSide;
+      const hy = hasTyped ? areaTop + areaH * 0.36 : areaTop;
+      const hw = noteW;
+      const hh = hasTyped ? areaH * 0.62 : areaH * 0.96;
+      renderStrokesToContext(ctx, state.handStrokes, hx, hy, hw, hh, ink.main);
+    }
+
+    // 中央極細垂直分隔線
+    ctx.strokeStyle = ink.rule;
+    ctx.beginPath();
+    ctx.moveTo(splitX, areaTop + areaH * 0.08);
+    ctx.lineTo(splitX, areaTop + areaH * 0.92);
+    ctx.stroke();
+
+    // 右側極簡郵票框＋圓形郵戳＋署名
+    const rightX = splitX + Math.round(base * 0.032);
+    const rightW = out.width - padSide - rightX;
+    const stampW = Math.min(Math.round(rightW * 0.38), Math.round(areaH * 0.46));
+    const stampH = Math.round(stampW * 1.18);
+    const stampX = out.width - padSide - stampW;
+    const stampY = areaTop + Math.round(areaH * 0.04);
+
+    ctx.save();
+    ctx.strokeStyle = ink.sub;
+    ctx.globalAlpha = 0.42;
+    ctx.lineWidth = Math.max(0.9, base * 0.0012);
+    ctx.setLineDash([Math.max(2.5, base * 0.004), Math.max(2.5, base * 0.004)]);
+    ctx.strokeRect(stampX, stampY, stampW, stampH);
+    ctx.restore();
+
+    ctx.fillStyle = ink.sub;
+    ctx.globalAlpha = 0.55;
+    const stLbl = Math.max(7, Math.round(base * 0.011));
+    ctx.font = makeFontStr(500, stLbl, true);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('35MM', stampX + stampW / 2, stampY + stampH * 0.42);
+    ctx.fillText('AIR', stampX + stampW / 2, stampY + stampH * 0.62);
+    ctx.globalAlpha = 1;
+
+    // 圓形郵戳略為交疊在郵票框左側
+    const pmR = Math.min(Math.round(areaH * 0.25), Math.round(rightW * 0.22));
+    drawMinimalPostmark(
+      ctx,
+      rightX + pmR * 1.05,
+      stampY + stampH * 0.54,
+      pmR,
+      placeTxt || film.code,
+      dateStr,
+      ink.stamp
+    );
+
+    // 右下角署名與底片註記
+    const signSize = Math.max(10, Math.round(base * 0.0185));
+    const tinySize = Math.max(8, Math.round(base * 0.0125));
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'alphabetic';
+    if (signTxt) {
+      ctx.fillStyle = ink.main;
+      ctx.font = `400 ${signSize}px ${useHandFam}`;
+      drawSpacedText(ctx, `— ${signTxt}`, out.width - padSide, areaTop + areaH * 0.78, signSize * 0.08, rightW);
+    }
+    ctx.fillStyle = ink.sub;
+    ctx.font = makeFontStr(400, tinySize, true);
+    drawSpacedText(ctx, `${film.label} · ${dateStr}`, out.width - padSide, areaTop + areaH * 0.94, tinySize * 0.08, rightW);
 
     return {
       canvas: out,
