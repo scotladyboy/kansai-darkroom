@@ -55,7 +55,7 @@
     <!-- 富士綠機身飾條 -->
     <div class="fuji-stripe" aria-hidden="true">
       <span class="stripe-brand">SIMPLE DARKROOM 400</span>
-      <span class="stripe-spec">32 FILMS · POSTCARD · OFFLINE</span>
+      <span class="stripe-spec">41 FILMS · CINEMA · OFFLINE</span>
     </div>
 
     <!-- 中央取景／相紙台 -->
@@ -108,7 +108,9 @@
         <div class="film-toolbar">
           <div class="cat-pills" role="group" aria-label="濾鏡分類">
             <button class="cat-pill active" data-cat="all" type="button">全部</button>
-            <button class="cat-pill" data-cat="fuji" type="button">富士效果</button>
+            <button class="cat-pill" data-cat="fuji" type="button">富士</button>
+            <button class="cat-pill" data-cat="food" type="button">食物</button>
+            <button class="cat-pill" data-cat="fx" type="button">漏光過曝</button>
             <button class="cat-pill" data-cat="daily" type="button">日常</button>
             <button class="cat-pill" data-cat="night" type="button">夜景</button>
             <button class="cat-pill" data-cat="regional" type="button">地區</button>
@@ -305,6 +307,7 @@
             <button class="frame-opt" data-frame="postcard" type="button">手寫明信片</button>
             <button class="frame-opt" data-frame="collage" type="button">拼貼印樣</button>
             <button class="frame-opt" data-frame="ticket" type="button">登機證票根</button>
+            <button class="frame-opt" data-frame="cinema" type="button">電影票根</button>
           </div>
         </div>
 
@@ -345,10 +348,12 @@
 
               <div id="optAlbumRow" class="style-extra-row hidden">
                 <span class="extra-label">日盤側標</span>
-                <div class="seg-mini" role="group" aria-label="側標色系">
+                <div class="seg-mini seg-scroll" role="group" aria-label="側標色系">
                   <button class="seg-btn active" data-obi="dark" type="button">炭黑紙帶</button>
                   <button class="seg-btn" data-obi="cream" type="button">暖白紙帶</button>
                   <button class="seg-btn" data-obi="fuji" type="button">富士墨綠</button>
+                  <button class="seg-btn" data-obi="vermilion" type="button">朱紅首版</button>
+                  <button class="seg-btn" data-obi="indigo" type="button">藍染深夜</button>
                 </div>
               </div>
 
@@ -406,6 +411,20 @@
                 <div class="seg-mini" role="group" aria-label="機票票根方向">
                   <button class="seg-btn active" data-tdir="vert" type="button">直式票根</button>
                   <button class="seg-btn" data-tdir="horiz" type="button">橫式登機證</button>
+                </div>
+              </div>
+
+              <div id="optCinemaRow" class="style-extra-col hidden">
+                <div class="style-extra-row compact-top">
+                  <span class="extra-label">票面</span>
+                  <div class="seg-mini" role="group" aria-label="電影票面色調">
+                    <button class="seg-btn active" data-ctheme="cream" type="button">復古米紙</button>
+                    <button class="seg-btn" data-ctheme="dark" type="button">深夜影廳</button>
+                  </div>
+                  <div class="seg-mini" role="group" aria-label="電影票根方向">
+                    <button class="seg-btn active" data-cdir="vert" type="button">直式</button>
+                    <button class="seg-btn" data-cdir="horiz" type="button">橫式</button>
+                  </div>
                 </div>
               </div>
 
@@ -512,6 +531,28 @@
                   <label for="ticketNoteInput">註記</label>
                   <input id="ticketNoteInput" type="text" maxlength="14" value="WINDOW SEAT" placeholder="WINDOW / 35MM" />
                 </div>
+              </div>
+            </div>
+
+            <div id="fieldsCinema" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="cinemaTitleInput">片名</label>
+                <input id="cinemaTitleInput" type="text" maxlength="28" value="" placeholder="電影或主題名，輸空格留白" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+              <div class="ticket-pair">
+                <div class="input-inline compact">
+                  <label for="cinemaHallInput">影廳</label>
+                  <input id="cinemaHallInput" type="text" maxlength="14" value="HALL 01" placeholder="HALL 01" />
+                </div>
+                <div class="input-inline compact">
+                  <label for="cinemaSeatInput">座位</label>
+                  <input id="cinemaSeatInput" type="text" maxlength="10" value="G-12" placeholder="G-12" />
+                </div>
+              </div>
+              <div class="input-inline compact">
+                <label for="cinemaTimeInput">場次</label>
+                <input id="cinemaTimeInput" type="text" maxlength="16" value="21:30" placeholder="21:30 / LATE SHOW" />
               </div>
             </div>
           </div>

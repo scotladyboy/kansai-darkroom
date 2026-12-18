@@ -1613,3 +1613,30 @@ input[type="range"]::-webkit-slider-thumb {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* v3.6 新增：食物／光效底片標籤與多項側標橫向捲動 */
+.fc-tag.food {
+  background: rgba(214, 148, 56, 0.25);
+  color: #f3cc8d;
+}
+
+.fc-tag.fx {
+  background: rgba(224, 96, 72, 0.28);
+  color: #f7b0a1;
+}
+
+.seg-mini.seg-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.seg-mini.seg-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.seg-mini.seg-scroll .seg-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}

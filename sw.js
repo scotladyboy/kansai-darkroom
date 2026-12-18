@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kansai-darkroom-v3.5.2';
+const CACHE_NAME = 'kansai-darkroom-v3.6.0';
 const FONT_CACHE = 'kansai-darkroom-fonts-v1';
 const CORE_ASSETS = [
   './',

@@ -2,7 +2,7 @@
   'use strict';
 
   // =========================================================
-  // 三十二捲底片：6 日常 + 6 富士效果 + 5 夜景強化 + 5 地區感性 + 10 攝影師藝術
+  // 四十一捲底片：5 日常 + 8 富士模擬 + 4 食物專用 + 4 漏光過曝 + 5 夜景強化 + 5 地區感性 + 10 攝影師藝術
   // =========================================================
   const FILMS = [
     // --- 日常底片 (daily) ---
@@ -29,32 +29,6 @@
         '順光或微陰天最穩，主體距離至少 1 公尺以上，像真的即可拍一樣放輕鬆構圖。',
         '拍白牆、天空或淺色招牌時，手機測光往下微調 -0.3 EV，青綠色陰影會更自然。',
         '保留一點前景雜物（路標、電線、杯緣），日常隨手拍的生活氣息最對味。'
-      ]
-    },
-    {
-      id: 'classicneg',
-      category: 'daily',
-      code: 'CL NEG',
-      label: 'CLASSIC NEG 400',
-      name: '經典負片街拍',
-      accent: '#b84a2c',
-      defaultGrain: 24,
-      halation: 0,
-      pastelBloom: 0,
-      coarseGrain: false,
-      vignette: 0.18,
-      grade: {
-        lift: 6, contrast: 1.18, sat: 0.90,
-        rGain: 1.05, gGain: 0.99, bGain: 0.96,
-        shR: -9, shG: 3, shB: 10,
-        hiR: 12, hiG: 3, hiB: -9,
-        redShift: 0.08,
-        mono: false
-      },
-      tips: [
-        '拍前點螢幕把手機曝光往下拉 -0.3 至 -0.7 EV，經典負片的硬朗反差與暗部青調才會出來。',
-        '紅、橘、木頭、磚牆與陰天柏油路是最容易出片的配色組合。',
-        '盡量抓有明確受光面與陰影面的角度，避開正中午完全平坦的死白光。'
       ]
     },
     {
@@ -162,6 +136,62 @@
 
 
     // --- 富士軟片模擬與效果底片 (fuji) ---
+    {
+      id: 'classicneg',
+      category: 'fuji',
+      code: 'CLASSIC Neg.',
+      label: 'CLASSIC Neg.',
+      name: '富士經典負片・硬朗青紅',
+      accent: '#b84a2c',
+      defaultGrain: 24,
+      halation: 0,
+      pastelBloom: 0,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.18,
+      grade: {
+        lift: 5, contrast: 1.24, sat: 0.89,
+        rGain: 1.05, gGain: 0.99, bGain: 0.96,
+        shR: -12, shG: 6, shB: 11,
+        hiR: 15, hiG: 4, hiB: -10,
+        redShift: 0.12,
+        greenCool: 0.16,
+        sCurveColor: 0.22,
+        mono: false
+      },
+      tips: [
+        '以 SUPERIA 彩色負片為藍本：暗部透青綠、亮部帶暖紅琥珀，紅磚與陰天街景最出片。',
+        '拍前點螢幕微降 -0.3 至 -0.7 EV，硬朗反差與色階位移會更貼近富士機身直出。',
+        '避開完全平光的大太陽，抓斜射光與陰影交界最有層次。'
+      ]
+    },
+    {
+      id: 'fortiasp',
+      category: 'fuji',
+      code: 'FORTIA SP',
+      label: 'FUJICHROME fortia SP',
+      name: '富士櫻花正片・極致鮮艷',
+      accent: '#c94378',
+      defaultGrain: 9,
+      halation: 0,
+      pastelBloom: 0.08,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.13,
+      grade: {
+        lift: -4, contrast: 1.21, sat: 1.34,
+        rGain: 1.05, gGain: 1.01, bGain: 1.05,
+        shR: -5, shG: -1, shB: 10,
+        hiR: 9, hiG: 2, hiB: 6,
+        magentaBloom: 0.24,
+        mono: false
+      },
+      tips: [
+        '富士傳奇限定版正片（ISO 50）：洋紅、櫻花粉與晴空藍極度飽滿通透，專為花季與晚霞而生。',
+        '拍櫻花、夕陽、彩繪看板或海天一色特別耀眼；若覺得彩度太高，將濾鏡濃度收在 70% 左右最耐看。',
+        '順光或側逆光對花瓣亮部測光，能保留正片特有的通透立體感。'
+      ]
+    },
     {
       id: 'classicchrome',
       category: 'fuji',
@@ -317,6 +347,230 @@
         '呼應底片玩家與 X half 玩味濾鏡：模擬放了十年的過期膠捲，暗部微褪青黃並在片緣疊上自然光學漏光。',
         '邊緣漏光會跟著濾鏡濃度同步縮放，想收斂一點把濃度拉到 60–75% 就很耐看。',
         '適合日常抓拍、海邊散步或隨性的生活片段，不必追求構圖完美反而最有記憶感。'
+      ]
+    },
+
+
+    // --- 食物專用軟片 (food) ---
+    {
+      id: 'food_kissa',
+      category: 'food',
+      code: 'KISSA',
+      label: 'KISSATEN 400 / 喫茶',
+      name: '喫茶店・焦糖暖香',
+      accent: '#9e6234',
+      defaultGrain: 15,
+      halation: 0.08,
+      pastelBloom: 0.10,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.15,
+      grade: {
+        lift: 5, contrast: 1.12, sat: 1.04,
+        rGain: 1.06, gGain: 1.01, bGain: 0.91,
+        shR: 3, shG: 0, shB: -4,
+        hiR: 13, hiG: 7, hiB: -9,
+        foodWarm: 0.18,
+        mono: false
+      },
+      tips: [
+        '專為深色木桌、手沖咖啡、焦糖布丁、厚片吐司與昭和喫茶店調校，微壓綠色燈偏。',
+        '坐窗邊用 2x 焦段微俯拍，搭配「對焦 → 單點景深」鎖在杯緣或布丁表面最討喜。',
+        '若室內燈光已經很橘，進「暗房」把色溫微降 -8 至 -15 會更清爽。'
+      ]
+    },
+    {
+      id: 'food_fresh',
+      category: 'food',
+      code: 'SHOKUDO',
+      label: 'DAILY TABLE / 食卓',
+      name: '食卓日和・清爽食慾',
+      accent: '#d17b3f',
+      defaultGrain: 10,
+      halation: 0,
+      pastelBloom: 0.06,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.06,
+      grade: {
+        lift: 8, contrast: 1.07, sat: 1.12,
+        rGain: 1.04, gGain: 1.03, bGain: 0.96,
+        shR: -1, shG: 3, shB: 3,
+        hiR: 8, hiG: 5, hiB: -4,
+        foodWarm: 0.22,
+        mono: false
+      },
+      tips: [
+        '自然光定食、早午餐、生魚片、沙拉與抹茶甜點的萬用捲，同時保住暖紅食慾感與翠綠菜色。',
+        '避開頂燈死打，讓側光勾出醬汁與米飯的反光，畫面乾淨又開胃。',
+        '適合搭配「沖印相紙」或「拼貼印樣」雙格紀錄一桌菜色。'
+      ]
+    },
+    {
+      id: 'food_dessert',
+      category: 'food',
+      code: 'PATISSERIE',
+      label: 'CREAM SOFT / 洋菓子',
+      name: '洋菓子・奶油柔甜',
+      accent: '#c98e96',
+      defaultGrain: 9,
+      halation: 0,
+      pastelBloom: 0.24,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.04,
+      grade: {
+        lift: 15, contrast: 0.94, sat: 0.96,
+        rGain: 1.03, gGain: 1.02, bGain: 1.01,
+        shR: 2, shG: 5, shB: 9,
+        hiR: 10, hiG: 7, hiB: 4,
+        deYellow: 0.14,
+        mono: false
+      },
+      tips: [
+        '適合奶油蛋糕、霜淇淋、百匯聖代、淺焙拿鐵與白瓷餐具，高光帶著淡淡奶霜柔霧。',
+        '拍前可將手機曝光拉亮 +0.3 EV，白色盤面與桌巾會透出乾淨空氣感。',
+        '搭配「手寫明信片」或「細明宋體」寫上店名很有咖啡巡禮雜誌感。'
+      ]
+    },
+    {
+      id: 'food_yatai',
+      category: 'food',
+      code: 'YATAI',
+      label: 'LATE RAMEN / 屋台',
+      name: '深夜屋台・油亮煙火',
+      accent: '#b84625',
+      defaultGrain: 17,
+      halation: 0.16,
+      pastelBloom: 0,
+      lightLeak: 0,
+      coarseGrain: false,
+      vignette: 0.18,
+      nightDefaults: { nightLift: 14, highlightRoll: 24, chromaDenoise: 18, sodiumFix: 24 },
+      grade: {
+        lift: -2, contrast: 1.19, sat: 1.14,
+        rGain: 1.05, gGain: 1.00, bGain: 0.93,
+        shR: -4, shG: 1, shB: 4,
+        hiR: 13, hiG: 6, hiB: -8,
+        foodWarm: 0.26,
+        mono: false
+      },
+      tips: [
+        '專拍拉麵湯面油光、串燒焦香、鐵板燒與夜市小吃，暗部紮實且讓暖光澤跳出來。',
+        '靠近湯碗以 45 度角拍攝並抓熱氣升起的瞬間，反差與立體感最強。',
+        '若店內黃燈太重，切進「暗房 → 夜景救援」微調「去黃綠燈」即可收乾淨。'
+      ]
+    },
+
+    // --- 漏光與過度曝光特效 (fx) ---
+    {
+      id: 'fx_sunburn',
+      category: 'fx',
+      code: 'SUNBURN',
+      label: 'FIRST FRAME / 暖橘漏光',
+      name: '暖橘燒邊・片頭漏光',
+      accent: '#d95729',
+      defaultGrain: 26,
+      halation: 0.28,
+      pastelBloom: 0.14,
+      lightLeak: 0.84,
+      lightLeakStyle: 'sunburn-edge',
+      coarseGrain: false,
+      vignette: 0.20,
+      grade: {
+        lift: 11, contrast: 1.04, sat: 0.95,
+        rGain: 1.06, gGain: 1.01, bGain: 0.92,
+        shR: 4, shG: 5, shB: -4,
+        hiR: 15, hiG: 7, hiB: -10,
+        mono: false
+      },
+      tips: [
+        '模擬底片卷第一張「燒片頭」效果，右側與邊角疊入濃郁琥珀橘紅光帶。',
+        '把主體放在畫面偏左或中央，讓右側漏光自然包住背景，最有底片意外驚喜感。',
+        '漏光強度會跟著「濾鏡濃度」滑桿即時縮放。'
+      ]
+    },
+    {
+      id: 'fx_prism',
+      category: 'fx',
+      code: 'PRISM LEAK',
+      label: 'DUAL LEAK / 雙色漏光',
+      name: '紅藍雙漏・迷幻片尾',
+      accent: '#91469c',
+      defaultGrain: 25,
+      halation: 0.30,
+      pastelBloom: 0.12,
+      lightLeak: 0.80,
+      lightLeakStyle: 'prism-dual',
+      coarseGrain: false,
+      vignette: 0.22,
+      grade: {
+        lift: 8, contrast: 1.11, sat: 1.02,
+        rGain: 1.01, gGain: 0.98, bGain: 1.07,
+        shR: -6, shG: 2, shB: 14,
+        hiR: 12, hiG: 3, hiB: 6,
+        mono: false
+      },
+      tips: [
+        '左右兩側分別疊上洋紅暖光與深藍紫冷光，像老式塑膠相機在黃昏與夜色交界漏進的光線。',
+        '拍演唱會散場、霓虹街道、夕陽海邊或移動中的車窗風景特別有迷幻氛圍。',
+        '搭配「黑膠唱片」朱紅或藍染側標，直接像獨立樂團單曲封面。'
+      ]
+    },
+    {
+      id: 'fx_overexp',
+      category: 'fx',
+      code: 'OVEREXP +2',
+      label: 'OVEREXPOSED +2EV',
+      name: '過曝高調・白晝溢光',
+      accent: '#d6c3a5',
+      defaultGrain: 14,
+      halation: 0,
+      pastelBloom: 0.44,
+      lightLeak: 0,
+      overexpose: 0.72,
+      coarseGrain: false,
+      vignette: 0.03,
+      grade: {
+        lift: 22, contrast: 0.84, sat: 0.82,
+        rGain: 1.03, gGain: 1.03, bGain: 1.02,
+        shR: 3, shG: 7, shB: 11,
+        hiR: 12, hiG: 10, hiB: 6,
+        deYellow: 0.10,
+        mono: false
+      },
+      tips: [
+        '模擬底片刻意過曝 +2 檔的柔和肩部曲線：高光奶白溢光、暗部浮成輕盈粉霧，像記憶裡發白的盛夏午後。',
+        '原本偏暗或反差太死硬的逆光、窗邊與海景照，套這捲會立刻變溫柔通透。',
+        '想再收一點亮度，只要把濾鏡濃度降到 60–75% 或微調曝光即可。'
+      ]
+    },
+    {
+      id: 'fx_haloburn',
+      category: 'fx',
+      code: 'HALO BURN',
+      label: 'SOLAR FLARE / 炙白',
+      name: '炙白過曝・金光眩暈',
+      accent: '#e0a458',
+      defaultGrain: 18,
+      halation: 0.24,
+      pastelBloom: 0.54,
+      lightLeak: 0.56,
+      lightLeakStyle: 'flare-top',
+      overexpose: 0.84,
+      coarseGrain: false,
+      vignette: 0.04,
+      grade: {
+        lift: 20, contrast: 0.86, sat: 0.86,
+        rGain: 1.06, gGain: 1.03, bGain: 0.96,
+        shR: 6, shG: 6, shB: 2,
+        hiR: 16, hiG: 11, hiB: -4,
+        mono: false
+      },
+      tips: [
+        '模擬直對太陽按下快門的強光眩暈：頂部灑落金色過曝耀光，畫面邊緣如被陽光融化。',
+        '拍晴天逆光人像、樹影間隙、海面反光與夏末街道特別有青春電影的熾熱感。',
+        '搭配「拼貼印樣」三格電影模式，很有日劇片頭的夏日殘影。'
       ]
     },
 
@@ -993,7 +1247,8 @@
     lyric: '歌詞明信片',
     postcard: '手寫明信片',
     collage: '拼貼印樣',
-    ticket: '登機證'
+    ticket: '登機證',
+    cinema: '電影票根'
   };
 
   const LS_LAST = 'kd_last_settings_v33';
@@ -1077,6 +1332,13 @@
     ticketTo: 'KIX',
     ticketNo: 'CI 156',
     ticketNote: 'WINDOW SEAT',
+    // 電影票根
+    cinemaTheme: 'cream',    // 'cream' | 'dark'
+    cinemaDir: 'vert',       // 'vert' | 'horiz'
+    cinemaTitle: '',
+    cinemaHall: 'HALL 01',
+    cinemaSeat: 'G-12',
+    cinemaTime: '21:30',
     // 互動與系統設定
     comparing: false,
     isDraft: false,
@@ -1182,6 +1444,7 @@
   const elHandClearBtn = $('handClearBtn');
   const elHandApplyBtn = $('handApplyBtn');
   const elOptTicketRow = $('optTicketRow');
+  const elOptCinemaRow = $('optCinemaRow');
   const elOptSimpleHint = $('optSimpleHint');
 
   const elAddCollageBtn = $('addCollageBtn');
@@ -1197,6 +1460,7 @@
   const elFieldsPostcard = $('fieldsPostcard');
   const elFieldsCollage = $('fieldsCollage');
   const elFieldsTicket = $('fieldsTicket');
+  const elFieldsCinema = $('fieldsCinema');
 
   const elDateStampToggle = $('dateStampToggle');
   const elDateStampInput = $('dateStampInput');
@@ -1216,6 +1480,10 @@
   const elTicketToInput = $('ticketToInput');
   const elTicketNoInput = $('ticketNoInput');
   const elTicketNoteInput = $('ticketNoteInput');
+  const elCinemaTitleInput = $('cinemaTitleInput');
+  const elCinemaHallInput = $('cinemaHallInput');
+  const elCinemaSeatInput = $('cinemaSeatInput');
+  const elCinemaTimeInput = $('cinemaTimeInput');
   const elToast = $('toast');
 
   function formatFStop(val) {
@@ -1251,6 +1519,17 @@
   // =========================================================
   function clamp(v, lo, hi) {
     return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  // 輸入空格視為刻意留空，不帶出預設文字
+  function resolveTextField(rawVal, fallback) {
+    if (rawVal === null || rawVal === undefined || rawVal === '') return fallback;
+    if (rawVal.trim() === '') return '';
+    return rawVal.trim();
+  }
+
+  function isBlankOverride(rawVal) {
+    return typeof rawVal === 'string' && rawVal.length > 0 && rawVal.trim() === '';
   }
 
   function haptic(pattern) {
@@ -1298,6 +1577,7 @@
       state.lyricBody, state.lyricSong, state.lyricArtist,
       state.pcMsg, state.pcSign, state.pcPlace,
       state.collageTitle, state.ticketFrom, state.ticketTo, state.ticketNo, state.ticketNote,
+      state.cinemaTitle, state.cinemaHall, state.cinemaSeat, state.cinemaTime,
       '極簡古典細明宋體傳承台灣粉圓霞鶩文楷芫荽硬筆細字鋼筆隨性麥克筆'
     ].filter(Boolean).join('');
   }
@@ -1387,7 +1667,8 @@
     'focusMode', 'focusAperture', 'focusSize', 'focusCrisp', 'focusAngle',
     'frame', 'fontStyle', 'dateStamp', 'paperMeta', 'albumObi',
     'lyricVertical', 'pcDir', 'pcInk', 'collageLayout', 'collageBg', 'ticketDir',
-    'ticketFrom', 'ticketTo', 'ticketNo', 'ticketNote'
+    'ticketFrom', 'ticketTo', 'ticketNo', 'ticketNote',
+    'cinemaTheme', 'cinemaDir', 'cinemaHall', 'cinemaSeat', 'cinemaTime'
   ];
 
   function captureRecipeSnapshot() {
@@ -1587,6 +1868,12 @@
     document.querySelectorAll('.seg-btn[data-tdir]').forEach((b) => {
       b.classList.toggle('active', b.dataset.tdir === state.ticketDir);
     });
+    document.querySelectorAll('.seg-btn[data-ctheme]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.ctheme === state.cinemaTheme);
+    });
+    document.querySelectorAll('.seg-btn[data-cdir]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.cdir === state.cinemaDir);
+    });
 
     elDateStampToggle.checked = !!state.dateStamp;
     elPaperMetaToggle.checked = !!state.paperMeta;
@@ -1594,10 +1881,14 @@
     elTicketToInput.value = state.ticketTo;
     elTicketNoInput.value = state.ticketNo;
     elTicketNoteInput.value = state.ticketNote;
+    elCinemaTitleInput.value = state.cinemaTitle;
+    elCinemaHallInput.value = state.cinemaHall;
+    elCinemaSeatInput.value = state.cinemaSeat;
+    elCinemaTimeInput.value = state.cinemaTime;
     elHapticsToggle.checked = !!state.haptics;
 
     if (state.frame !== 'none') ensureFontReady(state.fontStyle, false);
-    if (state.frame === 'ticket') ensureFontReady('mono', false);
+    if (state.frame === 'ticket' || state.frame === 'cinema') ensureFontReady('mono', false);
     if (state.frame === 'postcard') setHandPadOrientation(state.pcDir);
     syncFrameControlVisibility();
     renderCollageSlotButtons();
@@ -1983,6 +2274,29 @@
       });
     });
 
+    document.querySelectorAll('.seg-btn[data-ctheme]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(5);
+        document.querySelectorAll('.seg-btn[data-ctheme]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.cinemaTheme = btn.dataset.ctheme;
+        schedulePersistLast();
+        scheduleRender(false);
+      });
+    });
+
+    document.querySelectorAll('.seg-btn[data-cdir]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(5);
+        document.querySelectorAll('.seg-btn[data-cdir]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.cinemaDir = btn.dataset.cdir;
+        updateStageHintAndRecenter();
+        schedulePersistLast();
+        scheduleRender(false);
+      });
+    });
+
     document.querySelectorAll('[data-blur]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (document.activeElement && document.activeElement.blur) {
@@ -2073,6 +2387,30 @@
     elTicketNoteInput.addEventListener('input', () => {
       ensureFontReady(state.fontStyle, false);
       state.ticketNote = elTicketNoteInput.value;
+      schedulePersistLast();
+      scheduleRender(false);
+    });
+
+    elCinemaTitleInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
+      state.cinemaTitle = elCinemaTitleInput.value;
+      scheduleRender(false);
+    });
+    elCinemaHallInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
+      state.cinemaHall = elCinemaHallInput.value;
+      schedulePersistLast();
+      scheduleRender(false);
+    });
+    elCinemaSeatInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
+      state.cinemaSeat = elCinemaSeatInput.value;
+      schedulePersistLast();
+      scheduleRender(false);
+    });
+    elCinemaTimeInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
+      state.cinemaTime = elCinemaTimeInput.value;
       schedulePersistLast();
       scheduleRender(false);
     });
@@ -2329,6 +2667,7 @@
     if (state.frame === 'collage') return true;
     if (state.frame === 'album') return true;
     if (state.frame === 'ticket' && state.ticketDir === 'horiz') return true;
+    if (state.frame === 'cinema' && state.cinemaDir === 'horiz') return true;
     if (state.crop !== 'orig') return true;
     return false;
   }
@@ -2404,7 +2743,7 @@
       document.activeElement.blur();
     }
     if (frameId !== 'none') ensureFontReady(state.fontStyle, false);
-    if (frameId === 'ticket') ensureFontReady('mono', false);
+    if (frameId === 'ticket' || frameId === 'cinema') ensureFontReady('mono', false);
     if (frameId === 'postcard') setHandPadOrientation(state.pcDir);
     syncFrameControlVisibility();
     renderCollageSlotButtons();
@@ -2437,6 +2776,7 @@
     elOptPostcardRow.classList.toggle('hidden', f !== 'postcard');
     elOptCollageRow.classList.toggle('hidden', f !== 'collage');
     elOptTicketRow.classList.toggle('hidden', f !== 'ticket');
+    elOptCinemaRow.classList.toggle('hidden', f !== 'cinema');
     elOptSimpleHint.classList.toggle('hidden', f !== 'film35');
 
     const noTextFields = (f === 'none' || f === 'film35');
@@ -2447,6 +2787,7 @@
     elFieldsPostcard.classList.toggle('hidden', f !== 'postcard');
     elFieldsCollage.classList.toggle('hidden', f !== 'collage');
     elFieldsTicket.classList.toggle('hidden', f !== 'ticket');
+    elFieldsCinema.classList.toggle('hidden', f !== 'cinema');
 
     const hasExtras = state.slots.slice(1).some((s) => s && !s.isClone);
     elClearCollageBtn.classList.toggle('hidden', !hasExtras);
@@ -2491,6 +2832,8 @@
       else if (film.category === 'regional') tagHtml = '<span class="fc-tag loc">LOC</span>';
       else if (film.category === 'night') tagHtml = '<span class="fc-tag ngt">NIGHT</span>';
       else if (film.category === 'fuji') tagHtml = '<span class="fc-tag fuji">FUJI</span>';
+      else if (film.category === 'food') tagHtml = '<span class="fc-tag food">FOOD</span>';
+      else if (film.category === 'fx') tagHtml = '<span class="fc-tag fx">FX</span>';
       btn.innerHTML = `<div class="fc-top"><span class="fc-code">${film.code}</span>${tagHtml}</div><span class="fc-name">${film.name}</span>`;
       btn.addEventListener('click', () => selectFilm(film.id));
       elFilmWheel.appendChild(btn);
@@ -2549,6 +2892,12 @@
     } else if (film.category === 'fuji') {
       elTipsKicker.textContent = 'FUJI SIMULATION / 軟片模擬小抄';
       elTipsFilmHeading.textContent = '這捲富士效果怎麼拍最對味';
+    } else if (film.category === 'food') {
+      elTipsKicker.textContent = 'FOOD FILM / 餐桌美食小抄';
+      elTipsFilmHeading.textContent = '這捲食物底片怎麼拍最開胃';
+    } else if (film.category === 'fx') {
+      elTipsKicker.textContent = 'OPTICAL FX / 漏光與過曝小抄';
+      elTipsFilmHeading.textContent = '這捲光效底片怎麼拍最自然';
     } else {
       elTipsKicker.textContent = 'FILM BOX BACK / 底片盒拍攝小抄';
       elTipsFilmHeading.textContent = '目前底片建議拍法';
@@ -3147,6 +3496,69 @@
               }
             }
 
+            if (g.greenCool && fg > fr && fg > fb) {
+              // CLASSIC Neg. 標誌性將草綠微推往冷青松綠
+              const gDom = clamp((fg - Math.max(fr, fb)) / 255, 0, 1);
+              fr -= gDom * 26 * g.greenCool * 5;
+              fb += gDom * 18 * g.greenCool * 5;
+            }
+
+            if (g.magentaBloom) {
+              // FUJICHROME fortia SP 招牌櫻花粉／洋紅／鮮花通透發色
+              if (fr > fg + 6) {
+                const pinkW = clamp((fr - fg) / 255, 0, 1) * g.magentaBloom;
+                fr += pinkW * 44;
+                fb += pinkW * 26;
+                fg -= pinkW * 8;
+              }
+            }
+
+            if (g.foodWarm) {
+              // 餐桌食物底片：微提暖紅橘光澤、輕收病態綠偏
+              if (fr >= fg && fr > fb) {
+                const warmW = clamp((fr - fb) / 255, 0, 1) * g.foodWarm;
+                fr += warmW * 22;
+                fg += warmW * 8;
+              } else if (fg > fr + 10 && fg > fb + 10) {
+                const gCast = clamp((fg - fr) / 255, 0, 1) * g.foodWarm;
+                fg -= gCast * 10;
+              }
+            }
+
+            if (g.sCurveColor) {
+              const sc = g.sCurveColor;
+              const applyS = (v) => {
+                const tn = clamp(v / 255, 0, 1);
+                const sv = tn * tn * (3 - 2 * tn);
+                return (tn * (1 - sc) + sv * sc) * 255;
+              };
+              fr = applyS(fr);
+              fg = applyS(fg);
+              fb = applyS(fb);
+            }
+
+            if (film.overexpose > 0) {
+              // 過度曝光底片肩部曲線：平順拉亮並柔化高光，暗部微浮成透亮粉霧，不死切
+              const ov = film.overexpose;
+              const liftOne = (v) => {
+                const tn = clamp(v / 255, 0, 1);
+                const boosted = 1 - Math.pow(1 - tn, 1 + ov * 1.45);
+                return (boosted * 0.94 + 0.06 * ov) * 255;
+              };
+              fr = liftOne(fr);
+              fg = liftOne(fg);
+              fb = liftOne(fb);
+              // 極高光微降飽和呈奶白溢光
+              const lOv = (0.299 * fr + 0.587 * fg + 0.114 * fb) / 255;
+              if (lOv > 0.72) {
+                const desat = clamp((lOv - 0.72) / 0.28, 0, 1) * ov * 0.45;
+                const lPx = lOv * 255;
+                fr = fr + (lPx - fr) * desat;
+                fg = fg + (lPx - fg) * desat;
+                fb = fb + (lPx - fb) * desat;
+              }
+            }
+
             if (g.sat !== 1) {
               const l2 = 0.299 * fr + 0.587 * fg + 0.114 * fb;
               fr = l2 + (fr - l2) * g.sat;
@@ -3212,7 +3624,7 @@
     }
 
     if (film.lightLeak > 0 && intensity > 0) {
-      applyOpticalLightLeak(geoCanvas, film.lightLeak * intensity);
+      applyOpticalLightLeak(geoCanvas, film.lightLeak * intensity, film.lightLeakStyle || 'warm-left');
     }
 
     // 13. 光學景深與焦點微銳化對焦系統
@@ -3374,6 +3786,10 @@
         return state.ticketDir === 'horiz'
           ? wrapTicketHorizontal(gradedMain, film)
           : wrapTicketVertical(gradedMain, film);
+      case 'cinema':
+        return state.cinemaDir === 'horiz'
+          ? wrapCinemaHorizontal(gradedMain, film)
+          : wrapCinemaVertical(gradedMain, film);
       default: {
         // 純圖無框：複製快取底圖再蓋日期章（避免汙染快取）
         const out = document.createElement('canvas');
@@ -3517,36 +3933,83 @@
     ctx.restore();
   }
 
-  // 光學邊緣漏光效果（模擬底片盒縫隙漏光，溫和紅橘琥珀漸層，不搶主體）
-  function applyOpticalLightLeak(targetCanvas, strength) {
+  // 多款式光學漏光／炫光引擎
+  function applyOpticalLightLeak(targetCanvas, strength, style) {
     const w = targetCanvas.width;
     const h = targetCanvas.height;
+    const maxD = Math.max(w, h);
     const ctx = targetCanvas.getContext('2d');
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
 
-    // 左側垂直暗橘紅柔光帶
-    const g1 = ctx.createLinearGradient(0, 0, w * 0.34, 0);
-    g1.addColorStop(0, `rgba(248, 78, 24, ${(0.52 * strength).toFixed(3)})`);
-    g1.addColorStop(0.42, `rgba(255, 138, 48, ${(0.22 * strength).toFixed(3)})`);
-    g1.addColorStop(1, 'rgba(255, 138, 48, 0)');
-    ctx.fillStyle = g1;
-    ctx.fillRect(0, 0, w * 0.36, h);
+    if (style === 'sunburn-edge') {
+      // 35mm 片頭燒邊：右側強烈橘紅光帶＋頂部琥珀燃燒光斑
+      const gR = ctx.createLinearGradient(w, 0, w * 0.56, 0);
+      gR.addColorStop(0, `rgba(255, 58, 18, ${(0.76 * strength).toFixed(3)})`);
+      gR.addColorStop(0.32, `rgba(255, 126, 36, ${(0.44 * strength).toFixed(3)})`);
+      gR.addColorStop(0.68, `rgba(255, 188, 78, ${(0.14 * strength).toFixed(3)})`);
+      gR.addColorStop(1, 'rgba(255, 188, 78, 0)');
+      ctx.fillStyle = gR;
+      ctx.fillRect(w * 0.54, 0, w * 0.46, h);
 
-    // 左上角柔和琥珀光斑
-    const g2 = ctx.createRadialGradient(w * 0.04, h * 0.14, 0, w * 0.06, h * 0.16, Math.max(w, h) * 0.42);
-    g2.addColorStop(0, `rgba(255, 196, 86, ${(0.38 * strength).toFixed(3)})`);
-    g2.addColorStop(0.5, `rgba(240, 88, 32, ${(0.16 * strength).toFixed(3)})`);
-    g2.addColorStop(1, 'rgba(240, 88, 32, 0)');
-    ctx.fillStyle = g2;
-    ctx.fillRect(0, 0, w, h);
+      const gHot = ctx.createRadialGradient(w * 0.96, h * 0.24, 0, w * 0.92, h * 0.28, maxD * 0.48);
+      gHot.addColorStop(0, `rgba(255, 224, 128, ${(0.62 * strength).toFixed(3)})`);
+      gHot.addColorStop(0.42, `rgba(248, 92, 28, ${(0.28 * strength).toFixed(3)})`);
+      gHot.addColorStop(1, 'rgba(248, 92, 28, 0)');
+      ctx.fillStyle = gHot;
+      ctx.fillRect(0, 0, w, h);
 
-    // 右下極微弱呼應餘光
-    const g3 = ctx.createRadialGradient(w * 0.98, h * 0.88, 0, w * 0.96, h * 0.86, Math.max(w, h) * 0.26);
-    g3.addColorStop(0, `rgba(235, 72, 28, ${(0.22 * strength).toFixed(3)})`);
-    g3.addColorStop(1, 'rgba(235, 72, 28, 0)');
-    ctx.fillStyle = g3;
-    ctx.fillRect(0, 0, w, h);
+      const gBot = ctx.createRadialGradient(w * 0.84, h * 0.96, 0, w * 0.84, h * 0.92, maxD * 0.34);
+      gBot.addColorStop(0, `rgba(232, 46, 22, ${(0.40 * strength).toFixed(3)})`);
+      gBot.addColorStop(1, 'rgba(232, 46, 22, 0)');
+      ctx.fillStyle = gBot;
+      ctx.fillRect(0, 0, w, h);
+    } else if (style === 'prism-dual') {
+      // 紅藍雙色迷幻漏光：左側洋紅暖光＋右側深藍紫冷光
+      const gL = ctx.createLinearGradient(0, 0, w * 0.40, h * 0.15);
+      gL.addColorStop(0, `rgba(244, 54, 108, ${(0.62 * strength).toFixed(3)})`);
+      gL.addColorStop(0.45, `rgba(255, 124, 68, ${(0.26 * strength).toFixed(3)})`);
+      gL.addColorStop(1, 'rgba(255, 124, 68, 0)');
+      ctx.fillStyle = gL;
+      ctx.fillRect(0, 0, w * 0.48, h);
+
+      const gR = ctx.createRadialGradient(w * 0.98, h * 0.72, 0, w * 0.92, h * 0.68, maxD * 0.56);
+      gR.addColorStop(0, `rgba(92, 136, 255, ${(0.58 * strength).toFixed(3)})`);
+      gR.addColorStop(0.46, `rgba(148, 72, 232, ${(0.30 * strength).toFixed(3)})`);
+      gR.addColorStop(1, 'rgba(148, 72, 232, 0)');
+      ctx.fillStyle = gR;
+      ctx.fillRect(0, 0, w, h);
+    } else if (style === 'flare-top') {
+      // 炙白頂部太陽炫光過曝
+      const gTop = ctx.createRadialGradient(w * 0.52, -h * 0.04, 0, w * 0.52, h * 0.08, maxD * 0.66);
+      gTop.addColorStop(0, `rgba(255, 248, 224, ${(0.82 * strength).toFixed(3)})`);
+      gTop.addColorStop(0.38, `rgba(255, 206, 122, ${(0.44 * strength).toFixed(3)})`);
+      gTop.addColorStop(0.75, `rgba(255, 152, 74, ${(0.14 * strength).toFixed(3)})`);
+      gTop.addColorStop(1, 'rgba(255, 152, 74, 0)');
+      ctx.fillStyle = gTop;
+      ctx.fillRect(0, 0, w, h);
+    } else {
+      // warm-left (EXPIRED 過期底片預設漏光)
+      const g1 = ctx.createLinearGradient(0, 0, w * 0.34, 0);
+      g1.addColorStop(0, `rgba(248, 78, 24, ${(0.52 * strength).toFixed(3)})`);
+      g1.addColorStop(0.42, `rgba(255, 138, 48, ${(0.22 * strength).toFixed(3)})`);
+      g1.addColorStop(1, 'rgba(255, 138, 48, 0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, w * 0.36, h);
+
+      const g2 = ctx.createRadialGradient(w * 0.04, h * 0.14, 0, w * 0.06, h * 0.16, maxD * 0.42);
+      g2.addColorStop(0, `rgba(255, 196, 86, ${(0.38 * strength).toFixed(3)})`);
+      g2.addColorStop(0.5, `rgba(240, 88, 32, ${(0.16 * strength).toFixed(3)})`);
+      g2.addColorStop(1, 'rgba(240, 88, 32, 0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, w, h);
+
+      const g3 = ctx.createRadialGradient(w * 0.98, h * 0.88, 0, w * 0.96, h * 0.86, maxD * 0.26);
+      g3.addColorStop(0, `rgba(235, 72, 28, ${(0.22 * strength).toFixed(3)})`);
+      g3.addColorStop(1, 'rgba(235, 72, 28, 0)');
+      ctx.fillStyle = g3;
+      ctx.fillRect(0, 0, w, h);
+    }
 
     ctx.restore();
   }
@@ -3820,7 +4283,7 @@
       ctx.textBaseline = 'middle';
 
       const dateStr = formatPaperDate(state.dateText);
-      const customNote = state.paperNote.trim();
+      const customNote = resolveTextField(state.paperNote, '');
       const leftText = film.label;
       const rightText = customNote ? `${customNote}   ${dateStr}` : dateStr;
       const textY = padTop + ph + padBottom * 0.54;
@@ -3897,9 +4360,11 @@
     maybeStampInRect(ctx, obiW, 0, artW, size);
 
     const obiThemes = {
-      dark:  { bg: '#181a19', ink: '#ece8dc', sub: '#9e9a8f', accent: '#d9532f', line: 'rgba(236,232,220,0.18)', seam: 'rgba(255,255,255,0.12)' },
-      cream: { bg: '#efeae0', ink: '#1b1c1b', sub: '#6f6b62', accent: '#0b5d44', line: 'rgba(27,28,27,0.16)', seam: 'rgba(27,28,27,0.14)' },
-      fuji:  { bg: '#0b5d44', ink: '#f2eee4', sub: '#bad3c8', accent: '#e87643', line: 'rgba(242,238,228,0.22)', seam: 'rgba(242,238,228,0.18)' }
+      dark:      { bg: '#181a19', ink: '#ece8dc', sub: '#9e9a8f', accent: '#d9532f', line: 'rgba(236,232,220,0.18)', seam: 'rgba(255,255,255,0.12)' },
+      cream:     { bg: '#efeae0', ink: '#1b1c1b', sub: '#6f6b62', accent: '#0b5d44', line: 'rgba(27,28,27,0.16)', seam: 'rgba(27,28,27,0.14)' },
+      fuji:      { bg: '#0b5d44', ink: '#f2eee4', sub: '#bad3c8', accent: '#e87643', line: 'rgba(242,238,228,0.22)', seam: 'rgba(242,238,228,0.18)' },
+      vermilion: { bg: '#9e2a22', ink: '#f5eee3', sub: '#e6beb4', accent: '#e2b554', line: 'rgba(245,238,227,0.24)', seam: 'rgba(245,238,227,0.20)' },
+      indigo:    { bg: '#1b2b40', ink: '#ece8df', sub: '#9db2c8', accent: '#df7d3a', line: 'rgba(236,232,223,0.20)', seam: 'rgba(236,232,223,0.16)' }
     };
     const th = obiThemes[state.albumObi] || obiThemes.dark;
 
@@ -3940,8 +4405,8 @@
     ctx.lineTo(obiW - padX, size * 0.105);
     ctx.stroke();
 
-    const title = state.albumTitle.trim() || film.name;
-    const artist = state.albumArtist.trim() || film.label;
+    const title = resolveTextField(state.albumTitle, film.name);
+    const artist = resolveTextField(state.albumArtist, film.label);
     const bodyTop = size * 0.145;
     const bodyBot = size * 0.815;
     const bodyH = bodyBot - bodyTop;
@@ -3949,6 +4414,7 @@
     const titleSize = Math.max(14, Math.round(size * 0.031));
     const artistSize = Math.max(10, Math.round(size * 0.018));
 
+    if (title) {
     if (isMostlyLatin(title)) {
       ctx.save();
       ctx.translate(obiW * 0.56, bodyTop + bodyH * 0.45);
@@ -3965,6 +4431,8 @@
       drawVerticalTextColumn(ctx, title, obiW * 0.62, bodyTop + titleSize * 0.6, titleSize * 1.24, bodyH * 0.82);
     }
 
+    }
+    if (artist) {
     if (isMostlyLatin(artist)) {
       ctx.save();
       ctx.translate(obiW * 0.28, bodyTop + bodyH * 0.48);
@@ -3981,6 +4449,7 @@
       drawVerticalTextColumn(ctx, artist, obiW * 0.28, bodyTop + artistSize * 1.4, artistSize * 1.25, bodyH * 0.76);
     }
 
+    }
     ctx.strokeStyle = th.line;
     ctx.beginPath();
     ctx.moveTo(padX, size * 0.845);
@@ -4023,12 +4492,15 @@
     const base = Math.min(pw, ph);
     const fMeta = getActiveFont();
 
+    const lyricBlank = isBlankOverride(state.lyricBody);
+    const songBlank = isBlankOverride(state.lyricSong);
+    const artistBlank = isBlankOverride(state.lyricArtist);
     const rawLyric = state.lyricBody.trim();
     const lyricLines = rawLyric
       ? rawLyric.split(/\s*\/\s*/).filter(Boolean).slice(0, 2)
       : [];
-    const song = state.lyricSong.trim();
-    const artist = state.lyricArtist.trim();
+    const song = resolveTextField(state.lyricSong, '');
+    const artist = resolveTextField(state.lyricArtist, '');
 
     if (state.lyricVertical) {
       const pad = Math.round(base * 0.064);
@@ -4059,8 +4531,9 @@
           const cx = colRightX - i * (lyricSize * 1.85);
           drawVerticalTextColumn(ctx, line, cx, pad + lyricSize * 0.9, stepY, maxColH);
         });
-      } else {
-        drawVerticalTextColumn(ctx, song || film.name, colRightX, pad + lyricSize * 0.9, stepY, maxColH);
+      } else if (!lyricBlank) {
+        const fallbackTitle = song || (songBlank ? '' : film.name);
+        if (fallbackTitle) drawVerticalTextColumn(ctx, fallbackTitle, colRightX, pad + lyricSize * 0.9, stepY, maxColH);
       }
 
       const metaSize = Math.max(9, Math.round(base * 0.015));
@@ -4073,7 +4546,8 @@
       ctx.font = makeFontStr(400, metaSize, true);
       drawSpacedText(ctx, formatPaperDate(state.dateText), rightEdge, botY, metaSize * 0.10, rightCol);
 
-      const creditLine = [song ? `「${song}」` : '', artist].filter(Boolean).join(' ') || film.label;
+      const creditJoined = [song ? `「${song}」` : '', artist].filter(Boolean).join(' ');
+      const creditLine = creditJoined || ((songBlank || artistBlank) ? '' : film.label);
       ctx.fillStyle = '#4e4a43';
       ctx.font = makeFontStr(fMeta.weightSub, metaSize * 1.05, false);
       drawSpacedText(ctx, creditLine, rightEdge, botY - metaSize * 1.85, metaSize * 0.08, rightCol * 1.05);
@@ -4114,10 +4588,13 @@
       lyricLines.forEach((line, idx) => {
         drawSpacedText(ctx, line, padSide, blockTop + idx * lyricSize * 1.62, lyricSize * (fMeta.trackSub * 0.8), pw * 0.95);
       });
-    } else {
-      ctx.fillStyle = '#2b2925';
-      ctx.font = makeFontStr(fMeta.weightTitle, lyricSize * 1.05, false);
-      drawSpacedText(ctx, song || film.name, padSide, blockTop + lyricSize * 0.4, lyricSize * fMeta.trackTitle, pw * 0.9);
+    } else if (!lyricBlank) {
+      const fallbackTitle = song || (songBlank ? '' : film.name);
+      if (fallbackTitle) {
+        ctx.fillStyle = '#2b2925';
+        ctx.font = makeFontStr(fMeta.weightTitle, lyricSize * 1.05, false);
+        drawSpacedText(ctx, fallbackTitle, padSide, blockTop + lyricSize * 0.4, lyricSize * fMeta.trackTitle, pw * 0.9);
+      }
     }
 
     const creditY = padTop + ph + padBottom * 0.80;
@@ -4126,7 +4603,7 @@
     if (artist) creditParts.push(artist);
     const creditTxt = creditParts.length > 0
       ? creditParts.join('  —  ')
-      : `${film.label}  ·  ${formatPaperDate(state.dateText)}`;
+      : ((songBlank || artistBlank) ? '' : `${film.label}  ·  ${formatPaperDate(state.dateText)}`);
 
     ctx.fillStyle = '#7e796f';
     ctx.font = makeFontStr(fMeta.weightSub, metaSize, false);
@@ -4440,7 +4917,7 @@
 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const topLabel = (placeText || 'DARKROOM').toUpperCase().slice(0, 10);
+    const topLabel = (placeText === undefined || placeText === null ? 'DARKROOM' : placeText).toUpperCase().slice(0, 10);
     const fTop = Math.max(7, Math.round(r * 0.24));
     const fMid = Math.max(7, Math.round(r * 0.26));
 
@@ -4472,10 +4949,12 @@
     const ink = getPostcardInk();
     const fMeta = getActiveFont();
 
+    const msgBlank = isBlankOverride(state.pcMsg);
+    const signBlank = isBlankOverride(state.pcSign);
     const rawMsg = state.pcMsg.trim();
     const msgLines = rawMsg ? rawMsg.split(/\s*\/\s*/).filter(Boolean).slice(0, 3) : [];
-    const signTxt = state.pcSign.trim();
-    const placeTxt = state.pcPlace.trim();
+    const signTxt = resolveTextField(state.pcSign, '');
+    const placeTxt = resolveTextField(state.pcPlace, film.code);
     const dateStr = formatPaperDate(state.dateText);
 
     if (state.pcDir === 'vert') {
@@ -4541,14 +5020,14 @@
 
       // 右下角極簡郵戳與落款
       const pmR = Math.round(base * 0.044);
-      drawMinimalPostmark(ctx, zoneX + pmR * 1.08, pad + ph - pmR * 1.05, pmR, placeTxt || film.code, dateStr, ink.stamp);
+      drawMinimalPostmark(ctx, zoneX + pmR * 1.08, pad + ph - pmR * 1.05, pmR, placeTxt, dateStr, ink.stamp);
 
       const metaSize = Math.max(9, Math.round(base * 0.016));
       ctx.textAlign = 'right';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = ink.main;
       ctx.font = makeFontStr(fMeta.weightTitle, metaSize * 1.15, false);
-      drawSpacedText(ctx, signTxt || film.name, out.width - pad, pad + ph - metaSize * 1.5, metaSize * 0.08, zoneW * 0.65);
+      drawSpacedText(ctx, signTxt || (signBlank ? '' : film.name), out.width - pad, pad + ph - metaSize * 1.5, metaSize * 0.08, zoneW * 0.65);
 
       ctx.fillStyle = ink.sub;
       ctx.font = makeFontStr(400, metaSize * 0.85, true);
@@ -4610,7 +5089,7 @@
       msgLines.forEach((line, idx) => {
         drawSpacedText(ctx, line, padSide + 2, lineYs[idx] - Math.max(4, msgSize * 0.24), msgSize * 0.08, noteW - 4);
       });
-    } else if (!hasAnyHand) {
+    } else if (!hasAnyHand && !msgBlank) {
       ctx.fillStyle = ink.sub;
       drawSpacedText(ctx, film.name, padSide + 2, lineYs[0] - Math.max(4, msgSize * 0.24), msgSize * 0.10, noteW - 4);
     }
@@ -4666,7 +5145,7 @@
       rightX + pmR * 1.05,
       stampY + stampH * 0.54,
       pmR,
-      placeTxt || film.code,
+      placeTxt,
       dateStr,
       ink.stamp
     );
@@ -4776,7 +5255,7 @@
     const footY = outH - footH * 0.46;
     ctx.textBaseline = 'middle';
 
-    const leftTxt = state.collageTitle.trim() || film.label;
+    const leftTxt = resolveTextField(state.collageTitle, film.label);
     const rightTxt = `${film.code}  ·  ${formatPaperDate(state.dateText)}`;
 
     ctx.fillStyle = inkMain;
@@ -4853,10 +5332,11 @@
     ctx.arc(out.width, perfY, notchR, Math.PI / 2, Math.PI * 1.5);
     ctx.fill();
 
-    const fromTxt = (state.ticketFrom.trim() || 'TPE').toUpperCase();
-    const toTxt = (state.ticketTo.trim() || 'KIX').toUpperCase();
-    const noTxt = (state.ticketNo.trim() || 'CI 156').toUpperCase();
-    const noteTxt = (state.ticketNote.trim() || film.code).toUpperCase();
+    const fromTxt = resolveTextField(state.ticketFrom, 'TPE').toUpperCase();
+    const toTxt = resolveTextField(state.ticketTo, 'KIX').toUpperCase();
+    const noTxt = resolveTextField(state.ticketNo, 'CI 156').toUpperCase();
+    const noteTxt = resolveTextField(state.ticketNote, film.code).toUpperCase();
+    const routeTxt = (fromTxt && toTxt) ? `${fromTxt}  →  ${toTxt}` : (fromTxt || toTxt);
     const dateStr = formatPaperDate(state.dateText);
 
     const routeY = perfY + stubH * 0.34;
@@ -4868,7 +5348,7 @@
     ctx.font = makeFontStr(fMeta.weightTitle, bigSize, false);
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
-    drawSpacedText(ctx, `${fromTxt}  →  ${toTxt}`, padX, routeY, bigSize * fMeta.trackTitle, pw * 0.68);
+    drawSpacedText(ctx, routeTxt, padX, routeY, bigSize * fMeta.trackTitle, pw * 0.68);
 
     const bcW = Math.round(pw * 0.25);
     const bcH = Math.round(stubH * 0.44);
@@ -4971,10 +5451,11 @@
     ctx.arc(splitX, outH, notchR, Math.PI, Math.PI * 2);
     ctx.fill();
 
-    const fromTxt = (state.ticketFrom.trim() || 'TPE').toUpperCase();
-    const toTxt = (state.ticketTo.trim() || 'KIX').toUpperCase();
-    const noTxt = (state.ticketNo.trim() || 'CI 156').toUpperCase();
-    const noteTxt = (state.ticketNote.trim() || film.code).toUpperCase();
+    const fromTxt = resolveTextField(state.ticketFrom, 'TPE').toUpperCase();
+    const toTxt = resolveTextField(state.ticketTo, 'KIX').toUpperCase();
+    const noTxt = resolveTextField(state.ticketNo, 'CI 156').toUpperCase();
+    const noteTxt = resolveTextField(state.ticketNote, film.code).toUpperCase();
+    const routeTxt = (fromTxt && toTxt) ? `${fromTxt}  →  ${toTxt}` : (fromTxt || toTxt);
     const dateStr = formatPaperDate(state.dateText);
 
     const stubX = splitX + pad * 0.85;
@@ -4989,7 +5470,7 @@
 
     ctx.fillStyle = '#1d1e1c';
     ctx.font = makeFontStr(fMeta.weightTitle, codeSize, false);
-    drawSpacedText(ctx, `${fromTxt} → ${toTxt}`, stubX, headH + outH * 0.145, codeSize * fMeta.trackTitle * 0.7, stubW);
+    drawSpacedText(ctx, (fromTxt && toTxt) ? `${fromTxt} → ${toTxt}` : (fromTxt || toTxt), stubX, headH + outH * 0.145, codeSize * fMeta.trackTitle * 0.7, stubW);
 
     const sepY = headH + outH * 0.245;
     ctx.strokeStyle = 'rgba(35, 33, 29, 0.14)';
@@ -5028,6 +5509,336 @@
       canvas: out,
       meta: { canvasW: outW, canvasH: outH, photoRect: { x: photoX, y: photoY, w: photoW, h: photoH }, collageRects: [] }
     };
+  }
+
+
+  // =========================================================
+  // 7. 電影票根相紙（復古米紙／深夜影廳 × 直式票根／橫式戲票）
+  // =========================================================
+  function getCinemaPalette() {
+    if (state.cinemaTheme === 'dark') {
+      return {
+        bg: '#18191b',
+        ink: '#ebe5d6',
+        sub: '#9b9485',
+        accent: '#c9a45c',
+        rule: 'rgba(201, 164, 92, 0.30)',
+        photoBorder: 'rgba(235, 229, 214, 0.16)',
+        notch: '#101211'
+      };
+    }
+    return {
+      bg: '#efe8d8',
+      ink: '#24201c',
+      sub: '#766d61',
+      accent: '#9c2d25',
+      rule: 'rgba(36, 32, 28, 0.22)',
+      photoBorder: 'rgba(36, 32, 28, 0.18)',
+      notch: '#171918'
+    };
+  }
+
+  function wrapCinemaVertical(photoCanvas, film) {
+    const pw = photoCanvas.width;
+    const ph = photoCanvas.height;
+    const base = Math.min(pw, ph);
+    const pal = getCinemaPalette();
+    const fMeta = getActiveFont();
+
+    const padX = Math.round(base * 0.062);
+    const topH = Math.round(base * 0.088);
+    const gapY = Math.round(base * 0.044);
+    const stubH = Math.round(base * 0.30);
+
+    const out = document.createElement('canvas');
+    out.width = pw + padX * 2;
+    out.height = topH + ph + gapY + stubH;
+    const ctx = out.getContext('2d');
+
+    fillPaperTexture(ctx, out.width, out.height, pal.bg, state.cinemaTheme === 'dark' ? 4 : 6);
+
+    // 外框雙細線（名畫座電影票質感）
+    const frameInset = Math.round(base * 0.018);
+    ctx.strokeStyle = pal.rule;
+    ctx.lineWidth = Math.max(1, base * 0.0016);
+    ctx.strokeRect(frameInset, frameInset, out.width - frameInset * 2, out.height - frameInset * 2);
+
+    // 頂部劇院識別列：ADMIT ONE 與流水票號
+    const headSize = Math.max(10, Math.round(base * 0.0175));
+    const headY = topH * 0.54;
+    ctx.textBaseline = 'middle';
+    ctx.font = makeFontStr(600, headSize, true);
+    ctx.fillStyle = pal.accent;
+    ctx.textAlign = 'left';
+    drawSpacedText(ctx, 'ADMIT ONE  ·  CINEMA', padX, headY, headSize * 0.14, pw * 0.68);
+
+    ctx.fillStyle = pal.sub;
+    ctx.font = makeFontStr(500, headSize * 0.92, true);
+    ctx.textAlign = 'right';
+    drawSpacedText(ctx, `NO.${String(state.frameCount).padStart(4, '0')}`, out.width - padX, headY, headSize * 0.10, pw * 0.30);
+
+    // 頂部細分隔線
+    ctx.strokeStyle = pal.rule;
+    ctx.beginPath();
+    ctx.moveTo(padX, topH - Math.round(base * 0.014));
+    ctx.lineTo(out.width - padX, topH - Math.round(base * 0.014));
+    ctx.stroke();
+
+    // 中央劇照
+    const photoY = topH;
+    ctx.drawImage(photoCanvas, padX, photoY);
+    maybeStampInRect(ctx, padX, photoY, pw, ph);
+    ctx.strokeStyle = pal.photoBorder;
+    ctx.lineWidth = Math.max(1, base * 0.0015);
+    ctx.strokeRect(padX, photoY, pw, ph);
+
+    // 撕線與兩側圓形打孔缺口
+    const perfY = photoY + ph + gapY;
+    const notchR = Math.round(base * 0.025);
+    ctx.save();
+    ctx.strokeStyle = pal.rule;
+    ctx.lineWidth = Math.max(1, base * 0.0018);
+    ctx.setLineDash([Math.max(4, base * 0.010), Math.max(4, base * 0.008)]);
+    ctx.beginPath();
+    ctx.moveTo(notchR * 1.4, perfY);
+    ctx.lineTo(out.width - notchR * 1.4, perfY);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = pal.notch;
+    ctx.beginPath();
+    ctx.arc(0, perfY, notchR, -Math.PI / 2, Math.PI / 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(out.width, perfY, notchR, Math.PI / 2, Math.PI * 1.5);
+    ctx.fill();
+
+    // 下半部戲票資訊
+    const titleTxt = resolveTextField(state.cinemaTitle, film.name);
+    const hallTxt = resolveTextField(state.cinemaHall, 'HALL 01').toUpperCase();
+    const seatTxt = resolveTextField(state.cinemaSeat, 'G-12').toUpperCase();
+    const timeTxt = resolveTextField(state.cinemaTime, '21:30').toUpperCase();
+    const dateStr = formatPaperDate(state.dateText);
+
+    const titleSize = Math.max(15, Math.round(base * 0.035));
+    const lblSize = Math.max(8, Math.round(base * 0.0125));
+    const valSize = Math.max(10, Math.round(base * 0.0185));
+
+    ctx.textBaseline = 'middle';
+    if (titleTxt) {
+      ctx.fillStyle = pal.ink;
+      ctx.font = makeFontStr(fMeta.weightTitle, titleSize, false);
+      ctx.textAlign = 'left';
+      drawSpacedText(ctx, titleTxt, padX, perfY + stubH * 0.27, titleSize * fMeta.trackTitle, pw * 0.96);
+    }
+
+    // 細分隔線
+    const midLineY = perfY + stubH * 0.48;
+    ctx.strokeStyle = pal.rule;
+    ctx.lineWidth = Math.max(1, base * 0.0012);
+    ctx.beginPath();
+    ctx.moveTo(padX, midLineY);
+    ctx.lineTo(out.width - padX, midLineY);
+    ctx.stroke();
+
+    // 四欄戲票規格（THEATER / SEAT / TIME / DATE）
+    const metaY = perfY + stubH * 0.62;
+    const cols = [
+      { label: 'THEATER', value: hallTxt, x: padX, w: pw * 0.28 },
+      { label: 'SEAT', value: seatTxt, x: padX + pw * 0.30, w: pw * 0.20 },
+      { label: 'SHOWTIME', value: timeTxt, x: padX + pw * 0.52, w: pw * 0.22 },
+      { label: 'DATE', value: dateStr, x: padX + pw * 0.76, w: pw * 0.24 }
+    ];
+
+    cols.forEach((col) => {
+      ctx.textAlign = 'left';
+      ctx.fillStyle = pal.sub;
+      ctx.font = makeFontStr(500, lblSize, true);
+      drawSpacedText(ctx, col.label, col.x, metaY, lblSize * 0.12);
+
+      if (col.value) {
+        ctx.fillStyle = pal.ink;
+        ctx.font = makeFontStr(fMeta.weightSub, valSize, false);
+        drawSpacedText(ctx, col.value, col.x, metaY + valSize * 1.28, valSize * 0.06, col.w);
+      }
+    });
+
+    return {
+      canvas: out,
+      meta: { canvasW: out.width, canvasH: out.height, photoRect: { x: padX, y: photoY, w: pw, h: ph }, collageRects: [] }
+    };
+  }
+
+  function wrapCinemaHorizontal(photoCanvas, film) {
+    const pw = photoCanvas.width;
+    const ph = photoCanvas.height;
+    const base = Math.max(640, Math.min(Math.max(pw, ph), 1600));
+    const pal = getCinemaPalette();
+    const fMeta = getActiveFont();
+
+    const outW = Math.round(base * 1.48);
+    const outH = Math.round(outW / 2.12);
+    const pad = Math.round(outH * 0.072);
+    const splitX = Math.round(outW * 0.675);
+
+    const out = document.createElement('canvas');
+    out.width = outW;
+    out.height = outH;
+    const ctx = out.getContext('2d');
+
+    fillPaperTexture(ctx, outW, outH, pal.bg, state.cinemaTheme === 'dark' ? 4 : 6);
+
+    // 戲票外框雙細線
+    const inset = Math.round(outH * 0.028);
+    ctx.strokeStyle = pal.rule;
+    ctx.lineWidth = Math.max(1, outH * 0.0024);
+    ctx.strokeRect(inset, inset, outW - inset * 2, outH - inset * 2);
+
+    // 左側主票頂部標記
+    const topSize = Math.max(9, Math.round(outH * 0.027));
+    const topY = inset + pad * 0.56;
+    ctx.textBaseline = 'middle';
+    ctx.font = makeFontStr(600, topSize, true);
+    ctx.fillStyle = pal.accent;
+    ctx.textAlign = 'left';
+    drawSpacedText(ctx, 'ADMIT ONE  ·  35MM CINEMA', pad, topY, topSize * 0.14, splitX - pad * 2);
+
+    // 左側寬銀幕劇照（可拖曳平移構圖）
+    const photoX = pad;
+    const photoY = topY + pad * 0.55;
+    const photoW = splitX - pad * 1.9;
+    const photoH = outH - photoY - pad * 1.32;
+    drawCoverRect(ctx, photoCanvas, photoX, photoY, photoW, photoH, state.mainFx, state.mainFy, 1);
+    maybeStampInRect(ctx, photoX, photoY, photoW, photoH);
+
+    ctx.strokeStyle = pal.photoBorder;
+    ctx.lineWidth = Math.max(1, outH * 0.0022);
+    ctx.strokeRect(photoX, photoY, photoW, photoH);
+
+    // 劇照下緣極細底片與日期
+    const capSize = Math.max(8, Math.round(outH * 0.022));
+    const capY = photoY + photoH + pad * 0.62;
+    ctx.font = makeFontStr(500, capSize, true);
+    ctx.fillStyle = pal.sub;
+    ctx.textAlign = 'left';
+    drawSpacedText(ctx, film.label, photoX, capY, capSize * 0.10, photoW * 0.62);
+    ctx.textAlign = 'right';
+    drawSpacedText(ctx, formatPaperDate(state.dateText), photoX + photoW, capY, capSize * 0.08, photoW * 0.36);
+
+    // 垂直撕線與上下半圓打孔
+    const notchR = Math.round(outH * 0.044);
+    ctx.save();
+    ctx.strokeStyle = pal.rule;
+    ctx.lineWidth = Math.max(1, outH * 0.0028);
+    ctx.setLineDash([Math.max(4, outH * 0.018), Math.max(4, outH * 0.015)]);
+    ctx.beginPath();
+    ctx.moveTo(splitX, notchR * 1.15);
+    ctx.lineTo(splitX, outH - notchR * 1.15);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = pal.notch;
+    ctx.beginPath();
+    ctx.arc(splitX, 0, notchR, 0, Math.PI);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(splitX, outH, notchR, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // 右側票根存根聯
+    const stubX = splitX + pad * 0.85;
+    const stubW = outW - stubX - pad * 0.92;
+    const titleTxt = resolveTextField(state.cinemaTitle, film.name);
+    const hallTxt = resolveTextField(state.cinemaHall, 'HALL 01').toUpperCase();
+    const seatTxt = resolveTextField(state.cinemaSeat, 'G-12').toUpperCase();
+    const timeTxt = resolveTextField(state.cinemaTime, '21:30').toUpperCase();
+    const dateStr = formatPaperDate(state.dateText);
+
+    const lblSize = Math.max(8, Math.round(outH * 0.022));
+    const titleSize = Math.max(14, Math.round(outH * 0.056));
+    const valSize = Math.max(11, Math.round(outH * 0.036));
+
+    // 右側頂部票號
+    ctx.textAlign = 'left';
+    ctx.fillStyle = pal.sub;
+    ctx.font = makeFontStr(500, lblSize, true);
+    drawSpacedText(ctx, `TICKET NO.${String(state.frameCount).padStart(4, '0')}`, stubX, topY, lblSize * 0.12, stubW);
+
+    // 片名
+    if (titleTxt) {
+      ctx.fillStyle = pal.ink;
+      ctx.font = makeFontStr(fMeta.weightTitle, titleSize, false);
+      drawSpacedText(ctx, titleTxt, stubX, outH * 0.27, titleSize * fMeta.trackTitle * 0.8, stubW);
+    }
+
+    // 分隔線
+    const sepY = outH * 0.37;
+    ctx.strokeStyle = pal.rule;
+    ctx.lineWidth = Math.max(1, outH * 0.002);
+    ctx.beginPath();
+    ctx.moveTo(stubX, sepY);
+    ctx.lineTo(stubX + stubW, sepY);
+    ctx.stroke();
+
+    // 兩列票務資訊
+    const r1Y = outH * 0.46;
+    const r2Y = outH * 0.65;
+
+    ctx.fillStyle = pal.sub;
+    ctx.font = makeFontStr(500, lblSize, true);
+    drawSpacedText(ctx, 'THEATER', stubX, r1Y, lblSize * 0.12);
+    drawSpacedText(ctx, 'SEAT', stubX + stubW * 0.58, r1Y, lblSize * 0.12);
+
+    ctx.fillStyle = pal.ink;
+    ctx.font = makeFontStr(fMeta.weightSub, valSize, false);
+    if (hallTxt) drawSpacedText(ctx, hallTxt, stubX, r1Y + valSize * 1.18, valSize * 0.06, stubW * 0.54);
+    if (seatTxt) drawSpacedText(ctx, seatTxt, stubX + stubW * 0.58, r1Y + valSize * 1.18, valSize * 0.06, stubW * 0.42);
+
+    ctx.fillStyle = pal.sub;
+    ctx.font = makeFontStr(500, lblSize, true);
+    drawSpacedText(ctx, 'SHOWTIME', stubX, r2Y, lblSize * 0.12);
+    drawSpacedText(ctx, 'DATE', stubX + stubW * 0.52, r2Y, lblSize * 0.12);
+
+    ctx.fillStyle = pal.ink;
+    ctx.font = makeFontStr(fMeta.weightSub, valSize, false);
+    if (timeTxt) drawSpacedText(ctx, timeTxt, stubX, r2Y + valSize * 1.18, valSize * 0.06, stubW * 0.48);
+    drawSpacedText(ctx, dateStr, stubX + stubW * 0.52, r2Y + valSize * 1.18, valSize * 0.04, stubW * 0.48);
+
+    // 底部細雙線＋極簡戲票條碼
+    const bcH = Math.round(outH * 0.11);
+    const bcY = outH - inset - pad * 0.42 - bcH;
+    drawMinimalBarcodeColored(ctx, `${titleTxt}${hallTxt}${seatTxt}${dateStr}`, stubX, bcY, stubW, bcH, pal.ink);
+
+    return {
+      canvas: out,
+      meta: { canvasW: outW, canvasH: outH, photoRect: { x: photoX, y: photoY, w: photoW, h: photoH }, collageRects: [] }
+    };
+  }
+
+  function drawMinimalBarcodeColored(ctx, seedStr, x, y, w, h, color) {
+    let hash = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) {
+      hash ^= seedStr.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    ctx.save();
+    ctx.fillStyle = color || '#222320';
+    ctx.globalAlpha = 0.78;
+    let cursor = x;
+    const unit = Math.max(1.2, w / 56);
+    let idx = 0;
+    while (cursor < x + w - unit) {
+      hash = (hash * 1664525 + 1013904223) | 0;
+      const barUnits = ((hash >>> 24) % 3) + 1;
+      const gapUnits = ((hash >>> 16) % 2) + 1;
+      const bw = Math.min(barUnits * unit, x + w - cursor);
+      if (idx % 2 === 0 || barUnits === 2) {
+        ctx.fillRect(cursor, y, bw, h);
+      }
+      cursor += (barUnits + gapUnits) * unit;
+      idx++;
+    }
+    ctx.restore();
   }
 
   function drawMinimalBarcode(ctx, seedStr, x, y, w, h) {
