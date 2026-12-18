@@ -10,6 +10,8 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
@@ -321,12 +323,17 @@
             <div id="fontDisabledHint" class="empty-subhint">目前為「純圖無框」，選上方任一相紙即可切換簡約字體與版式。</div>
 
             <div id="fontActiveArea" class="hidden">
-              <div class="font-grid" role="group" aria-label="簡約字體">
-                <button class="font-opt active" data-font="gothic" type="button">極簡黑體</button>
-                <button class="font-opt" data-font="mincho" type="button">細明宋體</button>
-                <button class="font-opt" data-font="mono" type="button">機械等寬</button>
-                <button class="font-opt" data-font="condensed" type="button">窄版印刷</button>
-                <button class="font-opt" data-font="hand" type="button">手寫筆意</button>
+              <div class="font-scroll-bar" id="fontScrollBar" role="group" aria-label="中文字型選擇">
+                <button class="font-opt active" data-font="gothic" type="button"><span class="ftag">簡約</span>極簡黑體</button>
+                <button class="font-opt" data-font="classical" type="button"><span class="ftag">簡約</span>古典黑體</button>
+                <button class="font-opt" data-font="mincho" type="button"><span class="ftag">簡約</span>細明宋體</button>
+                <button class="font-opt" data-font="cactus" type="button"><span class="ftag">簡約</span>傳承宋體</button>
+                <button class="font-opt" data-font="huninn" type="button"><span class="ftag">簡約</span>台灣粉圓</button>
+                <button class="font-opt" data-font="mono" type="button"><span class="ftag">等寬</span>機械等寬</button>
+                <button class="font-opt" data-font="wenkai" type="button"><span class="ftag hand">手寫</span>霞鶩文楷</button>
+                <button class="font-opt" data-font="iansui" type="button"><span class="ftag hand">手寫</span>芫荽硬筆</button>
+                <button class="font-opt" data-font="kurenaido" type="button"><span class="ftag hand">手寫</span>細字鋼筆</button>
+                <button class="font-opt" data-font="marker" type="button"><span class="ftag hand">手寫</span>隨性麥克筆</button>
               </div>
 
               <div id="optPaperRow" class="style-extra-row hidden">
@@ -569,29 +576,37 @@
     </div>
   </aside>
 
-  <!-- 親筆手寫板抽屜（真實鋼筆粗細平滑向量筆跡，高解析度輸出不糊） -->
+  <!-- 親筆手寫板抽屜（支援橫寫信紙／直寫信箋雙模式，等比向量筆跡絕不壓縮） -->
   <aside id="handPadSheet" class="tips-sheet hidden" aria-hidden="true">
     <div class="tips-backdrop" id="handPadBackdrop"></div>
     <div class="tips-card dark-sheet handpad-card">
       <div class="tips-head">
         <div>
           <span class="tips-kicker light-kicker">HANDWRITING PAD / 親筆手寫板</span>
-          <h2>直接以手指書寫留言或落款簽名</h2>
+          <h2 id="handPadTitle">橫寫信紙模式（原比例輸出不壓縮）</h2>
         </div>
         <button id="handPadCloseBtn" class="hw-btn small" type="button">完成</button>
       </div>
 
-      <div class="handpad-canvas-wrap">
-        <canvas id="handPadCanvas" width="640" height="280"></canvas>
-        <div id="handPadPlaceholder" class="handpad-placeholder">在此處書寫文字或簽名（支援鋼筆連筆粗細）</div>
-      </div>
-
-      <div class="handpad-toolbar">
+      <div class="handpad-mode-bar">
+        <div class="seg-mini" role="group" aria-label="手寫方向">
+          <button class="seg-btn active" data-hdir="horiz" type="button">橫寫信紙</button>
+          <button class="seg-btn" data-hdir="vert" type="button">直寫信箋</button>
+        </div>
         <div class="seg-mini" role="group" aria-label="筆尖粗細">
           <button class="seg-btn active" data-penw="fine" type="button">細尖</button>
           <button class="seg-btn" data-penw="med" type="button">中楷</button>
           <button class="seg-btn" data-penw="bold" type="button">粗筆</button>
         </div>
+      </div>
+
+      <div id="handPadCanvasWrap" class="handpad-canvas-wrap horiz-mode">
+        <canvas id="handPadCanvas" width="640" height="280"></canvas>
+        <div id="handPadPlaceholder" class="handpad-placeholder">在此處書寫文字或簽名（支援鋼筆連筆粗細）</div>
+      </div>
+
+      <div class="handpad-toolbar">
+        <span id="handPadHint" class="handpad-hint">比例自動鎖定，印上相紙不變形</span>
         <div class="handpad-actions">
           <button id="handUndoBtn" class="mini-sub-btn" type="button">復原</button>
           <button id="handClearBtn" class="mini-sub-btn" type="button">重寫</button>

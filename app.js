@@ -2,7 +2,7 @@
   'use strict';
 
   // =========================================================
-  // 二十一捲底片：6 日常 + 5 夜景強化 + 5 地區感性 + 5 攝影師藝術
+  // 三十二捲底片：6 日常 + 6 富士效果 + 5 夜景強化 + 5 地區感性 + 10 攝影師藝術
   // =========================================================
   const FILMS = [
     // --- 日常底片 (daily) ---
@@ -872,42 +872,117 @@
     ]
   };
 
+  // 十款繁體中文精選字型（6 款簡約印刷／等寬 ＋ 4 款類手寫體；按需載入並由 SW 永久快取離線）
   const FONTS = {
     gothic: {
-      family: '"Hiragino Sans", "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif',
+      label: '極簡黑體',
+      family: '"Noto Sans TC", "PingFang TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif',
+      primary: 'Noto Sans TC',
+      urls: ['https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&display=swap'],
       weightTitle: 500,
       weightSub: 400,
       trackTitle: 0.08,
       trackSub: 0.12
     },
+    classical: {
+      label: '古典黑體',
+      family: '"Chocolate Classical Sans", "Noto Sans TC", "PingFang TC", sans-serif',
+      primary: 'Chocolate Classical Sans',
+      urls: ['https://fonts.googleapis.com/css2?family=Chocolate+Classical+Sans&display=swap'],
+      weightTitle: 400,
+      weightSub: 400,
+      trackTitle: 0.09,
+      trackSub: 0.13
+    },
     mincho: {
-      family: '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif TC", "Songti TC", Georgia, serif',
+      label: '細明宋體',
+      family: '"Noto Serif TC", "Hiragino Mincho ProN", "Songti TC", Georgia, serif',
+      primary: 'Noto Serif TC',
+      urls: ['https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&display=swap'],
       weightTitle: 500,
       weightSub: 400,
       trackTitle: 0.11,
       trackSub: 0.14
     },
+    cactus: {
+      label: '傳承宋體',
+      family: '"Cactus Classical Serif", "Noto Serif TC", "Songti TC", serif',
+      primary: 'Cactus Classical Serif',
+      urls: ['https://fonts.googleapis.com/css2?family=Cactus+Classical+Serif&display=swap'],
+      weightTitle: 400,
+      weightSub: 400,
+      trackTitle: 0.11,
+      trackSub: 0.14
+    },
+    huninn: {
+      label: '台灣粉圓',
+      family: '"Huninn", "PingFang TC", "Noto Sans TC", sans-serif',
+      primary: 'Huninn',
+      urls: ['https://fonts.googleapis.com/css2?family=Huninn&display=swap'],
+      weightTitle: 400,
+      weightSub: 400,
+      trackTitle: 0.07,
+      trackSub: 0.10
+    },
     mono: {
-      family: '"SFMono-Regular", ui-monospace, Menlo, Consolas, "Noto Sans TC", monospace',
-      weightTitle: 600,
+      label: '機械等寬',
+      family: '"SFMono-Regular", ui-monospace, "LXGW WenKai Mono TC", Menlo, Consolas, monospace',
+      primary: 'LXGW WenKai Mono TC',
+      urls: ['https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC&display=swap'],
+      weightTitle: 400,
       weightSub: 400,
       trackTitle: 0.06,
       trackSub: 0.10
     },
-    condensed: {
-      family: '"DIN Condensed", "Arial Narrow", "Roboto Condensed", "Noto Sans TC", sans-serif',
-      weightTitle: 600,
-      weightSub: 500,
-      trackTitle: 0.04,
-      trackSub: 0.09
-    },
-    hand: {
-      family: '"Klee One", "YuKyokasho", "Hiragino Maru Gothic ProN", "DFKai-SB", "BiauKai", "KaiTi", "Noto Serif TC", cursive',
-      weightTitle: 500,
+    wenkai: {
+      label: '霞鶩文楷',
+      family: '"LXGW WenKai TC", "DFKai-SB", "BiauKai", "Noto Serif TC", serif',
+      primary: 'LXGW WenKai TC',
+      urls: ['https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap'],
+      weightTitle: 400,
       weightSub: 400,
       trackTitle: 0.09,
       trackSub: 0.11
+    },
+    iansui: {
+      label: '芫荽硬筆',
+      family: '"Iansui", "Klee One", "DFKai-SB", "BiauKai", serif',
+      primary: 'Iansui',
+      urls: ['https://fonts.googleapis.com/css2?family=Iansui&display=swap'],
+      weightTitle: 400,
+      weightSub: 400,
+      trackTitle: 0.08,
+      trackSub: 0.11
+    },
+    kurenaido: {
+      label: '細字鋼筆',
+      family: '"Zen Kurenaido", "Iansui", "DFKai-SB", cursive',
+      primary: 'Zen Kurenaido',
+      urls: [
+        'https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap',
+        'https://fonts.googleapis.com/css2?family=Iansui&display=swap'
+      ],
+      weightTitle: 400,
+      weightSub: 400,
+      trackTitle: 0.09,
+      trackSub: 0.11
+    },
+    marker: {
+      label: '隨性麥克筆',
+      family: '"LXGW Marker Gothic", "Huninn", "Noto Sans TC", sans-serif',
+      primary: 'LXGW Marker Gothic',
+      urls: ['https://fonts.googleapis.com/css2?family=LXGW+Marker+Gothic&display=swap'],
+      weightTitle: 400,
+      weightSub: 400,
+      trackTitle: 0.07,
+      trackSub: 0.10
     }
+  };
+
+  const FONT_ALIASES = { condensed: 'classical', hand: 'iansui' };
+  const HAND_DIMS = {
+    horiz: { w: 640, h: 280 },
+    vert:  { w: 360, h: 520 }
   };
 
   const FRAME_LABELS = {
@@ -984,14 +1059,16 @@
     lyricBody: '',
     lyricSong: '',
     lyricArtist: '',
-    // 手寫明信片與親筆向量筆跡
+    // 手寫明信片與橫／直雙模式等比向量筆跡
     pcDir: 'horiz',          // 'horiz' | 'vert'
     pcInk: 'navy',           // 'navy' | 'graphite' | 'sepia'
     pcMsg: '',
     pcSign: '',
     pcPlace: '',
+    handPadOrient: 'horiz',  // 'horiz' | 'vert'
     handPenWidth: 'fine',    // 'fine' | 'med' | 'bold'
-    handStrokes: [],         // [{ wFactor, pts: [{x, y, p}] }] normalized 0..1
+    handStrokesHoriz: [],    // normalized 0..1 of 640x280
+    handStrokesVert: [],     // normalized 0..1 of 360x520
     collageLayout: '2up',
     collageBg: 'cream',
     collageTitle: '',
@@ -1096,8 +1173,11 @@
   const elHandPadSheet = $('handPadSheet');
   const elHandPadBackdrop = $('handPadBackdrop');
   const elHandPadCloseBtn = $('handPadCloseBtn');
+  const elHandPadTitle = $('handPadTitle');
+  const elHandPadCanvasWrap = $('handPadCanvasWrap');
   const elHandPadCanvas = $('handPadCanvas');
   const elHandPadPlaceholder = $('handPadPlaceholder');
+  const elHandPadHint = $('handPadHint');
   const elHandUndoBtn = $('handUndoBtn');
   const elHandClearBtn = $('handClearBtn');
   const elHandApplyBtn = $('handApplyBtn');
@@ -1200,8 +1280,62 @@
     return FILMS.find((f) => f.id === state.filmId) || FILMS[0];
   }
 
+  function normalizeFontKey(key) {
+    const mapped = FONT_ALIASES[key] || key;
+    return FONTS[mapped] ? mapped : 'gothic';
+  }
+
   function getActiveFont() {
-    return FONTS[state.fontStyle] || FONTS.gothic;
+    return FONTS[normalizeFontKey(state.fontStyle)] || FONTS.gothic;
+  }
+
+  const injectedFontUrls = new Set();
+  function collectActiveCanvasText() {
+    const film = getActiveFilm();
+    return [
+      film.name, film.label, state.dateText,
+      state.paperNote, state.albumTitle, state.albumArtist,
+      state.lyricBody, state.lyricSong, state.lyricArtist,
+      state.pcMsg, state.pcSign, state.pcPlace,
+      state.collageTitle, state.ticketFrom, state.ticketTo, state.ticketNo, state.ticketNote,
+      '極簡古典細明宋體傳承台灣粉圓霞鶩文楷芫荽硬筆細字鋼筆隨性麥克筆'
+    ].filter(Boolean).join('');
+  }
+
+  function ensureFontReady(fontKey, notifyOnFirst) {
+    const k = normalizeFontKey(fontKey);
+    const meta = FONTS[k];
+    if (!meta || !meta.urls || meta.urls.length === 0) return;
+
+    let added = false;
+    meta.urls.forEach((url) => {
+      if (!injectedFontUrls.has(url)) {
+        injectedFontUrls.add(url);
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = url;
+        link.crossOrigin = 'anonymous';
+        document.head.appendChild(link);
+        added = true;
+      }
+    });
+
+    if (!document.fonts || !document.fonts.load) return;
+    const sample = collectActiveCanvasText();
+    const loadPromises = [
+      document.fonts.load(`${meta.weightTitle} 28px "${meta.primary}"`, sample)
+    ];
+    if (k === 'kurenaido') {
+      loadPromises.push(document.fonts.load('400 28px "Iansui"', sample));
+    }
+
+    if (added && notifyOnFirst && navigator.onLine) {
+      showToast(`載入「${meta.label}」字型中…`);
+    }
+
+    Promise.allSettled(loadPromises).then(() => {
+      scheduleRender(false);
+    });
   }
 
   function getCollageSlotCount() {
@@ -1319,7 +1453,8 @@
         const filmObj = FILMS.find((f) => f.id === p.data.filmId) || FILMS[0];
         const frLbl = FRAME_LABELS[p.data.frame] || '純圖';
         const focLbl = p.data.focusMode && p.data.focusMode !== 'off' ? ` · 對焦` : '';
-        meta.textContent = `${filmObj.code} · ${frLbl} · ${p.data.fontStyle}${focLbl}`;
+        const fk = normalizeFontKey(p.data.fontStyle);
+        meta.textContent = `${filmObj.code} · ${frLbl} · ${(FONTS[fk] && FONTS[fk].label) || fk}${focLbl}`;
       } else {
         meta.textContent = '可儲存目前的底片、暗房微調、對焦與相紙設定';
       }
@@ -1420,9 +1555,11 @@
     document.querySelectorAll('.frame-opt').forEach((b) => {
       b.classList.toggle('active', b.dataset.frame === state.frame);
     });
+    state.fontStyle = normalizeFontKey(state.fontStyle);
     document.querySelectorAll('.font-opt').forEach((b) => {
       b.classList.toggle('active', b.dataset.font === state.fontStyle);
     });
+    if (state.frame !== 'none') ensureFontReady(state.fontStyle, false);
     document.querySelectorAll('.seg-btn[data-obi]').forEach((b) => {
       b.classList.toggle('active', b.dataset.obi === state.albumObi);
     });
@@ -1454,6 +1591,8 @@
     elTicketNoteInput.value = state.ticketNote;
     elHapticsToggle.checked = !!state.haptics;
 
+    if (frameId !== 'none') ensureFontReady(state.fontStyle, false);
+    if (frameId === 'postcard') setHandPadOrientation(state.pcDir);
     syncFrameControlVisibility();
     renderCollageSlotButtons();
     updateStageHintAndRecenter();
@@ -1729,7 +1868,9 @@
         haptic(5);
         document.querySelectorAll('.font-opt').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        state.fontStyle = btn.dataset.font;
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        state.fontStyle = normalizeFontKey(btn.dataset.font);
+        ensureFontReady(state.fontStyle, true);
         schedulePersistLast();
         scheduleRender(false);
       });
@@ -1757,13 +1898,14 @@
       });
     });
 
-    // 手寫明信片版式與鋼筆墨水色
+    // 手寫明信片版式與鋼筆墨水色（切換直排時同步預設開啟直寫信箋手寫板）
     document.querySelectorAll('.seg-btn[data-pcdir]').forEach((btn) => {
       btn.addEventListener('click', () => {
         haptic(5);
         document.querySelectorAll('.seg-btn[data-pcdir]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.pcDir = btn.dataset.pcdir;
+        setHandPadOrientation(state.pcDir);
         schedulePersistLast();
         scheduleRender(false);
       });
@@ -1782,14 +1924,17 @@
     });
 
     elPcMsgInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.pcMsg = elPcMsgInput.value;
       scheduleRender(false);
     });
     elPcSignInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.pcSign = elPcSignInput.value;
       scheduleRender(false);
     });
     elPcPlaceInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.pcPlace = elPcPlaceInput.value;
       scheduleRender(false);
     });
@@ -1856,15 +2001,18 @@
       scheduleRender(false);
     });
     elPaperNoteInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.paperNote = elPaperNoteInput.value;
       scheduleRender(false);
     });
 
     elAlbumTitleInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.albumTitle = elAlbumTitleInput.value;
       scheduleRender(false);
     });
     elAlbumArtistInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.albumArtist = elAlbumArtistInput.value;
       scheduleRender(false);
     });
@@ -1877,19 +2025,23 @@
     });
 
     elLyricBodyInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.lyricBody = elLyricBodyInput.value;
       scheduleRender(false);
     });
     elLyricSongInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.lyricSong = elLyricSongInput.value;
       scheduleRender(false);
     });
     elLyricArtistInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.lyricArtist = elLyricArtistInput.value;
       scheduleRender(false);
     });
 
     elCollageTitleInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.collageTitle = elCollageTitleInput.value;
       scheduleRender(false);
     });
@@ -3983,7 +4135,7 @@
 
 
   // =========================================================
-  // 親筆手寫板（鋼筆壓力速度感平滑貝茲筆跡，向量縮放高解析無鋸齒）
+  // 親筆手寫板 v3.5（橫寫信紙 640x280 / 直寫信箋 360x520；嚴格等比縮放零壓縮）
   // =========================================================
   const INK_PALETTE = {
     navy:     { main: '#1f334a', sub: '#506275', stamp: '#2c4259', rule: 'rgba(31, 51, 74, 0.14)' },
@@ -3995,23 +4147,81 @@
     return INK_PALETTE[state.pcInk] || INK_PALETTE.navy;
   }
 
-  function updateHandStrokeStatus() {
-    const n = state.handStrokes.length;
-    if (n > 0) {
-      elHandStrokeStatus.textContent = `已有親筆筆跡（${n} 筆，可改墨水色）`;
-      elClearHandQuickBtn.classList.remove('hidden');
-    } else {
-      elHandStrokeStatus.textContent = '可打字或直接手寫親筆簽名';
-      elClearHandQuickBtn.classList.add('hidden');
+  function getActiveHandStrokes() {
+    return state.handPadOrient === 'vert' ? state.handStrokesVert : state.handStrokesHoriz;
+  }
+
+  function setHandPadOrientation(orient) {
+    state.handPadOrient = orient === 'vert' ? 'vert' : 'horiz';
+    const dim = HAND_DIMS[state.handPadOrient];
+    if (elHandPadCanvas) {
+      elHandPadCanvas.width = dim.w;
+      elHandPadCanvas.height = dim.h;
+    }
+    if (elHandPadCanvasWrap) {
+      elHandPadCanvasWrap.classList.toggle('horiz-mode', state.handPadOrient === 'horiz');
+      elHandPadCanvasWrap.classList.toggle('vert-mode', state.handPadOrient === 'vert');
+    }
+    document.querySelectorAll('.seg-btn[data-hdir]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.hdir === state.handPadOrient);
+    });
+    if (elHandPadTitle) {
+      elHandPadTitle.textContent = state.handPadOrient === 'vert'
+        ? '直寫信箋模式（由右至左直書・不變形）'
+        : '橫寫信紙模式（原比例輸出・不壓縮）';
     }
     if (elHandPadPlaceholder) {
-      elHandPadPlaceholder.classList.toggle('hidden', n > 0);
+      elHandPadPlaceholder.textContent = state.handPadOrient === 'vert'
+        ? '由右至左直寫留言或簽名'
+        : '在此處橫寫留言或簽名（支援鋼筆連筆粗細）';
+    }
+    redrawHandPadCanvas();
+  }
+
+  function updateHandStrokeStatus() {
+    const hN = state.handStrokesHoriz.length;
+    const vN = state.handStrokesVert.length;
+    const curN = getActiveHandStrokes().length;
+
+    if (state.pcDir === 'vert') {
+      if (vN > 0) {
+        elHandStrokeStatus.textContent = `已有直寫筆跡（${vN} 筆，原比例輸出）`;
+      } else if (hN > 0) {
+        elHandStrokeStatus.textContent = `沿用橫寫簽名（可進手寫板改寫直排）`;
+      } else {
+        elHandStrokeStatus.textContent = '直排書信：可打字或點左側直寫手記';
+      }
+    } else {
+      if (hN > 0) {
+        elHandStrokeStatus.textContent = `已有橫寫筆跡（${hN} 筆，原比例輸出）`;
+      } else if (vN > 0) {
+        elHandStrokeStatus.textContent = `沿用直寫筆跡（可進手寫板補橫寫）`;
+      } else {
+        elHandStrokeStatus.textContent = '可打字或直接手寫親筆簽名';
+      }
+    }
+
+    elClearHandQuickBtn.classList.toggle('hidden', (hN + vN) === 0);
+    if (elHandPadPlaceholder) {
+      elHandPadPlaceholder.classList.toggle('hidden', curN > 0);
     }
   }
 
-  function renderStrokesToContext(ctx, strokes, rx, ry, rw, rh, inkHex) {
-    if (!strokes || strokes.length === 0) return;
-    const baseThick = Math.max(1.6, Math.min(rw, rh) * 0.014);
+  // 嚴格等比縮放渲染筆跡（依原始手寫板比例 srcW:srcH 做 contain 適配，徹底杜絕壓扁或拉長！）
+  function renderStrokesFit(ctx, strokes, srcW, srcH, rx, ry, rw, rh, inkHex, alignX, alignY) {
+    if (!strokes || strokes.length === 0 || rw <= 0 || rh <= 0) return;
+
+    const scale = Math.min(rw / srcW, rh / srcH);
+    const fitW = srcW * scale;
+    const fitH = srcH * scale;
+    const ax = alignX !== undefined ? alignX : 0.5;
+    const ay = alignY !== undefined ? alignY : 0.5;
+    const ox = rx + (rw - fitW) * ax;
+    const oy = ry + (rh - fitH) * ay;
+
+    // 筆尖粗細同步依等比尺度縮放，確保預覽與高解析沖印手感一致
+    const baseThick = Math.max(1.2, Math.min(srcW, srcH) * 0.0145 * scale);
+
     ctx.save();
     ctx.strokeStyle = inkHex;
     ctx.fillStyle = inkHex;
@@ -4024,8 +4234,8 @@
       const mult = stroke.wFactor || 1;
 
       if (pts.length === 1) {
-        const px = rx + pts[0].x * rw;
-        const py = ry + pts[0].y * rh;
+        const px = ox + pts[0].x * fitW;
+        const py = oy + pts[0].y * fitH;
         ctx.beginPath();
         ctx.arc(px, py, baseThick * mult * 0.65, 0, Math.PI * 2);
         ctx.fill();
@@ -4035,18 +4245,18 @@
       for (let i = 1; i < pts.length; i++) {
         const p0 = pts[i - 1];
         const p1 = pts[i];
-        const x0 = rx + p0.x * rw;
-        const y0 = ry + p0.y * rh;
-        const x1 = rx + p1.x * rw;
-        const y1 = ry + p1.y * rh;
+        const x0 = ox + p0.x * fitW;
+        const y0 = oy + p0.y * fitH;
+        const x1 = ox + p1.x * fitW;
+        const y1 = oy + p1.y * fitH;
 
-        const prevMidX = i === 1 ? x0 : rx + ((pts[i - 2].x + p0.x) * 0.5) * rw;
-        const prevMidY = i === 1 ? y0 : ry + ((pts[i - 2].y + p0.y) * 0.5) * rh;
+        const prevMidX = i === 1 ? x0 : ox + ((pts[i - 2].x + p0.x) * 0.5) * fitW;
+        const prevMidY = i === 1 ? y0 : oy + ((pts[i - 2].y + p0.y) * 0.5) * fitH;
         const midX = (x0 + x1) * 0.5;
         const midY = (y0 + y1) * 0.5;
 
         const pressure = p1.p !== undefined ? p1.p : 1;
-        ctx.lineWidth = Math.max(1, baseThick * mult * pressure);
+        ctx.lineWidth = Math.max(0.9, baseThick * mult * pressure);
         ctx.beginPath();
         ctx.moveTo(prevMidX, prevMidY);
         ctx.quadraticCurveTo(x0, y0, midX, midY);
@@ -4058,15 +4268,16 @@
 
   function redrawHandPadCanvas() {
     if (!elHandPadCanvas) return;
+    const dim = HAND_DIMS[state.handPadOrient];
     const ctx = elHandPadCanvas.getContext('2d');
-    ctx.clearRect(0, 0, elHandPadCanvas.width, elHandPadCanvas.height);
-    renderStrokesToContext(
+    ctx.clearRect(0, 0, dim.w, dim.h);
+    renderStrokesFit(
       ctx,
-      state.handStrokes,
-      0, 0,
-      elHandPadCanvas.width,
-      elHandPadCanvas.height,
-      getPostcardInk().main
+      getActiveHandStrokes(),
+      dim.w, dim.h,
+      0, 0, dim.w, dim.h,
+      getPostcardInk().main,
+      0.5, 0.5
     );
     updateHandStrokeStatus();
   }
@@ -4078,6 +4289,8 @@
 
     const openPad = () => {
       haptic(8);
+      // 打開時自動對應目前明信片方向（橫版開橫寫、直排開直寫）
+      setHandPadOrientation(state.pcDir);
       elHandPadSheet.classList.remove('hidden');
       elHandPadSheet.setAttribute('aria-hidden', 'false');
       redrawHandPadCanvas();
@@ -4085,6 +4298,7 @@
     const closePad = () => {
       elHandPadSheet.classList.add('hidden');
       elHandPadSheet.setAttribute('aria-hidden', 'true');
+      updateHandStrokeStatus();
       scheduleRender(false);
     };
 
@@ -4093,28 +4307,38 @@
     elHandPadCloseBtn.addEventListener('click', closePad);
     elHandApplyBtn.addEventListener('click', () => {
       haptic(10);
+      const count = getActiveHandStrokes().length;
       closePad();
-      showToast(state.handStrokes.length > 0 ? '親筆筆跡已套用至明信片' : '已返回明信片預覽');
+      showToast(count > 0 ? '等比親筆筆跡已套用至明信片' : '已返回明信片預覽');
     });
 
     elClearHandQuickBtn.addEventListener('click', () => {
       haptic(6);
-      state.handStrokes = [];
+      if (state.pcDir === 'vert') state.handStrokesVert = [];
+      else state.handStrokesHoriz = [];
       redrawHandPadCanvas();
       scheduleRender(false);
-      showToast('已清除親筆筆跡');
+      showToast('已清除目前方向的手寫筆跡');
     });
 
     elHandUndoBtn.addEventListener('click', () => {
       haptic(5);
-      state.handStrokes.pop();
+      getActiveHandStrokes().pop();
       redrawHandPadCanvas();
     });
 
     elHandClearBtn.addEventListener('click', () => {
       haptic(6);
-      state.handStrokes = [];
+      if (state.handPadOrient === 'vert') state.handStrokesVert = [];
+      else state.handStrokesHoriz = [];
       redrawHandPadCanvas();
+    });
+
+    document.querySelectorAll('.seg-btn[data-hdir]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(6);
+        setHandPadOrientation(btn.dataset.hdir);
+      });
     });
 
     document.querySelectorAll('.seg-btn[data-penw]').forEach((btn) => {
@@ -4143,7 +4367,7 @@
       const pt = getNormPt(e);
       lastTime = performance.now();
       curStroke = { wFactor: penFactor(), pts: [{ x: pt.x, y: pt.y, p: 1.05 }] };
-      state.handStrokes.push(curStroke);
+      getActiveHandStrokes().push(curStroke);
       redrawHandPadCanvas();
     });
 
@@ -4153,11 +4377,10 @@
       const pt = getNormPt(e);
       const prev = curStroke.pts[curStroke.pts.length - 1];
       const dist = Math.hypot(pt.x - prev.x, pt.y - prev.y);
-      if (dist < 0.004) return;
+      if (dist < 0.0035) return;
       const now = performance.now();
       const dt = Math.max(6, now - lastTime);
       lastTime = now;
-      // 鋼筆速度感：慢寫微粗、快撇微細
       const vel = dist / dt;
       const p = clamp(1.25 - vel * 110, 0.58, 1.25);
       curStroke.pts.push({ x: pt.x, y: pt.y, p });
@@ -4173,7 +4396,7 @@
   }
 
   // =========================================================
-  // 4B. 手寫字明信片相紙（橫版郵戳 / 直排書信，支援鋼筆字體＋親筆筆跡）
+  // 4B. 手寫字明信片相紙（橫版郵戳 / 直排書信，等比不壓縮筆跡＋10款繁中字型）
   // =========================================================
   function drawMinimalPostmark(ctx, cx, cy, r, placeText, dateStr, inkColor) {
     ctx.save();
@@ -4182,7 +4405,6 @@
     ctx.globalAlpha = 0.58;
     ctx.lineWidth = Math.max(1, r * 0.055);
 
-    // 外圓與內圓（經典日系圓形郵戳，乾淨克制無雜亂裝飾）
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.stroke();
@@ -4192,7 +4414,6 @@
     ctx.arc(cx, cy, r * 0.84, 0, Math.PI * 2);
     ctx.stroke();
 
-    // 中間水平日期槽線
     const barY1 = cy - r * 0.24;
     const barY2 = cy + r * 0.24;
     const chord = Math.sqrt(Math.max(0, r * r * 0.84 * 0.84 - r * r * 0.24 * 0.24));
@@ -4203,7 +4424,6 @@
     ctx.lineTo(cx + chord, barY2);
     ctx.stroke();
 
-    // 郵戳地名、日期與底部標記
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const topLabel = (placeText || 'DARKROOM').toUpperCase().slice(0, 10);
@@ -4219,7 +4439,6 @@
     ctx.font = makeFontStr(500, fTop * 0.85, true);
     ctx.fillText('POST', cx, cy + r * 0.52, r * 1.1);
 
-    // 三道極細波浪郵戳線（僅向右延伸）
     ctx.lineWidth = Math.max(0.8, r * 0.032);
     for (let k = -1; k <= 1; k++) {
       const wy = cy + k * r * 0.24;
@@ -4237,8 +4456,7 @@
     const ph = photoCanvas.height;
     const base = Math.min(pw, ph);
     const ink = getPostcardInk();
-    const fMeta = state.fontStyle === 'gothic' ? FONTS.hand : getActiveFont();
-    const useHandFam = state.fontStyle === 'hand' ? FONTS.hand.family : fMeta.family;
+    const fMeta = getActiveFont();
 
     const rawMsg = state.pcMsg.trim();
     const msgLines = rawMsg ? rawMsg.split(/\s*\/\s*/).filter(Boolean).slice(0, 3) : [];
@@ -4247,9 +4465,9 @@
     const dateStr = formatPaperDate(state.dateText);
 
     if (state.pcDir === 'vert') {
-      // 日系直排手寫明信片（左相片＋右信箋留白＋直書文字／親筆筆跡＋淡郵戳）
+      // 日系直排書信明信片：右側信箋寬度確保直寫手記與直排文字舒展不壓迫
       const pad = Math.round(base * 0.058);
-      const colW = Math.round(base * 0.38);
+      const colW = Math.round(Math.max(base * 0.42, ph * 0.34));
       const out = document.createElement('canvas');
       out.width = pw + pad * 2 + colW;
       out.height = ph + pad * 2;
@@ -4263,10 +4481,12 @@
       ctx.lineWidth = Math.max(1, base * 0.0014);
       ctx.strokeRect(pad, pad, pw, ph);
 
-      const zoneX = pad + pw + Math.round(pad * 0.72);
+      const zoneX = pad + pw + Math.round(pad * 0.68);
       const zoneW = out.width - zoneX - pad;
+      const writeTop = pad + ph * 0.04;
+      const writeH = ph * 0.72;
 
-      // 極細直排信箋格線
+      // 極細直排信箋三欄隔線
       ctx.strokeStyle = ink.rule;
       ctx.lineWidth = Math.max(0.8, base * 0.001);
       const cols = 3;
@@ -4274,8 +4494,8 @@
       for (let i = 0; i < cols; i++) {
         const lx = zoneX + colStep * i;
         ctx.beginPath();
-        ctx.moveTo(lx, pad + ph * 0.04);
-        ctx.lineTo(lx, pad + ph * 0.76);
+        ctx.moveTo(lx, writeTop);
+        ctx.lineTo(lx, writeTop + writeH);
         ctx.stroke();
       }
 
@@ -4283,18 +4503,26 @@
       if (msgLines.length > 0) {
         const mSize = Math.max(13, Math.round(base * 0.026));
         ctx.fillStyle = ink.main;
-        ctx.font = `400 ${mSize}px ${useHandFam}`;
+        ctx.font = makeFontStr(fMeta.weightSub, mSize, false);
         msgLines.forEach((line, i) => {
           const cx = zoneX + zoneW - colStep * (i + 0.5);
-          drawVerticalTextColumn(ctx, line, cx, pad + ph * 0.08, mSize * 1.32, ph * 0.66);
+          drawVerticalTextColumn(ctx, line, cx, writeTop + mSize * 0.9, mSize * 1.32, writeH * 0.92);
         });
       }
 
-      // 疊入親筆手寫向量筆跡
-      if (state.handStrokes.length > 0) {
-        const drawY = msgLines.length > 0 ? pad + ph * 0.52 : pad + ph * 0.16;
-        const drawH = msgLines.length > 0 ? ph * 0.24 : ph * 0.52;
-        renderStrokesToContext(ctx, state.handStrokes, zoneX, drawY, zoneW, drawH, ink.main);
+      // 疊入親筆手寫向量筆跡（優先直寫信箋筆跡，若僅有橫寫筆跡則等比不壓縮置於下方當簽名）
+      if (state.handStrokesVert.length > 0) {
+        const hasTyped = msgLines.length > 0;
+        const hX = zoneX;
+        const hY = hasTyped ? writeTop + writeH * 0.44 : writeTop;
+        const hW = hasTyped ? zoneW * 0.66 : zoneW;
+        const hH = hasTyped ? writeH * 0.56 : writeH;
+        renderStrokesFit(ctx, state.handStrokesVert, HAND_DIMS.vert.w, HAND_DIMS.vert.h, hX, hY, hW, hH, ink.main, hasTyped ? 0 : 1, 0);
+      } else if (state.handStrokesHoriz.length > 0) {
+        // 橫寫筆跡在直排明信片中嚴格等比縮放，絕不壓扁！
+        const sigY = writeTop + writeH * 0.66;
+        const sigH = writeH * 0.34;
+        renderStrokesFit(ctx, state.handStrokesHoriz, HAND_DIMS.horiz.w, HAND_DIMS.horiz.h, zoneX, sigY, zoneW, sigH, ink.main, 0.5, 0.5);
       }
 
       // 右下角極簡郵戳與落款
@@ -4305,7 +4533,7 @@
       ctx.textAlign = 'right';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = ink.main;
-      ctx.font = `400 ${Math.round(metaSize * 1.15)}px ${useHandFam}`;
+      ctx.font = makeFontStr(fMeta.weightTitle, metaSize * 1.15, false);
       drawSpacedText(ctx, signTxt || film.name, out.width - pad, pad + ph - metaSize * 1.5, metaSize * 0.08, zoneW * 0.65);
 
       ctx.fillStyle = ink.sub;
@@ -4318,7 +4546,7 @@
       };
     }
 
-    // 橫版手寫明信片（上方相片＋下方左側手寫信箋行線區＋右側極簡郵票框與郵戳）
+    // 橫版郵戳明信片
     const padSide = Math.round(base * 0.062);
     const padTop = padSide;
     const padBottom = Math.round(base * 0.34);
@@ -4336,11 +4564,11 @@
     ctx.lineWidth = Math.max(1, base * 0.0014);
     ctx.strokeRect(padSide, padTop, pw, ph);
 
-    const areaTop = padTop + ph + Math.round(padBottom * 0.14);
-    const areaH = padBottom - Math.round(padBottom * 0.26);
+    const areaTop = padTop + ph + Math.round(padBottom * 0.13);
+    const areaH = padBottom - Math.round(padBottom * 0.24);
     const splitX = padSide + Math.round(pw * 0.67);
 
-    // 左側手寫行線（三道極淡信箋線）
+    // 左側三道極淡信箋行線（與橫寫手寫板 30% / 58% / 86% 對齊）
     const noteW = splitX - padSide - Math.round(base * 0.036);
     ctx.strokeStyle = ink.rule;
     ctx.lineWidth = Math.max(0.8, base * 0.0011);
@@ -4359,27 +4587,30 @@
     // 打字手寫留言
     const msgSize = Math.max(13, Math.round(base * 0.0255));
     ctx.fillStyle = ink.main;
-    ctx.font = `400 ${msgSize}px ${useHandFam}`;
+    ctx.font = makeFontStr(fMeta.weightSub, msgSize, false);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
 
+    const hasAnyHand = state.handStrokesHoriz.length > 0 || state.handStrokesVert.length > 0;
     if (msgLines.length > 0) {
       msgLines.forEach((line, idx) => {
         drawSpacedText(ctx, line, padSide + 2, lineYs[idx] - Math.max(4, msgSize * 0.24), msgSize * 0.08, noteW - 4);
       });
-    } else if (state.handStrokes.length === 0) {
+    } else if (!hasAnyHand) {
       ctx.fillStyle = ink.sub;
       drawSpacedText(ctx, film.name, padSide + 2, lineYs[0] - Math.max(4, msgSize * 0.24), msgSize * 0.10, noteW - 4);
     }
 
-    // 親筆手寫向量筆跡（若有打字則當親筆落款疊於下半部，若沒打字則鋪滿整個書寫區）
-    if (state.handStrokes.length > 0) {
+    // 親筆手寫向量筆跡（嚴格等比縮放，絕不拉扯壓扁！）
+    if (state.handStrokesHoriz.length > 0) {
       const hasTyped = msgLines.length > 0;
       const hx = padSide;
-      const hy = hasTyped ? areaTop + areaH * 0.36 : areaTop;
+      const hy = hasTyped ? areaTop + areaH * 0.38 : areaTop;
       const hw = noteW;
-      const hh = hasTyped ? areaH * 0.62 : areaH * 0.96;
-      renderStrokesToContext(ctx, state.handStrokes, hx, hy, hw, hh, ink.main);
+      const hh = hasTyped ? areaH * 0.60 : areaH;
+      renderStrokesFit(ctx, state.handStrokesHoriz, HAND_DIMS.horiz.w, HAND_DIMS.horiz.h, hx, hy, hw, hh, ink.main, 0, 0.5);
+    } else if (state.handStrokesVert.length > 0) {
+      renderStrokesFit(ctx, state.handStrokesVert, HAND_DIMS.vert.w, HAND_DIMS.vert.h, padSide, areaTop, noteW, areaH, ink.main, 0.5, 0.5);
     }
 
     // 中央極細垂直分隔線
@@ -4415,7 +4646,6 @@
     ctx.fillText('AIR', stampX + stampW / 2, stampY + stampH * 0.62);
     ctx.globalAlpha = 1;
 
-    // 圓形郵戳略為交疊在郵票框左側
     const pmR = Math.min(Math.round(areaH * 0.25), Math.round(rightW * 0.22));
     drawMinimalPostmark(
       ctx,
@@ -4427,14 +4657,13 @@
       ink.stamp
     );
 
-    // 右下角署名與底片註記
     const signSize = Math.max(10, Math.round(base * 0.0185));
     const tinySize = Math.max(8, Math.round(base * 0.0125));
     ctx.textAlign = 'right';
     ctx.textBaseline = 'alphabetic';
     if (signTxt) {
       ctx.fillStyle = ink.main;
-      ctx.font = `400 ${signSize}px ${useHandFam}`;
+      ctx.font = makeFontStr(fMeta.weightTitle, signSize, false);
       drawSpacedText(ctx, `— ${signTxt}`, out.width - padSide, areaTop + areaH * 0.78, signSize * 0.08, rightW);
     }
     ctx.fillStyle = ink.sub;
