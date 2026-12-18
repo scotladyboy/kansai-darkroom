@@ -14,7 +14,7 @@
 </head>
 <body>
   <div class="camera-shell">
-    <!-- 機頂狀態列：富士即可拍視覺邏輯 -->
+    <!-- 機頂狀態列 -->
     <header class="top-plate">
       <div class="top-left">
         <div class="counter-box" title="模擬底片張數">
@@ -44,7 +44,7 @@
       </div>
     </header>
 
-    <!-- 經典富士綠飾條 -->
+    <!-- 富士綠機身飾條 -->
     <div class="fuji-stripe" aria-hidden="true">
       <span class="stripe-brand">SIMPLE DARKROOM 400</span>
       <span class="stripe-spec">FILM &amp; ARTIST / 35MM</span>
@@ -78,7 +78,7 @@
         <button class="mode-tab" data-panel="frame" role="tab" aria-selected="false">相紙與字體</button>
       </nav>
 
-      <!-- 面板 1：底片捲（日常 7 + 攝影師藝術 5） -->
+      <!-- 面板 1：底片捲 -->
       <div id="panel-film" class="deck-panel active">
         <div class="film-toolbar">
           <div class="cat-pills" role="group" aria-label="濾鏡分類">
@@ -165,95 +165,157 @@
         </div>
       </div>
 
-      <!-- 面板 3：相紙版型、極簡字體與日期章 -->
+      <!-- 面板 3：相紙與字體（相紙列永久釘選在最上方，絕不被遮住） -->
       <div id="panel-frame" class="deck-panel">
-        <div class="frame-scroll-area">
-          <div class="frame-style-scroll" role="group" aria-label="相紙版型">
+        <!-- 釘選區 1：六款相紙版型，隨時一鍵切換與回復純圖 -->
+        <div class="frame-pinned-bar">
+          <div class="frame-style-scroll" id="frameStyleScroll" role="group" aria-label="相紙版型">
             <button class="frame-opt active" data-frame="none" type="button">純圖無框</button>
             <button class="frame-opt" data-frame="paper" type="button">沖印相紙</button>
             <button class="frame-opt" data-frame="film35" type="button">35mm 黑邊</button>
-            <button class="frame-opt" data-frame="album" type="button">唱片封面</button>
+            <button class="frame-opt" data-frame="album" type="button">黑膠唱片</button>
             <button class="frame-opt" data-frame="lyric" type="button">歌詞明信片</button>
             <button class="frame-opt" data-frame="ticket" type="button">登機證票根</button>
           </div>
+        </div>
 
-          <!-- 簡約字體切換（套用於所有帶字相紙） -->
-          <div id="fontPickerBlock" class="sub-block hidden">
-            <div class="sub-label">簡約字體</div>
-            <div class="font-grid" role="group" aria-label="字體風格">
-              <button class="font-opt active" data-font="gothic" type="button">極簡黑體</button>
-              <button class="font-opt" data-font="mincho" type="button">細明宋體</button>
-              <button class="font-opt" data-font="mono" type="button">機械等寬</button>
-              <button class="font-opt" data-font="condensed" type="button">窄版印刷</button>
+        <!-- 釘選區 2：三顆子分頁（字體樣式 / 加印文字 / 石英日期），互不推擠 -->
+        <div class="frame-subnav">
+          <div class="subtab-group" role="tablist" aria-label="相紙細項">
+            <button id="subtabFont" class="subtab-btn active" data-sub="font" type="button">字體與樣式</button>
+            <button id="subtabText" class="subtab-btn" data-sub="text" type="button">加印文字</button>
+            <button id="subtabDate" class="subtab-btn" data-sub="date" type="button">日期章</button>
+          </div>
+          <button id="frameQuickResetBtn" class="text-btn" type="button">回復純圖</button>
+        </div>
+
+        <!-- 子內容區（固定緊湊高度，切換乾淨俐落） -->
+        <div class="frame-subbody">
+          <!-- 子頁 A：字體與版面專屬樣式 -->
+          <div id="subpanel-font" class="subpanel active">
+            <div id="fontDisabledHint" class="empty-subhint">目前為「純圖無框」，選上方任一相紙即可切換簡約字體。</div>
+
+            <div id="fontActiveArea" class="hidden">
+              <div class="font-grid" role="group" aria-label="簡約字體">
+                <button class="font-opt active" data-font="gothic" type="button">極簡黑體</button>
+                <button class="font-opt" data-font="mincho" type="button">細明宋體</button>
+                <button class="font-opt" data-font="mono" type="button">機械等寬</button>
+                <button class="font-opt" data-font="condensed" type="button">窄版印刷</button>
+              </div>
+
+              <!-- 依目前相紙顯示對應的樣式開關（只顯示一行，不佔空間） -->
+              <div id="optPaperRow" class="style-extra-row hidden">
+                <label class="toggle-line">
+                  <input id="paperMetaToggle" type="checkbox" checked />
+                  <span>底緣極簡刻印（型號與日期）</span>
+                </label>
+              </div>
+
+              <div id="optAlbumRow" class="style-extra-row hidden">
+                <span class="extra-label">日盤側標</span>
+                <div class="seg-mini" role="group" aria-label="側標色系">
+                  <button class="seg-btn active" data-obi="dark" type="button">炭黑紙帶</button>
+                  <button class="seg-btn" data-obi="cream" type="button">暖白紙帶</button>
+                  <button class="seg-btn" data-obi="fuji" type="button">富士墨綠</button>
+                </div>
+              </div>
+
+              <div id="optLyricRow" class="style-extra-row hidden">
+                <span class="extra-label">詩頁排版</span>
+                <div class="seg-mini" role="group" aria-label="明信片排向">
+                  <button class="seg-btn active" data-lydir="horiz" type="button">橫排寬留白</button>
+                  <button class="seg-btn" data-lydir="vert" type="button">日文書頁直排</button>
+                </div>
+              </div>
+
+              <div id="optSimpleHint" class="style-extra-hint hidden">
+                可點上方「加印文字」填入自訂內容，相紙列會一直留在頂部不會跑掉。
+              </div>
             </div>
           </div>
 
-          <!-- 90s 石英日期章（通用） -->
-          <div class="stamp-controls">
-            <label class="toggle-line">
-              <input id="dateStampToggle" type="checkbox" checked />
-              <span>90s 石英日期章（暗橘微光）</span>
-            </label>
-            <div class="input-inline">
-              <label for="dateStampInput">日期</label>
-              <input id="dateStampInput" type="text" maxlength="12" value="'26 12 18" placeholder="'26 12 18" />
+          <!-- 子頁 B：加印文字（依目前相紙只顯示需要的那幾欄，附收起鍵盤按鈕） -->
+          <div id="subpanel-text" class="subpanel">
+            <div id="textDisabledHint" class="empty-subhint">「純圖無框」與「35mm 黑邊」不需手動輸入文字，可直接切換日期章。</div>
+
+            <!-- 沖印相紙文字 -->
+            <div id="fieldsPaper" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="paperNoteInput">備註</label>
+                <input id="paperNoteInput" type="text" maxlength="24" value="" placeholder="留空只印底片型號與日期" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+            </div>
+
+            <!-- 黑膠唱片封套文字（專注專輯／歌名與演出者，與明信片分開） -->
+            <div id="fieldsAlbum" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="albumTitleInput">曲名</label>
+                <input id="albumTitleInput" type="text" maxlength="24" value="" placeholder="專輯或單曲名（直排印於側標）" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+              <div class="input-inline">
+                <label for="albumArtistInput">演出</label>
+                <input id="albumArtistInput" type="text" maxlength="22" value="" placeholder="樂團／歌手（留空顯示底片型號）" />
+                <button class="clear-mini-btn" type="button" id="clearAlbumBtn">清空</button>
+              </div>
+            </div>
+
+            <!-- 歌詞明信片文字（主角為兩行歌詞＋落款） -->
+            <div id="fieldsLyric" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="lyricBodyInput">歌詞</label>
+                <input id="lyricBodyInput" type="text" maxlength="46" value="" placeholder="輸入歌詞（用 / 分隔兩行）" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+              <div class="ticket-pair">
+                <div class="input-inline compact">
+                  <label for="lyricSongInput">歌名</label>
+                  <input id="lyricSongInput" type="text" maxlength="20" value="" placeholder="曲名" />
+                </div>
+                <div class="input-inline compact">
+                  <label for="lyricArtistInput">歌手</label>
+                  <input id="lyricArtistInput" type="text" maxlength="18" value="" placeholder="演出者" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 登機證票根文字 -->
+            <div id="fieldsTicket" class="fields-group hidden">
+              <div class="ticket-pair">
+                <div class="input-inline compact">
+                  <label for="ticketFromInput">起點</label>
+                  <input id="ticketFromInput" type="text" maxlength="10" value="TPE" placeholder="TPE" />
+                </div>
+                <div class="input-inline compact">
+                  <label for="ticketToInput">終點</label>
+                  <input id="ticketToInput" type="text" maxlength="10" value="KIX" placeholder="KIX" />
+                </div>
+              </div>
+              <div class="ticket-pair">
+                <div class="input-inline compact">
+                  <label for="ticketNoInput">班次</label>
+                  <input id="ticketNoInput" type="text" maxlength="12" value="CI 156" placeholder="CI 156 / HARUKA" />
+                </div>
+                <div class="input-inline compact">
+                  <label for="ticketNoteInput">註記</label>
+                  <input id="ticketNoteInput" type="text" maxlength="14" value="WINDOW SEAT" placeholder="WINDOW / 35MM" />
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- 沖印相紙專屬 -->
-          <div id="paperCaptionBlock" class="sub-block hidden">
-            <label class="toggle-line">
-              <input id="paperMetaToggle" type="checkbox" checked />
-              <span>相紙底緣極簡刻印</span>
-            </label>
-            <div class="input-inline">
-              <label for="paperNoteInput">備註</label>
-              <input id="paperNoteInput" type="text" maxlength="24" value="" placeholder="留空只印底片型號與日期" />
-            </div>
-          </div>
-
-          <!-- 唱片封面 / 歌詞明信片專屬 -->
-          <div id="musicFieldsBlock" class="sub-block hidden">
-            <div class="input-inline">
-              <label for="songTitleInput">歌名</label>
-              <input id="songTitleInput" type="text" maxlength="28" value="" placeholder="輸入歌曲或專輯名稱" />
-            </div>
-            <div class="input-inline">
-              <label for="songArtistInput">歌手</label>
-              <input id="songArtistInput" type="text" maxlength="24" value="" placeholder="演出者（留空則顯示底片型號）" />
-            </div>
-            <div class="input-inline">
-              <label for="songLyricInput">歌詞</label>
-              <input id="songLyricInput" type="text" maxlength="44" value="" placeholder="選填一句歌詞（用 / 可換行）" />
-            </div>
-            <div id="lyricVerticalRow" class="hidden">
+          <!-- 子頁 C：90s 石英日期章 -->
+          <div id="subpanel-date" class="subpanel">
+            <div class="date-row-wrap">
               <label class="toggle-line">
-                <input id="lyricVerticalToggle" type="checkbox" />
-                <span>日系書頁直排排版（右側留白印字）</span>
+                <input id="dateStampToggle" type="checkbox" checked />
+                <span>開啟 90s 石英日期章（暗橘微光）</span>
               </label>
-            </div>
-          </div>
-
-          <!-- 登機證／車票專屬 -->
-          <div id="ticketFieldsBlock" class="sub-block hidden">
-            <div class="ticket-pair">
-              <div class="input-inline compact">
-                <label for="ticketFromInput">起點</label>
-                <input id="ticketFromInput" type="text" maxlength="10" value="TPE" placeholder="TPE" />
-              </div>
-              <div class="input-inline compact">
-                <label for="ticketToInput">終點</label>
-                <input id="ticketToInput" type="text" maxlength="10" value="KIX" placeholder="KIX" />
-              </div>
-            </div>
-            <div class="ticket-pair">
-              <div class="input-inline compact">
-                <label for="ticketNoInput">班次</label>
-                <input id="ticketNoInput" type="text" maxlength="12" value="FLIGHT 156" placeholder="CI 156 / HARUKA" />
-              </div>
-              <div class="input-inline compact">
-                <label for="ticketNoteInput">註記</label>
-                <input id="ticketNoteInput" type="text" maxlength="14" value="WINDOW SEAT" placeholder="WINDOW / 35MM" />
+              <div class="input-inline">
+                <label for="dateStampInput">日期</label>
+                <input id="dateStampInput" type="text" maxlength="12" value="'26 12 18" placeholder="'26 12 18" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
               </div>
             </div>
           </div>
@@ -262,7 +324,7 @@
     </section>
   </div>
 
-  <!-- 底片盒背面拍攝小抄（抽屜式卡片） -->
+  <!-- 底片盒背面拍攝小抄 -->
   <aside id="tipsSheet" class="tips-sheet hidden" aria-hidden="true">
     <div class="tips-backdrop" id="tipsBackdrop"></div>
     <div class="tips-card">

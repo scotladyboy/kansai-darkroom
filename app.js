@@ -5,7 +5,6 @@
   // 十二捲底片：7 捲日常流行底片 + 5 捲攝影師藝術風格
   // =========================================================
   const FILMS = [
-    // --- 日常底片 (daily) ---
     {
       id: 'quicksnap400',
       category: 'daily',
@@ -184,8 +183,6 @@
         '略微拉高「去霧對比（+15～+30）」能讓建築石材與陰影質地更立體。'
       ]
     },
-
-    // --- 攝影師藝術風格 (artist) ---
     {
       id: 'hamada',
       category: 'artist',
@@ -234,7 +231,7 @@
       },
       tips: [
         '參考川內倫子的逆光高調微光：專拍水面反光、窗紗、花瓣、泡泡、煙霧或陽光透進餐具的瞬間。',
-        '進「暗房微調」切到 `1:1` 正方形裁切，最能還原她用 6x6 雙眼相機看世界的靜謐節奏。',
+        '進「暗房微調」切到 1:1 正方形裁切，最能還原她用 6x6 雙眼相機看世界的靜謐節奏。',
         '別怕亮部稍微溢光，淡淡的粉霧感正是這捲濾鏡的靈魂。'
       ]
     },
@@ -261,7 +258,7 @@
       tips: [
         '參考森山大道「粗粒、搖晃、失焦」美學：別追求工整水平，邊走邊低腰盲拍或稍微傾斜更有街頭心跳感。',
         '專挑鐵網、柏油路斑馬線、潮濕暗巷、電線桿海報與擦肩而過的人影。',
-        '本捲內建 2x2 粗銀鹽團塊顆粒與重黑反差，配 `35mm 黑邊` 特別像暗房直接放大出來的銀鹽印樣。'
+        '本捲內建 2x2 粗銀鹽團塊顆粒與重黑反差，配 35mm 黑邊特別像暗房直接放大出來的銀鹽印樣。'
       ]
     },
     {
@@ -312,12 +309,11 @@
       tips: [
         '參考王家衛與杜可風 90 年代銀幕色調：鎖定老舊日光燈走廊、深夜冰室、霓虹雨夜與狹窄巷弄。',
         '試著把主體塞進門框、鏡子反射或半開的百葉窗裡，帶出偷窺與疏離的電影感。',
-        '高光會自然暈開微弱琥珀紅光暈，搭「唱片封面」或「歌詞明信片」很有原聲帶海報味。'
+        '高光會自然暈開微弱琥珀紅光暈，搭「黑膠唱片」封套很有原聲帶質感。'
       ]
     }
   ];
 
-  // 四種現場速查卡
   const SCENE_TIPS = {
     overcast: [
       '陰天是天然柔光箱，但天空容易過曝成死白；構圖時把天空壓到 1/4 以內，多拍街道建築與地面材質。',
@@ -341,7 +337,7 @@
     ]
   };
 
-  // 四款極簡離線字體堆疊（零外掛載入、去 AI 味）
+  // 四款極簡離線字體
   const FONTS = {
     gothic: {
       family: '"Hiragino Sans", "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif',
@@ -381,7 +377,7 @@
     previewBase: null,
     autoValues: null,
     autoActive: false,
-    filmCategory: 'all',     // 'all' | 'daily' | 'artist'
+    filmCategory: 'all',
     filmId: 'quicksnap400',
     intensity: 88,
     exposure: 0,
@@ -395,24 +391,30 @@
     straighten: 0,
     crop: 'orig',
     frame: 'none',           // 'none' | 'paper' | 'film35' | 'album' | 'lyric' | 'ticket'
-    fontStyle: 'gothic',     // 'gothic' | 'mincho' | 'mono' | 'condensed'
+    frameSubtab: 'font',     // 'font' | 'text' | 'date'
+    fontStyle: 'gothic',
     dateStamp: true,
     dateText: formatQuartzDate(new Date()),
     paperMeta: true,
     paperNote: '',
-    songTitle: '',
-    songArtist: '',
-    songLyric: '',
+    // 黑膠唱片獨立狀態
+    albumObi: 'dark',        // 'dark' | 'cream' | 'fuji'
+    albumTitle: '',
+    albumArtist: '',
+    // 歌詞明信片獨立狀態
     lyricVertical: false,
+    lyricBody: '',
+    lyricSong: '',
+    lyricArtist: '',
+    // 登機證票根狀態
     ticketFrom: 'TPE',
     ticketTo: 'KIX',
-    ticketNo: 'FLIGHT 156',
+    ticketNo: 'CI 156',
     ticketNote: 'WINDOW SEAT',
     comparing: false,
     frameCount: Number(localStorage.getItem('kd_frame_counter') || 27)
   };
 
-  // DOM 參考
   const $ = (id) => document.getElementById(id);
   const elFileInput = $('fileInput');
   const elEmptyState = $('emptyState');
@@ -436,19 +438,32 @@
   const elTipsFilmHeading = $('tipsFilmHeading');
   const elFilmTipsList = $('filmTipsList');
   const elSceneTipsList = $('sceneTipsList');
-  const elFontPickerBlock = $('fontPickerBlock');
+
+  // Panel 3 DOM
+  const elFrameQuickResetBtn = $('frameQuickResetBtn');
+  const elFontDisabledHint = $('fontDisabledHint');
+  const elFontActiveArea = $('fontActiveArea');
+  const elOptPaperRow = $('optPaperRow');
+  const elOptAlbumRow = $('optAlbumRow');
+  const elOptLyricRow = $('optLyricRow');
+  const elOptSimpleHint = $('optSimpleHint');
+
+  const elTextDisabledHint = $('textDisabledHint');
+  const elFieldsPaper = $('fieldsPaper');
+  const elFieldsAlbum = $('fieldsAlbum');
+  const elFieldsLyric = $('fieldsLyric');
+  const elFieldsTicket = $('fieldsTicket');
+
   const elDateStampToggle = $('dateStampToggle');
   const elDateStampInput = $('dateStampInput');
-  const elPaperCaptionBlock = $('paperCaptionBlock');
   const elPaperMetaToggle = $('paperMetaToggle');
   const elPaperNoteInput = $('paperNoteInput');
-  const elMusicFieldsBlock = $('musicFieldsBlock');
-  const elSongTitleInput = $('songTitleInput');
-  const elSongArtistInput = $('songArtistInput');
-  const elSongLyricInput = $('songLyricInput');
-  const elLyricVerticalRow = $('lyricVerticalRow');
-  const elLyricVerticalToggle = $('lyricVerticalToggle');
-  const elTicketFieldsBlock = $('ticketFieldsBlock');
+  const elAlbumTitleInput = $('albumTitleInput');
+  const elAlbumArtistInput = $('albumArtistInput');
+  const elClearAlbumBtn = $('clearAlbumBtn');
+  const elLyricBodyInput = $('lyricBodyInput');
+  const elLyricSongInput = $('lyricSongInput');
+  const elLyricArtistInput = $('lyricArtistInput');
   const elTicketFromInput = $('ticketFromInput');
   const elTicketToInput = $('ticketToInput');
   const elTicketNoInput = $('ticketNoInput');
@@ -539,7 +554,7 @@
     renderSceneTips('overcast');
     syncFrameControlVisibility();
 
-    // 濾鏡分類切換
+    // 濾鏡分類
     document.querySelectorAll('.cat-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.cat-pill').forEach((b) => b.classList.remove('active'));
@@ -549,7 +564,7 @@
       });
     });
 
-    // 模式分頁
+    // 主分頁
     document.querySelectorAll('.mode-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.mode-tab').forEach((t) => {
@@ -563,7 +578,7 @@
       });
     });
 
-    // 檔案匯入
+    // 匯入相片
     elFileInput.addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (file) loadPhotoFile(file);
@@ -627,7 +642,6 @@
       });
     });
 
-    // 重設參數
     $('resetAdjustBtn').addEventListener('click', () => {
       const film = getActiveFilm();
       applyAdjustValues({
@@ -645,18 +659,27 @@
       showToast('暗房參數已歸零');
     });
 
-    // 相紙版型
+    // =========================================================
+    // 面板 3：釘選相紙切換 + 三子分頁
+    // =========================================================
     document.querySelectorAll('.frame-opt').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.frame-opt').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.frame = btn.dataset.frame;
-        syncFrameControlVisibility();
-        scheduleRender();
+        selectFrame(btn.dataset.frame);
       });
     });
 
-    // 極簡字體切換
+    elFrameQuickResetBtn.addEventListener('click', () => {
+      selectFrame('none');
+      showToast('已回復純圖無框');
+    });
+
+    document.querySelectorAll('.subtab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        switchFrameSubtab(btn.dataset.sub);
+      });
+    });
+
+    // 字體切換
     document.querySelectorAll('.font-opt').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.font-opt').forEach((b) => b.classList.remove('active'));
@@ -666,7 +689,36 @@
       });
     });
 
-    // 日期章與相紙文字欄位
+    // 黑膠唱片側標色系
+    document.querySelectorAll('.seg-btn[data-obi]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn[data-obi]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.albumObi = btn.dataset.obi;
+        scheduleRender();
+      });
+    });
+
+    // 歌詞明信片排向
+    document.querySelectorAll('.seg-btn[data-lydir]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn[data-lydir]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.lyricVertical = btn.dataset.lydir === 'vert';
+        scheduleRender();
+      });
+    });
+
+    // 一鍵收起手機鍵盤按鈕
+    document.querySelectorAll('[data-blur]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (document.activeElement && document.activeElement.blur) {
+          document.activeElement.blur();
+        }
+      });
+    });
+
+    // 各輸入欄綁定
     elDateStampToggle.addEventListener('change', () => {
       state.dateStamp = elDateStampToggle.checked;
       scheduleRender();
@@ -683,22 +735,36 @@
       state.paperNote = elPaperNoteInput.value;
       scheduleRender();
     });
-    elSongTitleInput.addEventListener('input', () => {
-      state.songTitle = elSongTitleInput.value;
+
+    elAlbumTitleInput.addEventListener('input', () => {
+      state.albumTitle = elAlbumTitleInput.value;
       scheduleRender();
     });
-    elSongArtistInput.addEventListener('input', () => {
-      state.songArtist = elSongArtistInput.value;
+    elAlbumArtistInput.addEventListener('input', () => {
+      state.albumArtist = elAlbumArtistInput.value;
       scheduleRender();
     });
-    elSongLyricInput.addEventListener('input', () => {
-      state.songLyric = elSongLyricInput.value;
+    elClearAlbumBtn.addEventListener('click', () => {
+      state.albumTitle = '';
+      state.albumArtist = '';
+      elAlbumTitleInput.value = '';
+      elAlbumArtistInput.value = '';
       scheduleRender();
     });
-    elLyricVerticalToggle.addEventListener('change', () => {
-      state.lyricVertical = elLyricVerticalToggle.checked;
+
+    elLyricBodyInput.addEventListener('input', () => {
+      state.lyricBody = elLyricBodyInput.value;
       scheduleRender();
     });
+    elLyricSongInput.addEventListener('input', () => {
+      state.lyricSong = elLyricSongInput.value;
+      scheduleRender();
+    });
+    elLyricArtistInput.addEventListener('input', () => {
+      state.lyricArtist = elLyricArtistInput.value;
+      scheduleRender();
+    });
+
     elTicketFromInput.addEventListener('input', () => {
       state.ticketFrom = elTicketFromInput.value;
       scheduleRender();
@@ -734,7 +800,7 @@
     window.addEventListener('pointerup', endCompare);
     window.addEventListener('pointercancel', endCompare);
 
-    // 拍攝小抄抽屜
+    // 拍攝小抄
     const openTips = () => {
       elTipsSheet.classList.remove('hidden');
       elTipsSheet.setAttribute('aria-hidden', 'false');
@@ -765,6 +831,56 @@
     elExportBtn.addEventListener('click', exportHighRes);
   }
 
+  function selectFrame(frameId) {
+    state.frame = frameId;
+    document.querySelectorAll('.frame-opt').forEach((b) => {
+      const active = b.dataset.frame === frameId;
+      b.classList.toggle('active', active);
+      if (active) {
+        b.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    });
+    // 切換相紙時順手收起鍵盤，避免鍵盤擋畫面
+    if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+      document.activeElement.blur();
+    }
+    syncFrameControlVisibility();
+    scheduleRender();
+  }
+
+  function switchFrameSubtab(subKey) {
+    state.frameSubtab = subKey;
+    document.querySelectorAll('.subtab-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.sub === subKey);
+    });
+    document.querySelectorAll('.subpanel').forEach((p) => {
+      p.classList.toggle('active', p.id === 'subpanel-' + subKey);
+    });
+  }
+
+  function syncFrameControlVisibility() {
+    const f = state.frame;
+    const isNone = f === 'none';
+
+    elFrameQuickResetBtn.classList.toggle('hidden', isNone);
+
+    // 子頁 A（字體與樣式）
+    elFontDisabledHint.classList.toggle('hidden', !isNone);
+    elFontActiveArea.classList.toggle('hidden', isNone);
+    elOptPaperRow.classList.toggle('hidden', f !== 'paper');
+    elOptAlbumRow.classList.toggle('hidden', f !== 'album');
+    elOptLyricRow.classList.toggle('hidden', f !== 'lyric');
+    elOptSimpleHint.classList.toggle('hidden', !(f === 'film35' || f === 'ticket'));
+
+    // 子頁 B（加印文字）
+    const noTextFields = (f === 'none' || f === 'film35');
+    elTextDisabledHint.classList.toggle('hidden', !noTextFields);
+    elFieldsPaper.classList.toggle('hidden', f !== 'paper');
+    elFieldsAlbum.classList.toggle('hidden', f !== 'album');
+    elFieldsLyric.classList.toggle('hidden', f !== 'lyric');
+    elFieldsTicket.classList.toggle('hidden', f !== 'ticket');
+  }
+
   function buildFilmWheel() {
     elFilmWheel.innerHTML = '';
     const filtered = state.filmCategory === 'all'
@@ -784,15 +900,6 @@
       btn.addEventListener('click', () => selectFilm(film.id));
       elFilmWheel.appendChild(btn);
     });
-  }
-
-  function syncFrameControlVisibility() {
-    const f = state.frame;
-    elFontPickerBlock.classList.toggle('hidden', f === 'none');
-    elPaperCaptionBlock.classList.toggle('hidden', f !== 'paper');
-    elMusicFieldsBlock.classList.toggle('hidden', f !== 'album' && f !== 'lyric');
-    elLyricVerticalRow.classList.toggle('hidden', f !== 'lyric');
-    elTicketFieldsBlock.classList.toggle('hidden', f !== 'ticket');
   }
 
   function applyAdjustValues(vals) {
@@ -840,7 +947,7 @@
   }
 
   // =========================================================
-  // 圖片載入與工作區降採樣
+  // 圖片載入與降採樣
   // =========================================================
   async function loadPhotoFile(file) {
     try {
@@ -869,7 +976,7 @@
       elExportBtn.disabled = false;
 
       renderPreview();
-      showToast('底片已裝妥，可切日常底片或攝影師藝術調');
+      showToast('底片已裝妥');
     } catch (err) {
       console.error(err);
       showToast('讀取相片失敗，請換一張再試');
@@ -880,14 +987,8 @@
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(file);
       const img = new Image();
-      img.onload = () => {
-        URL.revokeObjectURL(url);
-        resolve(img);
-      };
-      img.onerror = (e) => {
-        URL.revokeObjectURL(url);
-        reject(e);
-      };
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = (e) => { URL.revokeObjectURL(url); reject(e); };
       img.src = url;
     });
   }
@@ -909,7 +1010,7 @@
   }
 
   // =========================================================
-  // 一鍵自動校正分析
+  // 一鍵自動校正
   // =========================================================
   function analyzeAutoEnhance(baseCanvas) {
     const sample = createResizedCanvas(baseCanvas, 180);
@@ -923,10 +1024,7 @@
       const r = data[i], g = data[i + 1], b = data[i + 2];
       const l = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
       hist[l]++;
-      sumR += r;
-      sumG += g;
-      sumB += b;
-      sumL += l;
+      sumR += r; sumG += g; sumB += b; sumL += l;
     }
 
     const pLow = findPercentile(hist, total, 0.02);
@@ -962,7 +1060,7 @@
   }
 
   // =========================================================
-  // 核心影像處理管線
+  // 影像處理管線
   // =========================================================
   let rafId = null;
   function scheduleRender() {
@@ -984,7 +1082,9 @@
   }
 
   function processPipeline(sourceCanvas, rawOnly) {
-    const geoCanvas = applyGeometry(sourceCanvas, state.crop, rawOnly ? 0 : state.straighten / 10);
+    // 若選「黑膠唱片」，裁切階段直接以 1:1 滿版構圖，打造真正實體唱片封套比例
+    const effectiveCrop = (!rawOnly && state.frame === 'album') ? '1:1' : state.crop;
+    const geoCanvas = applyGeometry(sourceCanvas, effectiveCrop, rawOnly ? 0 : state.straighten / 10);
     if (rawOnly) return geoCanvas;
 
     const w = geoCanvas.width;
@@ -1016,7 +1116,6 @@
     const invH = 1 / h;
 
     let seed = 1337;
-    // 森山大道粗銀鹽顆粒：2x2 團塊快取列
     const coarseCols = (w >> 1) + 2;
     let coarseRow = film.coarseGrain ? new Float32Array(coarseCols) : null;
 
@@ -1038,9 +1137,7 @@
         let b = data[idx + 2];
 
         if (state.exposure !== 0) {
-          r *= expMul;
-          gr *= expMul;
-          b *= expMul;
+          r *= expMul; gr *= expMul; b *= expMul;
         }
 
         if (tempAdj !== 0 || tintAdj !== 0) {
@@ -1060,19 +1157,14 @@
             const wt = (0.52 - lum) / 0.52;
             delta += shAdj * wt * wt * 62;
           }
-          r += delta;
-          gr += delta;
-          b += delta;
+          r += delta; gr += delta; b += delta;
         }
 
         if (blurData) {
-          const br = blurData[idx];
-          const bg = blurData[idx + 1];
-          const bb = blurData[idx + 2];
           const amt = clarityAmt * 0.55;
-          r += (r - br) * amt;
-          gr += (gr - bg) * amt;
-          b += (b - bb) * amt;
+          r += (r - blurData[idx]) * amt;
+          gr += (gr - blurData[idx + 1]) * amt;
+          b += (b - blurData[idx + 2]) * amt;
         }
 
         r = clamp(r, 0, 255);
@@ -1094,9 +1186,7 @@
             fg = (fg - 128) * g.contrast + 128 + g.lift;
             fb = (fb - 128) * g.contrast + 128 + g.lift;
 
-            fr *= g.rGain;
-            fg *= g.gGain;
-            fb *= g.bGain;
+            fr *= g.rGain; fg *= g.gGain; fb *= g.bGain;
 
             const lum = clamp((0.299 * fr + 0.587 * fg + 0.114 * fb) / 255, 0, 1);
             const shW = (1 - lum) * (1 - lum);
@@ -1105,14 +1195,12 @@
             fg += g.shG * shW + g.hiG * hiW;
             fb += g.shB * shW + g.hiB * hiW;
 
-            // Classic Neg 紅橘沉著偏移
             if (g.redShift && fr > fg && fr > fb) {
               const warmth = clamp((fr - Math.max(fg, fb)) / 255, 0, 1);
               fg -= warmth * 20 * g.redShift * 6;
               fb -= warmth * 10 * g.redShift * 6;
             }
 
-            // Saul Leiter 凝結油畫紅赭強調（只提深紅與暖赭，不染髒冷暗部）
             if (g.richReds && fr > fb + 14) {
               const redDom = clamp((fr - fb) / 255, 0, 1);
               fr += redDom * 48 * g.richReds;
@@ -1120,7 +1208,6 @@
               fb -= redDom * 26 * g.richReds;
             }
 
-            // 濱田英明／川內倫子／Airy 去黃濁感
             if (g.deYellow && fr > fb && fg > fb) {
               const yell = clamp((Math.min(fr, fg) - fb) / 255, 0, 1);
               fb += yell * 26 * g.deYellow * 4;
@@ -1144,9 +1231,7 @@
           const dist2 = nx * nx + ny2;
           if (dist2 > 0.42) {
             const vFactor = 1 - clamp((dist2 - 0.42) * 0.48 * vigAmt, 0, 0.44);
-            r *= vFactor;
-            gr *= vFactor;
-            b *= vFactor;
+            r *= vFactor; gr *= vFactor; b *= vFactor;
           }
         }
 
@@ -1161,9 +1246,7 @@
           const lNow = (0.299 * r + 0.587 * gr + 0.114 * b) / 255;
           const midWeight = 1 - Math.abs(lNow - 0.5) * (film.coarseGrain ? 0.65 : 1.1);
           const n = rnd * grainAmt * clamp(midWeight, 0.35, 1);
-          r += n;
-          gr += n;
-          b += n;
+          r += n; gr += n; b += n;
         }
 
         data[idx] = clamp(r, 0, 255);
@@ -1174,32 +1257,28 @@
 
     ctx.putImageData(imgData, 0, 0);
 
-    // 柔焦（使用者黑柔焦 + 川內倫子／濱田英明內建柔光）
     const totalMist = clamp((state.mist / 100) * 0.42 + (film.pastelBloom || 0) * intensity * 0.55, 0, 0.62);
     if (totalMist > 0.01) {
       applyOpticalBloom(geoCanvas, totalMist, film.pastelBloom > 0.3 ? 148 : 165, null);
     }
 
-    // 800T / 杜可風 橘紅高光光暈
     if (film.halation > 0 && intensity > 0) {
       applyOpticalBloom(geoCanvas, film.halation * intensity * 0.58, 204, [255, 76, 32]);
     }
 
-    // 90s 石英日期章
     if (state.dateStamp && state.dateText.trim()) {
       drawQuartzDateStamp(geoCanvas, state.dateText.trim());
     }
 
-    // 相紙與排版輸出
     switch (state.frame) {
       case 'paper':
         return wrapPaperFrame(geoCanvas, film);
       case 'film35':
         return wrap35mmFrame(geoCanvas, film);
       case 'album':
-        return wrapAlbumFrame(geoCanvas, film);
+        return wrapVinylObiCover(geoCanvas, film);
       case 'lyric':
-        return wrapLyricFrame(geoCanvas, film);
+        return wrapLyricPostcard(geoCanvas, film);
       case 'ticket':
         return wrapTicketFrame(geoCanvas, film);
       default:
@@ -1325,7 +1404,7 @@
   }
 
   // =========================================================
-  // 90s 石英日期章（純 Canvas 向量七段數字）
+  // 90s 石英日期章
   // =========================================================
   const SEG_MAP = {
     '0': [1, 1, 1, 1, 1, 1, 0],
@@ -1436,7 +1515,7 @@
   }
 
   // =========================================================
-  // 共通紙紋與極簡排版工具
+  // 共通紙紋與排版工具
   // =========================================================
   function fillPaperTexture(ctx, w, h, hexColor, strength) {
     ctx.fillStyle = hexColor;
@@ -1468,7 +1547,6 @@
     let sp = spacing || 0;
     let total = widths.reduce((a, b) => a + b, 0) + sp * Math.max(0, chars.length - 1);
 
-    // 若寬度超過版面上限，溫和收緊字距並截斷，避免爆框
     if (maxWidth && total > maxWidth) {
       sp = 0;
       total = widths.reduce((a, b) => a + b, 0);
@@ -1492,6 +1570,13 @@
     ctx.textAlign = prevAlign;
   }
 
+  function isMostlyLatin(str) {
+    const clean = str.replace(/\s+/g, '');
+    if (!clean) return false;
+    const latin = (clean.match(/[A-Za-z0-9\-.\x27&]/g) || []).length;
+    return latin / clean.length > 0.65;
+  }
+
   function drawVerticalTextColumn(ctx, text, cx, topY, stepY, maxHeight) {
     const chars = Array.from(text);
     const prevAlign = ctx.textAlign;
@@ -1503,7 +1588,7 @@
     for (let i = 0; i < chars.length; i++) {
       if (cy - topY > maxHeight) break;
       const ch = chars[i];
-      if (ch === '—' || ch === '–' || ch === '-' || ch === '「' || ch === '」' || ch === '（' || ch === '）') {
+      if (ch === '—' || ch === '–' || ch === '-' || ch === '「' || ch === '」' || ch === '（' || ch === '）' || ch === '《' || ch === '》') {
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(Math.PI / 2);
@@ -1519,15 +1604,15 @@
   }
 
   // =========================================================
-  // 1. 沖印相紙留白框
+  // 1. 沖印相紙留白框（傳統相館窄邊，純攝影紀錄）
   // =========================================================
   function wrapPaperFrame(photoCanvas, film) {
     const pw = photoCanvas.width;
     const ph = photoCanvas.height;
     const base = Math.min(pw, ph);
-    const padSide = Math.round(base * 0.052);
+    const padSide = Math.round(base * 0.05);
     const padTop = padSide;
-    const padBottom = state.paperMeta ? Math.round(base * 0.135) : Math.round(base * 0.068);
+    const padBottom = state.paperMeta ? Math.round(base * 0.13) : Math.round(base * 0.065);
 
     const out = document.createElement('canvas');
     out.width = pw + padSide * 2;
@@ -1605,133 +1690,190 @@
   }
 
   // =========================================================
-  // 3. 唱片封面風（日系獨立實體 CD / 黑膠封套美學）
+  // 3. 黑膠唱片封套（1:1 滿版封面 ＋ 日盤實體 OBI 側標紙帶）
+  //    徹底與明信片脫鉤：零外圍相紙白邊、純正方黑膠封套與真實側標壓影
   // =========================================================
-  function wrapAlbumFrame(photoCanvas, film) {
-    const pw = photoCanvas.width;
-    const ph = photoCanvas.height;
-    const base = Math.min(pw, ph);
-
-    // 封套留白比例：上方微留型錄編號，下方留獨立唱片封底資訊列
-    const padSide = Math.round(base * 0.064);
-    const padTop = Math.round(base * 0.088);
-    const padBottom = Math.round(base * 0.215);
-
+  function wrapVinylObiCover(photoCanvas, film) {
+    const size = photoCanvas.width; // 1:1 square
     const out = document.createElement('canvas');
-    out.width = pw + padSide * 2;
-    out.height = ph + padTop + padBottom;
+    out.width = size;
+    out.height = size;
     const ctx = out.getContext('2d');
 
-    // 霧面棉質唱片封套底紙
-    fillPaperTexture(ctx, out.width, out.height, '#f1eee6', 6);
+    // 1. 滿版貼上正方形封面照
+    ctx.drawImage(photoCanvas, 0, 0, size, size);
 
-    // 頂部極細型錄編號（不搶主畫面）
-    const catSize = Math.max(9, Math.round(base * 0.014));
-    ctx.font = makeFontStr(500, catSize, true);
-    ctx.fillStyle = '#8b867b';
-    ctx.textBaseline = 'middle';
-    const catNo = `SDR-${String(state.frameCount).padStart(2, '0')}`;
-    ctx.textAlign = 'left';
-    drawSpacedText(ctx, `${catNo}  /  STEREO`, padSide, padTop * 0.54, catSize * 0.14);
-    ctx.textAlign = 'right';
-    drawSpacedText(ctx, formatPaperDate(state.dateText), out.width - padSide, padTop * 0.54, catSize * 0.10);
+    // 2. 極細微黑膠封套表面磨損光影（仿紙盒反光與右側唱片開口壓痕，極克制）
+    const ringGrad = ctx.createRadialGradient(size * 0.56, size * 0.5, size * 0.36, size * 0.56, size * 0.5, size * 0.5);
+    ringGrad.addColorStop(0, 'rgba(255,255,255,0)');
+    ringGrad.addColorStop(0.84, 'rgba(255,255,255,0.035)');
+    ringGrad.addColorStop(0.92, 'rgba(0,0,0,0.04)');
+    ringGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = ringGrad;
+    ctx.fillRect(0, 0, size, size);
 
-    // 貼上封面主圖 + 極細壓痕線
-    ctx.drawImage(photoCanvas, padSide, padTop);
-    ctx.strokeStyle = 'rgba(20, 19, 17, 0.12)';
-    ctx.lineWidth = Math.max(1, base * 0.0014);
-    ctx.strokeRect(padSide, padTop, pw, ph);
+    // 3. 左側日盤 OBI 側標紙帶（約佔寬度 17.5%，帶真實折痕與柔和陰影）
+    const obiW = Math.round(size * 0.178);
+    const obiThemes = {
+      dark:  { bg: '#181a19', ink: '#ece8dc', sub: '#9e9a8f', accent: '#d9532f', line: 'rgba(236,232,220,0.18)' },
+      cream: { bg: '#efeae0', ink: '#1b1c1b', sub: '#6f6b62', accent: '#0b5d44', line: 'rgba(27,28,27,0.16)' },
+      fuji:  { bg: '#0b5d44', ink: '#f2eee4', sub: '#bad3c8', accent: '#e87643', line: 'rgba(242,238,228,0.22)' }
+    };
+    const th = obiThemes[state.albumObi] || obiThemes.dark;
 
-    // 下方極簡唱片資訊排印
+    // 紙帶右側投射在封面上的真實細微陰影
+    const shGrad = ctx.createLinearGradient(obiW, 0, obiW + size * 0.022, 0);
+    shGrad.addColorStop(0, 'rgba(0,0,0,0.34)');
+    shGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = shGrad;
+    ctx.fillRect(obiW, 0, Math.round(size * 0.022), size);
+
+    // 紙帶底色與紙質細紋
+    const obiBuf = document.createElement('canvas');
+    obiBuf.width = obiW;
+    obiBuf.height = size;
+    const octx = obiBuf.getContext('2d');
+    fillPaperTexture(octx, obiW, size, th.bg, 6);
+    ctx.drawImage(obiBuf, 0, 0);
+
+    // 側標頂部極簡色塊與型錄編號
+    const padX = Math.round(obiW * 0.14);
     const fMeta = getActiveFont();
-    const title = state.songTitle.trim() || film.name;
-    const artist = state.songArtist.trim() || film.label;
-    const lyric = state.songLyric.trim().replace(/\s*\/\s*/g, '  ');
+    const catSize = Math.max(9, Math.round(size * 0.0145));
+    const smallSize = Math.max(8, Math.round(size * 0.0125));
 
-    const titleSize = Math.max(14, Math.round(base * 0.032));
-    const artistSize = Math.max(10, Math.round(base * 0.0175));
-    const lyricSize = Math.max(10, Math.round(base * 0.0165));
+    ctx.fillStyle = th.accent;
+    ctx.fillRect(0, 0, obiW, Math.round(size * 0.014));
 
-    const yBase = padTop + ph + padBottom * 0.34;
+    ctx.fillStyle = th.sub;
+    ctx.font = makeFontStr(600, catSize, true);
+    ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
+    drawSpacedText(ctx, 'STEREO', obiW / 2, size * 0.048, catSize * 0.14, obiW - padX * 2);
 
-    // 左側：歌名與演出者
-    ctx.fillStyle = '#1e1d1a';
-    ctx.font = makeFontStr(fMeta.weightTitle, titleSize, false);
-    ctx.textAlign = 'left';
-    drawSpacedText(ctx, title, padSide, yBase, titleSize * fMeta.trackTitle, pw * 0.78);
+    ctx.font = makeFontStr(500, smallSize, true);
+    drawSpacedText(ctx, `SDR-${String(state.frameCount).padStart(2, '0')}`, obiW / 2, size * 0.074, smallSize * 0.10, obiW - padX * 2);
 
-    ctx.fillStyle = '#6f6a60';
-    ctx.font = makeFontStr(fMeta.weightSub, artistSize, false);
-    drawSpacedText(ctx, artist.toUpperCase(), padSide, yBase + titleSize * 1.15, artistSize * fMeta.trackSub, pw * 0.65);
-
-    // 右側極簡黑膠／曲目圓環符號（純幾何極細線，克制無卡通感）
-    const discR = Math.round(base * 0.022);
-    const discX = out.width - padSide - discR;
-    const discY = yBase + titleSize * 0.38;
-    ctx.strokeStyle = 'rgba(30, 29, 26, 0.36)';
-    ctx.lineWidth = Math.max(1, base * 0.0016);
+    // 上分隔細線
+    ctx.strokeStyle = th.line;
+    ctx.lineWidth = Math.max(1, size * 0.0014);
     ctx.beginPath();
-    ctx.arc(discX, discY, discR, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(discX, discY, discR * 0.28, 0, Math.PI * 2);
+    ctx.moveTo(padX, size * 0.105);
+    ctx.lineTo(obiW - padX, size * 0.105);
     ctx.stroke();
 
-    // 若有填歌詞，於最底端留一條極細分隔線與靜謐單行摘錄
-    if (lyric) {
-      const ruleY = padTop + ph + padBottom * 0.72;
-      ctx.strokeStyle = 'rgba(30, 29, 26, 0.12)';
-      ctx.lineWidth = Math.max(1, base * 0.0012);
-      ctx.beginPath();
-      ctx.moveTo(padSide, ruleY);
-      ctx.lineTo(out.width - padSide, ruleY);
-      ctx.stroke();
+    // 側標主體：專輯／曲名與演出者（中文／日文直書、純英文旋轉 90 度如真實日盤側標）
+    const title = state.albumTitle.trim() || film.name;
+    const artist = state.albumArtist.trim() || film.label;
+    const bodyTop = size * 0.145;
+    const bodyBot = size * 0.815;
+    const bodyH = bodyBot - bodyTop;
 
-      ctx.fillStyle = '#534f47';
-      ctx.font = makeFontStr(fMeta.weightSub, lyricSize, false);
-      ctx.textAlign = 'left';
-      drawSpacedText(ctx, lyric, padSide, padTop + ph + padBottom * 0.86, lyricSize * (fMeta.trackSub * 0.75), pw);
+    const titleSize = Math.max(14, Math.round(size * 0.032));
+    const artistSize = Math.max(10, Math.round(size * 0.0185));
+
+    if (isMostlyLatin(title)) {
+      ctx.save();
+      ctx.translate(obiW * 0.56, bodyTop + bodyH * 0.45);
+      ctx.rotate(Math.PI / 2);
+      ctx.fillStyle = th.ink;
+      ctx.font = makeFontStr(fMeta.weightTitle, titleSize, false);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      drawSpacedText(ctx, title.toUpperCase(), 0, 0, titleSize * fMeta.trackTitle, bodyH * 0.86);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = th.ink;
+      ctx.font = makeFontStr(fMeta.weightTitle, titleSize, false);
+      drawVerticalTextColumn(ctx, title, obiW * 0.62, bodyTop + titleSize * 0.6, titleSize * 1.24, bodyH * 0.82);
     }
+
+    if (isMostlyLatin(artist)) {
+      ctx.save();
+      ctx.translate(obiW * 0.28, bodyTop + bodyH * 0.48);
+      ctx.rotate(Math.PI / 2);
+      ctx.fillStyle = th.sub;
+      ctx.font = makeFontStr(fMeta.weightSub, artistSize, false);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      drawSpacedText(ctx, artist.toUpperCase(), 0, 0, artistSize * fMeta.trackSub, bodyH * 0.78);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = th.sub;
+      ctx.font = makeFontStr(fMeta.weightSub, artistSize, false);
+      drawVerticalTextColumn(ctx, artist, obiW * 0.28, bodyTop + artistSize * 1.4, artistSize * 1.25, bodyH * 0.76);
+    }
+
+    // 下分隔細線
+    ctx.strokeStyle = th.line;
+    ctx.beginPath();
+    ctx.moveTo(padX, size * 0.845);
+    ctx.lineTo(obiW - padX, size * 0.845);
+    ctx.stroke();
+
+    // 側標底端：黑膠極簡標記與年份
+    const discR = Math.round(size * 0.017);
+    const discY = size * 0.895;
+    ctx.strokeStyle = th.ink;
+    ctx.globalAlpha = 0.68;
+    ctx.lineWidth = Math.max(1, size * 0.0016);
+    ctx.beginPath();
+    ctx.arc(obiW / 2, discY, discR, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(obiW / 2, discY, discR * 0.3, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    ctx.fillStyle = th.sub;
+    ctx.font = makeFontStr(500, smallSize, true);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const yearStr = formatPaperDate(state.dateText).slice(0, 4);
+    drawSpacedText(ctx, `33⅓ · ${yearStr}`, obiW / 2, size * 0.948, smallSize * 0.08, obiW - padX * 1.5);
+
+    // 封面最外圈 1px 細微封套輪廓
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+    ctx.lineWidth = Math.max(1, size * 0.0014);
+    ctx.strokeRect(0.5, 0.5, size - 1, size - 1);
 
     return out;
   }
 
   // =========================================================
-  // 4. 歌詞明信片（支援橫排畫冊與日系書頁直排）
+  // 4. 歌詞明信片（寬留白文藝詩頁：橫排非對稱留白 / 日文書頁直排）
   // =========================================================
-  function wrapLyricFrame(photoCanvas, film) {
+  function wrapLyricPostcard(photoCanvas, film) {
     const pw = photoCanvas.width;
     const ph = photoCanvas.height;
     const base = Math.min(pw, ph);
     const fMeta = getActiveFont();
 
-    const title = state.songTitle.trim() || film.name;
-    const artist = state.songArtist.trim() || film.label;
-    const rawLyric = state.songLyric.trim();
+    const rawLyric = state.lyricBody.trim();
     const lyricLines = rawLyric
       ? rawLyric.split(/\s*\/\s*/).filter(Boolean).slice(0, 2)
       : [];
+    const song = state.lyricSong.trim();
+    const artist = state.lyricArtist.trim();
 
     if (state.lyricVertical) {
-      // 日系寫真書直排頁：左側放相片，右側留白直書歌詞與歌名
-      const pad = Math.round(base * 0.056);
-      const rightCol = Math.round(base * 0.26);
+      // 日文書頁直排：左側相片、右側留寬白邊直排歌詞，左下角留極簡頁碼感
+      const pad = Math.round(base * 0.064);
+      const rightCol = Math.round(base * 0.30);
       const out = document.createElement('canvas');
       out.width = pw + pad * 2 + rightCol;
       out.height = ph + pad * 2;
       const ctx = out.getContext('2d');
 
-      fillPaperTexture(ctx, out.width, out.height, '#f4f1ea', 5);
+      fillPaperTexture(ctx, out.width, out.height, '#f6f3ec', 5);
       ctx.drawImage(photoCanvas, pad, pad);
-      ctx.strokeStyle = 'rgba(28, 26, 22, 0.10)';
+      ctx.strokeStyle = 'rgba(28, 26, 22, 0.09)';
       ctx.lineWidth = Math.max(1, base * 0.0014);
       ctx.strokeRect(pad, pad, pw, ph);
 
-      // 右欄直排歌詞（從右往左排兩行）
-      const lyricSize = Math.max(12, Math.round(base * 0.025));
-      const stepY = lyricSize * 1.32;
-      ctx.fillStyle = '#252320';
+      const lyricSize = Math.max(13, Math.round(base * 0.026));
+      const stepY = lyricSize * 1.34;
+      ctx.fillStyle = '#22201d';
       ctx.font = makeFontStr(fMeta.weightSub, lyricSize, false);
 
       const colRightX = out.width - pad - rightCol * 0.24;
@@ -1739,91 +1881,94 @@
 
       if (lyricLines.length > 0) {
         lyricLines.forEach((line, i) => {
-          const cx = colRightX - i * (lyricSize * 1.72);
+          const cx = colRightX - i * (lyricSize * 1.85);
           drawVerticalTextColumn(ctx, line, cx, pad + lyricSize * 0.9, stepY, maxColH);
         });
       } else {
-        drawVerticalTextColumn(ctx, title, colRightX, pad + lyricSize * 0.9, stepY, maxColH);
+        drawVerticalTextColumn(ctx, song || film.name, colRightX, pad + lyricSize * 0.9, stepY, maxColH);
       }
 
-      // 右下角安靜落款：歌名／歌手／日期
-      const metaSize = Math.max(9, Math.round(base * 0.0145));
-      ctx.font = makeFontStr(fMeta.weightSub, metaSize, false);
-      ctx.fillStyle = '#7c776d';
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'alphabetic';
+      // 右下角安靜詩集落款
+      const metaSize = Math.max(9, Math.round(base * 0.015));
       const rightEdge = out.width - pad;
       const botY = pad + ph;
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'alphabetic';
+
+      ctx.fillStyle = '#8b857a';
+      ctx.font = makeFontStr(400, metaSize, true);
       drawSpacedText(ctx, formatPaperDate(state.dateText), rightEdge, botY, metaSize * 0.10, rightCol);
-      drawSpacedText(ctx, artist, rightEdge, botY - metaSize * 1.65, metaSize * 0.10, rightCol);
-      if (lyricLines.length > 0) {
-        ctx.fillStyle = '#3c3934';
-        ctx.font = makeFontStr(fMeta.weightTitle, metaSize * 1.08, false);
-        drawSpacedText(ctx, title, rightEdge, botY - metaSize * 3.35, metaSize * 0.10, rightCol);
-      }
+
+      const creditLine = [song ? `「${song}」` : '', artist].filter(Boolean).join(' ') || film.label;
+      ctx.fillStyle = '#4e4a43';
+      ctx.font = makeFontStr(fMeta.weightSub, metaSize * 1.05, false);
+      drawSpacedText(ctx, creditLine, rightEdge, botY - metaSize * 1.85, metaSize * 0.08, rightCol * 1.05);
 
       return out;
     }
 
-    // 橫排歌詞明信片：寬裕留白、置中或雙欄安靜排版
-    const padSide = Math.round(base * 0.068);
+    // 橫排文藝明信片：寬裕美術館留白，歌詞左對齊像詩集摘錄，落款安靜退至右下角
+    const padSide = Math.round(base * 0.075);
     const padTop = padSide;
-    const padBottom = Math.round(base * (lyricLines.length > 1 ? 0.28 : 0.24));
+    const padBottom = Math.round(base * 0.30);
 
     const out = document.createElement('canvas');
     out.width = pw + padSide * 2;
     out.height = ph + padTop + padBottom;
     const ctx = out.getContext('2d');
 
-    fillPaperTexture(ctx, out.width, out.height, '#f4f1ea', 5);
+    fillPaperTexture(ctx, out.width, out.height, '#f6f3ec', 5);
     ctx.drawImage(photoCanvas, padSide, padTop);
-    ctx.strokeStyle = 'rgba(28, 26, 22, 0.10)';
+    ctx.strokeStyle = 'rgba(28, 26, 22, 0.09)';
     ctx.lineWidth = Math.max(1, base * 0.0014);
     ctx.strokeRect(padSide, padTop, pw, ph);
 
-    const centerX = out.width / 2;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    const lyricSize = Math.max(13, Math.round(base * 0.025));
+    const metaSize = Math.max(10, Math.round(base * 0.016));
+    const blockTop = padTop + ph + padBottom * 0.28;
 
-    const lyricSize = Math.max(12, Math.round(base * 0.024));
-    const titleSize = Math.max(10, Math.round(base * 0.017));
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
 
     if (lyricLines.length > 0) {
-      ctx.fillStyle = '#22211e';
+      ctx.fillStyle = '#1f1e1b';
       ctx.font = makeFontStr(fMeta.weightSub, lyricSize, false);
-      const startY = padTop + ph + padBottom * (lyricLines.length > 1 ? 0.30 : 0.36);
       lyricLines.forEach((line, idx) => {
-        drawSpacedText(ctx, line, centerX, startY + idx * lyricSize * 1.55, lyricSize * (fMeta.trackSub * 0.85), pw * 0.94);
+        drawSpacedText(ctx, line, padSide, blockTop + idx * lyricSize * 1.62, lyricSize * (fMeta.trackSub * 0.8), pw * 0.95);
       });
-
-      // 極細短分隔線
-      const dashY = padTop + ph + padBottom * (lyricLines.length > 1 ? 0.68 : 0.62);
-      ctx.strokeStyle = 'rgba(34, 33, 30, 0.22)';
-      ctx.lineWidth = Math.max(1, base * 0.0012);
-      ctx.beginPath();
-      ctx.moveTo(centerX - base * 0.032, dashY);
-      ctx.lineTo(centerX + base * 0.032, dashY);
-      ctx.stroke();
-
-      ctx.fillStyle = '#777268';
-      ctx.font = makeFontStr(fMeta.weightSub, titleSize, false);
-      const credit = `${title}  —  ${artist}`;
-      drawSpacedText(ctx, credit, centerX, padTop + ph + padBottom * 0.82, titleSize * fMeta.trackSub, pw * 0.92);
     } else {
-      ctx.fillStyle = '#22211e';
+      ctx.fillStyle = '#2b2925';
       ctx.font = makeFontStr(fMeta.weightTitle, lyricSize * 1.05, false);
-      drawSpacedText(ctx, title, centerX, padTop + ph + padBottom * 0.42, lyricSize * fMeta.trackTitle, pw * 0.9);
+      drawSpacedText(ctx, song || film.name, padSide, blockTop + lyricSize * 0.4, lyricSize * fMeta.trackTitle, pw * 0.9);
+    }
 
-      ctx.fillStyle = '#7c776d';
-      ctx.font = makeFontStr(fMeta.weightSub, titleSize, false);
-      drawSpacedText(ctx, `${artist}  ·  ${formatPaperDate(state.dateText)}`, centerX, padTop + ph + padBottom * 0.68, titleSize * fMeta.trackSub, pw * 0.9);
+    // 右下角安靜分隔短線與歌名落款
+    const creditY = padTop + ph + padBottom * 0.80;
+    const creditParts = [];
+    if (song) creditParts.push(`「${song}」`);
+    if (artist) creditParts.push(artist);
+    const creditTxt = creditParts.length > 0
+      ? creditParts.join('  —  ')
+      : `${film.label}  ·  ${formatPaperDate(state.dateText)}`;
+
+    ctx.fillStyle = '#7e796f';
+    ctx.font = makeFontStr(fMeta.weightSub, metaSize, false);
+    ctx.textAlign = 'right';
+    drawSpacedText(ctx, creditTxt, out.width - padSide, creditY, metaSize * fMeta.trackSub, pw * 0.72);
+
+    // 左下角淡日期（有歌名時呼應平衡）
+    if (creditParts.length > 0) {
+      ctx.fillStyle = '#a29c91';
+      ctx.font = makeFontStr(400, metaSize * 0.9, true);
+      ctx.textAlign = 'left';
+      drawSpacedText(ctx, formatPaperDate(state.dateText), padSide, creditY, metaSize * 0.10, pw * 0.25);
     }
 
     return out;
   }
 
   // =========================================================
-  // 5. 登機證／車票票根風（無花俏圖示，撕口虛線＋條碼）
+  // 5. 登機證／車票票根
   // =========================================================
   function wrapTicketFrame(photoCanvas, film) {
     const pw = photoCanvas.width;
@@ -1843,7 +1988,6 @@
 
     fillPaperTexture(ctx, out.width, out.height, '#f0ece1', 6);
 
-    // 頂部富士墨綠極簡票頭
     ctx.fillStyle = '#0b5d44';
     ctx.fillRect(0, 0, out.width, headerH);
 
@@ -1856,14 +2000,12 @@
     ctx.textAlign = 'right';
     drawSpacedText(ctx, `NO.${String(state.frameCount).padStart(3, '0')}`, out.width - padX, headerH * 0.52, headSize * 0.12);
 
-    // 票面照片
     const photoY = headerH + photoGap;
     ctx.drawImage(photoCanvas, padX, photoY);
     ctx.strokeStyle = 'rgba(25, 24, 21, 0.14)';
     ctx.lineWidth = Math.max(1, base * 0.0014);
     ctx.strokeRect(padX, photoY, pw, ph);
 
-    // 撕線與左右半圓缺口
     const perfY = photoY + ph + photoGap;
     const notchR = Math.round(base * 0.022);
     ctx.save();
@@ -1876,7 +2018,6 @@
     ctx.stroke();
     ctx.restore();
 
-    // 左右半圓缺口（以深底色做出真實紙張切口視覺）
     ctx.fillStyle = '#171918';
     ctx.beginPath();
     ctx.arc(0, perfY, notchR, -Math.PI / 2, Math.PI / 2);
@@ -1885,10 +2026,9 @@
     ctx.arc(out.width, perfY, notchR, Math.PI / 2, Math.PI * 1.5);
     ctx.fill();
 
-    // 票根資訊區
     const fromTxt = (state.ticketFrom.trim() || 'TPE').toUpperCase();
     const toTxt = (state.ticketTo.trim() || 'KIX').toUpperCase();
-    const noTxt = (state.ticketNo.trim() || 'FLIGHT 156').toUpperCase();
+    const noTxt = (state.ticketNo.trim() || 'CI 156').toUpperCase();
     const noteTxt = (state.ticketNote.trim() || film.code).toUpperCase();
     const dateStr = formatPaperDate(state.dateText);
 
@@ -1897,21 +2037,18 @@
     const lblSize = Math.max(8, Math.round(base * 0.013));
     const valSize = Math.max(10, Math.round(base * 0.0175));
 
-    // FROM -> TO 主字體
     ctx.fillStyle = '#1d1e1c';
     ctx.font = makeFontStr(fMeta.weightTitle, bigSize, false);
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
     drawSpacedText(ctx, `${fromTxt}  →  ${toTxt}`, padX, routeY, bigSize * fMeta.trackTitle, pw * 0.68);
 
-    // 右側極簡條碼（純幾何直線，以輸入字串決定寬窄分佈）
     const bcW = Math.round(pw * 0.25);
     const bcH = Math.round(stubH * 0.44);
     const bcX = out.width - padX - bcW;
     const bcY = perfY + stubH * 0.16;
     drawMinimalBarcode(ctx, `${fromTxt}${toTxt}${noTxt}${dateStr}`, bcX, bcY, bcW, bcH);
 
-    // 下排欄位（DATE / NO. / NOTE）
     const metaTop = perfY + stubH * 0.68;
     const cols = [
       { label: 'DATE', value: dateStr, x: padX },
