@@ -926,13 +926,13 @@
     },
     mono: {
       label: '機械等寬',
-      family: '"SFMono-Regular", ui-monospace, "LXGW WenKai Mono TC", Menlo, Consolas, monospace',
-      primary: 'LXGW WenKai Mono TC',
-      urls: ['https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC&display=swap'],
-      weightTitle: 400,
-      weightSub: 400,
-      trackTitle: 0.06,
-      trackSub: 0.10
+      family: '"IBM Plex Mono", "Roboto Mono", "SFMono-Regular", Menlo, Consolas, "Noto Sans TC", monospace',
+      primary: 'IBM Plex Mono',
+      urls: ['https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap'],
+      weightTitle: 600,
+      weightSub: 500,
+      trackTitle: 0.05,
+      trackSub: 0.08
     },
     wenkai: {
       label: '霞鶩文楷',
@@ -1323,10 +1323,15 @@
     if (!document.fonts || !document.fonts.load) return;
     const sample = collectActiveCanvasText();
     const loadPromises = [
-      document.fonts.load(`${meta.weightTitle} 28px "${meta.primary}"`, sample)
+      document.fonts.load(`${meta.weightTitle} 28px "${meta.primary}"`, sample),
+      document.fonts.load(`${meta.weightSub} 20px "${meta.primary}"`, sample)
     ];
     if (k === 'kurenaido') {
       loadPromises.push(document.fonts.load('400 28px "Iansui"', sample));
+    }
+    if (k === 'mono') {
+      loadPromises.push(document.fonts.load('400 20px "IBM Plex Mono"', '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ→/-'));
+      loadPromises.push(document.fonts.load('600 28px "IBM Plex Mono"', '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ→/-'));
     }
 
     if (added && notifyOnFirst && navigator.onLine) {
@@ -1592,6 +1597,7 @@
     elHapticsToggle.checked = !!state.haptics;
 
     if (state.frame !== 'none') ensureFontReady(state.fontStyle, false);
+    if (state.frame === 'ticket') ensureFontReady('mono', false);
     if (state.frame === 'postcard') setHandPadOrientation(state.pcDir);
     syncFrameControlVisibility();
     renderCollageSlotButtons();
@@ -2047,21 +2053,25 @@
     });
 
     elTicketFromInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.ticketFrom = elTicketFromInput.value;
       schedulePersistLast();
       scheduleRender(false);
     });
     elTicketToInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.ticketTo = elTicketToInput.value;
       schedulePersistLast();
       scheduleRender(false);
     });
     elTicketNoInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.ticketNo = elTicketNoInput.value;
       schedulePersistLast();
       scheduleRender(false);
     });
     elTicketNoteInput.addEventListener('input', () => {
+      ensureFontReady(state.fontStyle, false);
       state.ticketNote = elTicketNoteInput.value;
       schedulePersistLast();
       scheduleRender(false);
@@ -2394,6 +2404,7 @@
       document.activeElement.blur();
     }
     if (frameId !== 'none') ensureFontReady(state.fontStyle, false);
+    if (frameId === 'ticket') ensureFontReady('mono', false);
     if (frameId === 'postcard') setHandPadOrientation(state.pcDir);
     syncFrameControlVisibility();
     renderCollageSlotButtons();
@@ -3709,7 +3720,7 @@
 
   function makeFontStr(weight, sizePx, forceMono) {
     const fam = forceMono
-      ? '"SFMono-Regular", ui-monospace, Menlo, Consolas, monospace'
+      ? '"IBM Plex Mono", "Roboto Mono", "SFMono-Regular", Menlo, Consolas, "Noto Sans TC", monospace'
       : getActiveFont().family;
     return `${weight} ${Math.max(9, Math.round(sizePx))}px ${fam}`;
   }
@@ -4168,14 +4179,15 @@
       b.classList.toggle('active', b.dataset.hdir === state.handPadOrient);
     });
     if (elHandPadTitle) {
-      elHandPadTitle.textContent = state.handPadOrient === 'vert'
-        ? '直寫信箋模式（由右至左直書・不變形）'
-        : '橫寫信紙模式（原比例輸出・不壓縮）';
+      elHandPadTitle.textContent = state.handPadOrient === 'vert' ? '直寫信箋' : '橫寫信紙';
     }
     if (elHandPadPlaceholder) {
       elHandPadPlaceholder.textContent = state.handPadOrient === 'vert'
-        ? '由右至左直寫留言或簽名'
-        : '在此處橫寫留言或簽名（支援鋼筆連筆粗細）';
+        ? '由右至左書寫留言或簽名'
+        : '在此書寫留言或簽名';
+    }
+    if (elHandPadHint) {
+      elHandPadHint.textContent = state.handPadOrient === 'vert' ? '由右至左直寫' : '橫寫信紙';
     }
     redrawHandPadCanvas();
   }
@@ -4187,19 +4199,19 @@
 
     if (state.pcDir === 'vert') {
       if (vN > 0) {
-        elHandStrokeStatus.textContent = `已有直寫筆跡（${vN} 筆，原比例輸出）`;
+        elHandStrokeStatus.textContent = `直寫筆跡 ${vN} 筆`;
       } else if (hN > 0) {
-        elHandStrokeStatus.textContent = `沿用橫寫簽名（可進手寫板改寫直排）`;
+        elHandStrokeStatus.textContent = '已套用橫寫簽名';
       } else {
-        elHandStrokeStatus.textContent = '直排書信：可打字或點左側直寫手記';
+        elHandStrokeStatus.textContent = '尚未手寫';
       }
     } else {
       if (hN > 0) {
-        elHandStrokeStatus.textContent = `已有橫寫筆跡（${hN} 筆，原比例輸出）`;
+        elHandStrokeStatus.textContent = `橫寫筆跡 ${hN} 筆`;
       } else if (vN > 0) {
-        elHandStrokeStatus.textContent = `沿用直寫筆跡（可進手寫板補橫寫）`;
+        elHandStrokeStatus.textContent = '已套用直寫筆跡';
       } else {
-        elHandStrokeStatus.textContent = '可打字或直接手寫親筆簽名';
+        elHandStrokeStatus.textContent = '尚未手寫';
       }
     }
 
@@ -4311,7 +4323,7 @@
       haptic(10);
       const count = getActiveHandStrokes().length;
       closePad();
-      showToast(count > 0 ? '等比親筆筆跡已套用至明信片' : '已返回明信片預覽');
+      if (count > 0) showToast('已套用筆跡');
     });
 
     elClearHandQuickBtn.addEventListener('click', () => {
@@ -4320,7 +4332,7 @@
       else state.handStrokesHoriz = [];
       redrawHandPadCanvas();
       scheduleRender(false);
-      showToast('已清除目前方向的手寫筆跡');
+      showToast('已清除筆跡');
     });
 
     elHandUndoBtn.addEventListener('click', () => {

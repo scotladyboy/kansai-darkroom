@@ -977,8 +977,8 @@ input[type="range"]::-webkit-slider-thumb {
 }
 
 .font-opt[data-font="mono"] {
-  font-family: var(--mono);
-  font-size: 10.5px;
+  font-family: "IBM Plex Mono", "Roboto Mono", var(--mono);
+  font-size: 11px;
 }
 
 .font-opt[data-font="condensed"] {

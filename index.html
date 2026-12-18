@@ -67,7 +67,7 @@
         <div class="vf-bracket br"></div>
         <div class="vf-cross">+</div>
         <p class="vf-title">裝入相片開始沖印</p>
-        <p class="vf-desc">純本機離線運算・夜景救援、光學對焦與可調焦點相紙</p>
+        <p class="vf-desc">純本機離線沖印・長按右上角可對照原圖</p>
         <span class="vf-cta">點此選擇相片</span>
       </div>
 
@@ -203,7 +203,7 @@
         <div id="adjsub-night" class="adj-subpanel">
           <div class="night-quick-row">
             <button id="nightRescueBtn" class="pill-btn" type="button">
-              <span class="dot"></span>夜景一鍵救片（智慧偵測暗部／死白燈光）
+              <span class="dot"></span>夜景一鍵救片
             </button>
           </div>
           <div class="sliders-scroll compact-scroll">
@@ -339,7 +339,7 @@
               <div id="optPaperRow" class="style-extra-row hidden">
                 <label class="toggle-line">
                   <input id="paperMetaToggle" type="checkbox" checked />
-                  <span>底緣極簡刻印（型號與日期）</span>
+                  <span>底緣刻印</span>
                 </label>
               </div>
 
@@ -375,7 +375,7 @@
                 </div>
                 <div class="slot-manager-row">
                   <button id="openHandPadBtn" class="mini-hw-btn" type="button">✎ 親筆手寫 / 簽名板</button>
-                  <span id="handStrokeStatus" class="collage-status">可打字或直接手寫親筆簽名</span>
+                  <span id="handStrokeStatus" class="collage-status">尚未手寫</span>
                   <button id="clearHandQuickBtn" class="text-btn hidden" type="button">清筆跡</button>
                 </div>
               </div>
@@ -410,7 +410,7 @@
               </div>
 
               <div id="optSimpleHint" class="style-extra-hint hidden">
-                35mm 暗房黑邊自動帶入底片編號與日期，可切換上方四款字體微調氣質。
+                35mm 暗房黑邊自動帶入片號與日期。
               </div>
             </div>
           </div>
@@ -521,7 +521,7 @@
             <div class="date-row-wrap">
               <label class="toggle-line">
                 <input id="dateStampToggle" type="checkbox" checked />
-                <span>開啟 90s 石英日期章（自動對齊最終顯示框）</span>
+                <span>開啟 90s 石英日期章</span>
               </label>
               <div class="input-inline">
                 <label for="dateStampInput">日期</label>
@@ -542,7 +542,7 @@
       <div class="tips-head">
         <div>
           <span class="tips-kicker light-kicker">CUSTOM RECIPES / 我的常用配方</span>
-          <h2>本機個人配方（自動記憶上次設定）</h2>
+          <h2>本機個人配方</h2>
         </div>
         <button id="presetCloseBtn" class="hw-btn small" type="button">收起</button>
       </div>
@@ -583,7 +583,7 @@
       <div class="tips-head">
         <div>
           <span class="tips-kicker light-kicker">HANDWRITING PAD / 親筆手寫板</span>
-          <h2 id="handPadTitle">橫寫信紙模式（原比例輸出不壓縮）</h2>
+          <h2 id="handPadTitle">橫寫信紙</h2>
         </div>
         <button id="handPadCloseBtn" class="hw-btn small" type="button">完成</button>
       </div>
@@ -602,11 +602,11 @@
 
       <div id="handPadCanvasWrap" class="handpad-canvas-wrap horiz-mode">
         <canvas id="handPadCanvas" width="640" height="280"></canvas>
-        <div id="handPadPlaceholder" class="handpad-placeholder">在此處書寫文字或簽名（支援鋼筆連筆粗細）</div>
+        <div id="handPadPlaceholder" class="handpad-placeholder">在此書寫留言或簽名</div>
       </div>
 
       <div class="handpad-toolbar">
-        <span id="handPadHint" class="handpad-hint">比例自動鎖定，印上相紙不變形</span>
+        <span id="handPadHint" class="handpad-hint">橫寫信紙</span>
         <div class="handpad-actions">
           <button id="handUndoBtn" class="mini-sub-btn" type="button">復原</button>
           <button id="handClearBtn" class="mini-sub-btn" type="button">重寫</button>
@@ -636,7 +636,7 @@
       <div class="tips-divider"></div>
 
       <div class="tips-section">
-        <h3>四種現場速查卡（原生相機拍前瞄三秒）</h3>
+        <h3>四種現場速查卡</h3>
         <div class="scene-tabs" id="sceneTabs">
           <button class="scene-tab active" data-scene="overcast" type="button">陰天街景</button>
           <button class="scene-tab" data-scene="night" type="button">夜間招牌</button>
