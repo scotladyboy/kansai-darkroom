@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kansai-darkroom-v3.2.0';
+const CACHE_NAME = 'kansai-darkroom-v3.3.0';
 const CORE_ASSETS = [
   './',
   './index.html',

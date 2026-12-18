@@ -2,7 +2,7 @@
   'use strict';
 
   // =========================================================
-  // 十七捲底片：7 日常底片 + 5 地區感性 + 5 攝影師藝術
+  // 二十一捲底片：6 日常 + 5 夜景強化 + 5 地區感性 + 5 攝影師藝術
   // =========================================================
   const FILMS = [
     // --- 日常底片 (daily) ---
@@ -105,32 +105,7 @@
       tips: [
         '適合晴天順光、海邊、雪地、白牆或大面積天空，拍攝時曝光可比平常亮 +0.3 EV。',
         '構圖刻意多留 1/3 以上的留白（天空、海面或乾淨牆面），畫面才會有呼吸感。',
-        '搭配些微黑柔焦（15–25）能把手機過硬的邊緣銳化收掉，光感更柔和。'
-      ]
-    },
-    {
-      id: 'night800t',
-      category: 'daily',
-      code: '800T',
-      label: 'TUNGSTEN 800T',
-      name: '霓虹電影夜景',
-      accent: '#2c6878',
-      defaultGrain: 28,
-      halation: 0.65,
-      pastelBloom: 0,
-      coarseGrain: false,
-      vignette: 0.20,
-      grade: {
-        lift: 5, contrast: 1.12, sat: 1.04,
-        rGain: 0.93, gGain: 1.02, bGain: 1.11,
-        shR: -12, shG: 5, shB: 16,
-        hiR: 12, hiG: 4, hiB: -6,
-        mono: false
-      },
-      tips: [
-        '鎖定發光招牌、自動販賣機、車尾燈或雨後積水路面，橘紅光暈會自動在高光處暈開。',
-        '手機拍夜景前先點亮部壓低曝光，別讓招牌白成一片死塊，色彩才會留住。',
-        '手肘靠緊身體或借靠欄杆穩定半秒，避開手機夜景模式拉得太亮的假白效果。'
+        '搭配「對焦」的單點景深輕柔虛化背景，空氣感會更乾淨。'
       ]
     },
     {
@@ -154,7 +129,7 @@
       },
       tips: [
         '下午三點到日落前的側逆光最迷人，木造建築、神社鳥居、人像膚色都很討喜。',
-        '如果現場燈光已經很黃，進「暗房微調」把色溫往冷拉一點（-10～-20）會更耐看。',
+        '如果現場燈光已經很黃，進「暗房」把色溫往冷拉一點（-10～-20）會更耐看。',
         '搭配沖印相紙與石英日期章，最像翻出相簿裡的旅行舊照。'
       ]
     },
@@ -182,6 +157,138 @@
         '當現場燈色很雜（日光燈混霓虹燈）或雨天灰濛濛不好調色時，直接切這捲最安全。',
         '把注意力從顏色轉移到「明暗形狀、線條引導、人物剪影與雨滴反光」。',
         '略微拉高「去霧對比（+15～+30）」能讓建築石材與陰影質地更立體。'
+      ]
+    },
+
+    // --- 夜景強化 (night) ---
+    {
+      id: 'night800t',
+      category: 'night',
+      code: '800T',
+      label: 'TUNGSTEN 800T',
+      name: '霓虹電影夜景',
+      accent: '#2c6878',
+      defaultGrain: 26,
+      halation: 0.62,
+      pastelBloom: 0,
+      coarseGrain: false,
+      vignette: 0.20,
+      nightDefaults: { nightLift: 12, highlightRoll: 24, chromaDenoise: 20, sodiumFix: 15 },
+      grade: {
+        lift: 4, contrast: 1.12, sat: 1.04,
+        rGain: 0.93, gGain: 1.02, bGain: 1.11,
+        shR: -12, shG: 5, shB: 16,
+        hiR: 12, hiG: 4, hiB: -6,
+        mono: false
+      },
+      tips: [
+        '鎖定發光招牌、自動販賣機、車尾燈或雨後積水路面，橘紅光暈會自動在高光處暈開。',
+        '若路燈太刺眼，進「暗房 → 夜景救援」再把高光柔抑往上推，招牌字跡會回來。',
+        '手肘靠緊身體穩定半秒，避開手機夜景模式硬拉亮的假白效果。'
+      ]
+    },
+    {
+      id: 'midnightrescue',
+      category: 'night',
+      code: 'MIDNIGHT',
+      label: 'MIDNIGHT 1600 / 暗巷',
+      name: '深夜暗巷救援',
+      accent: '#29486b',
+      defaultGrain: 18,
+      halation: 0.14,
+      pastelBloom: 0,
+      coarseGrain: false,
+      vignette: 0.14,
+      nightDefaults: { nightLift: 46, highlightRoll: 20, chromaDenoise: 52, sodiumFix: 18 },
+      grade: {
+        lift: 2, contrast: 1.06, sat: 0.95,
+        rGain: 0.97, gGain: 1.00, bGain: 1.06,
+        shR: -7, shG: 2, shB: 11,
+        hiR: 6, hiG: 3, hiB: -4,
+        mono: false
+      },
+      tips: [
+        '專救「環境太暗、暗部糊成一團又有紅綠雜點」的手機夜拍，內建夜景提暗與暗部降彩噪。',
+        '刻意鎖住最底層純黑不發灰，同時把昏暗屋簷、巷弄木門與石階的層次平順救回來。',
+        '如果環境還是偏暗，可在「暗房 → 夜景救援」再補一點夜景提暗或曝光 +10。'
+      ]
+    },
+    {
+      id: 'neonrush',
+      category: 'night',
+      code: 'NEON FIX',
+      label: 'NEON ROLL-OFF / 抑光',
+      name: '高光招牌抑光',
+      accent: '#b03a5b',
+      defaultGrain: 20,
+      halation: 0.36,
+      pastelBloom: 0.08,
+      coarseGrain: false,
+      vignette: 0.18,
+      nightDefaults: { nightLift: 16, highlightRoll: 62, chromaDenoise: 25, sodiumFix: 22 },
+      grade: {
+        lift: 3, contrast: 1.11, sat: 1.06,
+        rGain: 1.01, gGain: 0.99, bGain: 1.05,
+        shR: -8, shG: 1, shB: 10,
+        hiR: 8, hiG: -2, hiB: 4,
+        mono: false
+      },
+      tips: [
+        '專治「背景黑、但招牌或車燈亮到過曝死白」的高反差夜市、道頓堀或車站燈箱。',
+        '內建強效高光柔抑曲線，能把快炸白的燈光往回壓並保住霓虹紅藍飽和度。',
+        '搭配「對焦 → 單點景深」鎖在發光招牌上，背景散景燈點會非常有電影鏡頭感。'
+      ]
+    },
+    {
+      id: 'rainyled',
+      category: 'night',
+      code: 'RAIN LED',
+      label: 'WET ASPHALT / 雨夜',
+      name: '雨夜濕路反光',
+      accent: '#23696e',
+      defaultGrain: 22,
+      halation: 0.28,
+      pastelBloom: 0.10,
+      coarseGrain: false,
+      vignette: 0.22,
+      nightDefaults: { nightLift: 22, highlightRoll: 38, chromaDenoise: 32, sodiumFix: 48 },
+      grade: {
+        lift: 1, contrast: 1.16, sat: 0.98,
+        rGain: 0.94, gGain: 1.03, bGain: 1.09,
+        shR: -13, shG: 8, shB: 14,
+        hiR: 13, hiG: 6, hiB: -8,
+        mono: false
+      },
+      tips: [
+        '專去台灣與日本街頭常見的髒黃鈉燈／綠 LED 偏色，讓雨後柏油路轉成乾淨冷青反光。',
+        '把鏡頭壓低貼近地面拍積水倒影或撐傘背影，反差與冷暖對比會立刻拉出來。',
+        '若路面積水反光過刺眼，進「夜景救援」把高光柔抑推高即可收斂。'
+      ]
+    },
+    {
+      id: 'izakaya',
+      category: 'night',
+      code: 'IZAKAYA',
+      label: 'WARM LANTERN / 居酒屋',
+      name: '暖燈居酒屋夜色',
+      accent: '#b5632a',
+      defaultGrain: 19,
+      halation: 0.20,
+      pastelBloom: 0.12,
+      coarseGrain: false,
+      vignette: 0.16,
+      nightDefaults: { nightLift: 24, highlightRoll: 34, chromaDenoise: 34, sodiumFix: 42 },
+      grade: {
+        lift: 6, contrast: 1.08, sat: 0.96,
+        rGain: 1.03, gGain: 1.00, bGain: 0.95,
+        shR: 2, shG: 2, shB: -3,
+        hiR: 10, hiG: 4, hiB: -7,
+        mono: false
+      },
+      tips: [
+        '解決夜晚餐廳、拉麵店或燈籠街被手機拍成「整片死橘黃」的問題，還原溫潤膚色與食物色澤。',
+        '暖色燈泡高光不會過曝糊掉，暗部木頭吧台仍保有細膩紋理與乾淨黑階。',
+        '拍桌上餐點時點一下「對焦 → 單點景深」鎖在主菜上，立馬有微單定焦鏡的氛圍。'
       ]
     },
 
@@ -285,7 +392,7 @@
       tips: [
         '適合渡輪甲板、海邊小鎮（像伊根舟屋或港町）、清水模建築與陽光曬白的馬路。',
         '構圖保留大面積海面與淡藍天空，讓建築線條安靜停在畫面下三分之一。',
-        '水平線歪一點點就會破壞海景寧靜感，進「暗房微調」用水平校正把海平面拉直。'
+        '水平線歪一點點就會破壞海景寧靜感，進「暗房 → 裁切水平」把海平面拉直。'
       ]
     },
     {
@@ -338,7 +445,7 @@
       tips: [
         '參考濱田英明中片幅 Portra 氣息：退一步用 2x 焦段拍，讓人或物件安靜待在環境裡，不要靠太近壓迫畫面。',
         '抓柔和順側光並稍微提亮 +0.3 EV，奶油般的膚色與清透青調陰影會自然浮出來。',
-        '特別適合配「歌詞明信片」與「細明宋體」，安靜耐看像日系寫真集內頁。'
+        '特別適合配「對焦 → 人像光學」微微柔化背景，搭「歌詞明信片」與「細明宋體」像寫真集內頁。'
       ]
     },
     {
@@ -363,7 +470,7 @@
       },
       tips: [
         '參考川內倫子的逆光高調微光：專拍水面反光、窗紗、花瓣、泡泡、煙霧或陽光透進餐具的瞬間。',
-        '進「暗房微調」切到 1:1 正方形裁切，最能還原她用 6x6 雙眼相機看世界的靜謐節奏。',
+        '進「暗房 → 裁切水平」切到 1:1 正方形裁切，最能還原她用 6x6 雙眼相機看世界的靜謐節奏。',
         '別怕亮部稍微溢光，淡淡的粉霧感正是這捲濾鏡的靈魂。'
       ]
     },
@@ -453,23 +560,22 @@
       '手機開格線，先抓建築垂直線，進暗房就不用大幅旋轉裁切。'
     ],
     night: [
-      '點在最亮的招牌上測光並往下微拉曝光，寧可背景暗一點，也別讓燈箱爆成純白。',
-      '剛下完雨的柏油路或櫥窗玻璃是最好的天然反光板，低角度貼近一點拍很有電影味。',
-      '關掉手機閃光燈，改借店面暖光或自動販賣機當臉部補光。'
+      '環境太暗時：先穩定握持拍下原檔，回暗房切「夜景 → MIDNIGHT」或按「夜景一鍵救片」，能提亮暗部又清掉手機紅綠彩噪。',
+      '招牌燈光太亮時：拍照先點最亮招牌壓低曝光，回暗房切「NEON FIX」或拉高「高光柔抑」，燈箱字跡與色彩就能完整留下。',
+      '雨後路面與櫥窗玻璃是天然反光板，關掉手機閃光燈，借店面暖光或自動販賣機補光最自然。'
     ],
     table: [
       '靠窗位置最吃香，讓自然光從側面斜打在餐具與杯緣，別背對窗戶把自己影子蓋進盤子。',
-      '切到手機 2x（約 50mm）退一步拍，杯盤邊緣不會變形，雜亂的桌角也會自然收掉。',
-      '室內若偏綠或過黃，進暗房用「自動校正」或微調色溫色調就能拉回乾淨食物色。'
+      '切到手機 2x（約 50mm）退一步拍，杯盤邊緣不會變形，進暗房「對焦」點一下主餐盤就能拉出定焦淺景深。',
+      '室內暖黃燈太重時切「IZAKAYA」或拉一點「去黃綠燈」就能還原乾淨食物色。'
     ],
     portrait: [
       '人配大景時別把人正正好塞在正中央，放在左右三分線上，留空間給街道、山海或建築延伸。',
       '拍全身把手機稍微放低至腰部高度微仰一點，比例自然且壓迫感小。',
-      '逆光拍人臉偏暗時先拍下來保住背景天空，進暗房拉「陰影提亮」比硬開 HDR 自然得多。'
+      '人像想突出主體又怕手機內建人像模式切邊假假的，用原生模式拍完進「對焦 → 人像光學」點人物臉部自然柔化背景。'
     ]
   };
 
-  // 四款極簡離線字體
   const FONTS = {
     gothic: {
       family: '"Hiragino Sans", "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif',
@@ -501,74 +607,137 @@
     }
   };
 
+  const FRAME_LABELS = {
+    none: '純圖',
+    paper: '沖印相紙',
+    film35: '35mm黑邊',
+    album: '黑膠唱片',
+    lyric: '歌詞明信片',
+    collage: '拼貼印樣',
+    ticket: '登機證'
+  };
+
+  const LS_LAST = 'kd_last_settings_v33';
+  const LS_PRESETS = 'kd_custom_presets_v33';
+  const LS_HAPTICS = 'kd_haptics_v33';
+
   // =========================================================
   // 狀態集中管理
   // =========================================================
   const state = {
-    sourceImage: null,
-    previewBase: null,
-    // 拼貼用額外照片陣列（最多 3 張副圖，連主圖共 4 張）
-    extraImages: [],         // [{ source, preview }]
+    // 四格統一相片槽（slots[0] 為主圖，slots[1..3] 為拼貼副圖）
+    slots: [null, null, null, null], // { source, preview, scrub, fx, fy }
+    photoVersion: 1,
+    activePanel: 'film',             // 'film' | 'adjust' | 'focus' | 'frame'
+    activeCollageSlot: 0,
     autoValues: null,
     autoActive: false,
-    filmCategory: 'all',     // 'all' | 'daily' | 'regional' | 'artist'
+    nightRescueActive: false,
+    filmCategory: 'all',
     filmId: 'quicksnap400',
     intensity: 88,
+    // 基礎暗房
     exposure: 0,
     highlights: 0,
     shadows: 0,
     temp: 0,
     tint: 0,
+    saturation: 0,
     clarity: 0,
+    vignette: 0,
     grain: 22,
     mist: 0,
+    // 夜景救援
+    nightLift: 0,
+    highlightRoll: 0,
+    chromaDenoise: 0,
+    sodiumFix: 0,
+    // 幾何與主圖裁切焦點
     straighten: 0,
     crop: 'orig',
-    frame: 'none',           // 'none' | 'paper' | 'film35' | 'album' | 'lyric' | 'collage' | 'ticket'
-    frameSubtab: 'font',     // 'font' | 'text' | 'date'
+    mainFx: 0.5,
+    mainFy: 0.5,
+    // 光學對焦系統
+    focusMode: 'off',                // 'off' | 'radial' | 'tilt' | 'portrait'
+    focusX: 0.5,
+    focusY: 0.5,
+    focusAperture: 48,               // 0..100 -> f/8..f/1.2
+    focusSize: 36,                   // 15..80 %
+    focusCrisp: 18,                  // 0..60
+    focusAngle: 0,                   // -45..45 deg
+    // 相紙與排版
+    frame: 'none',
+    frameSubtab: 'font',
     fontStyle: 'gothic',
     dateStamp: true,
     dateText: formatQuartzDate(new Date()),
     paperMeta: true,
     paperNote: '',
-    // 黑膠唱片
     albumObi: 'dark',
     albumTitle: '',
     albumArtist: '',
-    // 歌詞明信片
     lyricVertical: false,
     lyricBody: '',
     lyricSong: '',
     lyricArtist: '',
-    // 拼貼印樣
-    collageLayout: '2up',    // '2up' | '3strip' | '4grid'
-    collageBg: 'cream',      // 'cream' | 'dark'
+    collageLayout: '2up',
+    collageBg: 'cream',
     collageTitle: '',
-    // 登機證票根
-    ticketDir: 'vert',       // 'vert' | 'horiz'
+    ticketDir: 'vert',
     ticketFrom: 'TPE',
     ticketTo: 'KIX',
     ticketNo: 'CI 156',
     ticketNote: 'WINDOW SEAT',
+    // 互動與系統設定
     comparing: false,
+    isDraft: false,
+    haptics: localStorage.getItem(LS_HAPTICS) !== '0',
     frameCount: Number(localStorage.getItem('kd_frame_counter') || 27)
   };
 
+  // 調色快取（改字、換字體、調焦點平移時 0ms 複用！）
+  const gradedCache = {
+    key: '',
+    main: null,
+    slots: [null, null, null, null]
+  };
+
+  // 紀錄最新一次畫布排版區域（供點圖設對焦點、拖曳移位、拼貼點選格位）
+  let lastLayoutMeta = {
+    canvasW: 1,
+    canvasH: 1,
+    photoRect: { x: 0, y: 0, w: 1, h: 1 },
+    collageRects: []
+  };
+
+  let pendingExport = null;
+
+  // DOM 參考
   const $ = (id) => document.getElementById(id);
   const elFileInput = $('fileInput');
   const elCollageFilesInput = $('collageFilesInput');
+  const elSingleSlotInput = $('singleSlotInput');
   const elEmptyState = $('emptyState');
   const elCanvasWrap = $('canvasWrap');
+  const elCanvasStageInner = $('canvasStageInner');
   const elCanvas = $('previewCanvas');
+  const elFocusReticle = $('focusReticle');
+  const elTiltGuide = $('tiltGuide');
   const elCompareBadge = $('compareBadge');
+  const elRecenterCropBtn = $('recenterCropBtn');
+  const elHoldCompareBtn = $('holdCompareBtn');
+  const elStageHint = $('stageHint');
   const elExportBtn = $('exportBtn');
   const elFrameCounter = $('frameCounter');
   const elActiveFilmCode = $('activeFilmCode');
   const elActiveFilmSub = $('activeFilmSub');
   const elFilmWheel = $('filmWheel');
   const elAutoBtn = $('autoBtn');
+  const elNightRescueBtn = $('nightRescueBtn');
   const elIntensitySlider = $('intensitySlider');
   const elIntensityVal = $('intensityVal');
+
+  // Sheets
   const elTipsToggleBtn = $('tipsToggleBtn');
   const elTipsSheet = $('tipsSheet');
   const elTipsBackdrop = $('tipsBackdrop');
@@ -579,7 +748,28 @@
   const elFilmTipsList = $('filmTipsList');
   const elSceneTipsList = $('sceneTipsList');
 
-  // Panel 3 DOM
+  const elPresetSheetBtn = $('presetSheetBtn');
+  const elPresetSheet = $('presetSheet');
+  const elPresetBackdrop = $('presetBackdrop');
+  const elPresetCloseBtn = $('presetCloseBtn');
+  const elPresetList = $('presetList');
+  const elHapticsToggle = $('hapticsToggle');
+
+  const elExportSheet = $('exportSheet');
+  const elExportBackdrop = $('exportBackdrop');
+  const elExportCloseBtn = $('exportCloseBtn');
+  const elExportMetaTitle = $('exportMetaTitle');
+  const elNativeShareBtn = $('nativeShareBtn');
+  const elDirectDownloadBtn = $('directDownloadBtn');
+
+  // Focus DOM
+  const elFocusOffHint = $('focusOffHint');
+  const elFocusControlsArea = $('focusControlsArea');
+  const elFocusCoordReadout = $('focusCoordReadout');
+  const elFocusCenterBtn = $('focusCenterBtn');
+  const elFocusAngleRow = $('focusAngleRow');
+
+  // Frame DOM
   const elFrameQuickResetBtn = $('frameQuickResetBtn');
   const elFontDisabledHint = $('fontDisabledHint');
   const elFontActiveArea = $('fontActiveArea');
@@ -591,7 +781,9 @@
   const elOptSimpleHint = $('optSimpleHint');
 
   const elAddCollageBtn = $('addCollageBtn');
-  const elCollageCountLabel = $('collageCountLabel');
+  const elCollageSlotBtns = $('collageSlotBtns');
+  const elReplaceSlotBtn = $('replaceSlotBtn');
+  const elSwapSlotBtn = $('swapSlotBtn');
   const elClearCollageBtn = $('clearCollageBtn');
 
   const elTextDisabledHint = $('textDisabledHint');
@@ -618,23 +810,46 @@
   const elTicketNoteInput = $('ticketNoteInput');
   const elToast = $('toast');
 
+  function formatFStop(val) {
+    // 0 -> f/8.0, 50 -> f/2.0, 100 -> f/1.2
+    const f = 8.0 * Math.pow(1.2 / 8.0, val / 100);
+    return `f/${f.toFixed(1)}`;
+  }
+
   const sliderMap = [
     ['slExposure', 'valExposure', 'exposure', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slHighlights', 'valHighlights', 'highlights', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slShadows', 'valShadows', 'shadows', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slTemp', 'valTemp', 'temp', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slTint', 'valTint', 'tint', (v) => `${v > 0 ? '+' : ''}${v}`],
+    ['slSaturation', 'valSaturation', 'saturation', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slClarity', 'valClarity', 'clarity', (v) => `${v > 0 ? '+' : ''}${v}`],
+    ['slVignette', 'valVignette', 'vignette', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slGrain', 'valGrain', 'grain', (v) => `${v}`],
     ['slMist', 'valMist', 'mist', (v) => `${v}`],
-    ['slStraighten', 'valStraighten', 'straighten', (v) => `${(v / 10).toFixed(1)}°`]
+    ['slNightLift', 'valNightLift', 'nightLift', (v) => `${v}`],
+    ['slHighlightRoll', 'valHighlightRoll', 'highlightRoll', (v) => `${v}`],
+    ['slChromaDenoise', 'valChromaDenoise', 'chromaDenoise', (v) => `${v}`],
+    ['slSodiumFix', 'valSodiumFix', 'sodiumFix', (v) => `${v}`],
+    ['slStraighten', 'valStraighten', 'straighten', (v) => `${(v / 10).toFixed(1)}°`],
+    ['slFocusAperture', 'valFocusAperture', 'focusAperture', (v) => formatFStop(v)],
+    ['slFocusSize', 'valFocusSize', 'focusSize', (v) => `${v}%`],
+    ['slFocusCrisp', 'valFocusCrisp', 'focusCrisp', (v) => `+${v}`],
+    ['slFocusAngle', 'valFocusAngle', 'focusAngle', (v) => `${v > 0 ? '+' : ''}${v}°`]
   ];
 
   // =========================================================
-  // 工具函式
+  // 工具與震動回饋
   // =========================================================
   function clamp(v, lo, hi) {
     return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function haptic(pattern) {
+    if (!state.haptics) return;
+    try {
+      if (navigator.vibrate) navigator.vibrate(pattern || 8);
+    } catch (_) {}
   }
 
   function formatQuartzDate(d) {
@@ -659,6 +874,10 @@
 
   function getActiveFont() {
     return FONTS[state.fontStyle] || FONTS.gothic;
+  }
+
+  function getCollageSlotCount() {
+    return state.collageLayout === '4grid' ? 4 : state.collageLayout === '3strip' ? 3 : 2;
   }
 
   let toastTimer = null;
@@ -691,21 +910,245 @@
   }
 
   // =========================================================
-  // 介面初始化與綁定
+  // 本機記憶上次設定 & 4 組個人配方
   // =========================================================
-  function initUI() {
-    elFrameCounter.textContent = String(state.frameCount).padStart(2, '0');
-    elDateStampInput.value = state.dateText;
+  const PERSIST_KEYS = [
+    'filmId', 'intensity', 'exposure', 'highlights', 'shadows', 'temp', 'tint',
+    'saturation', 'clarity', 'vignette', 'grain', 'mist',
+    'nightLift', 'highlightRoll', 'chromaDenoise', 'sodiumFix',
+    'straighten', 'crop',
+    'focusMode', 'focusAperture', 'focusSize', 'focusCrisp', 'focusAngle',
+    'frame', 'fontStyle', 'dateStamp', 'paperMeta', 'albumObi',
+    'lyricVertical', 'collageLayout', 'collageBg', 'ticketDir',
+    'ticketFrom', 'ticketTo', 'ticketNo', 'ticketNote'
+  ];
 
+  function captureRecipeSnapshot() {
+    const snap = {};
+    PERSIST_KEYS.forEach((k) => { snap[k] = state[k]; });
+    return snap;
+  }
+
+  let saveTimer = null;
+  function schedulePersistLast() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(LS_LAST, JSON.stringify(captureRecipeSnapshot()));
+      } catch (_) {}
+    }, 220);
+  }
+
+  function loadLastSettings() {
+    try {
+      const raw = localStorage.getItem(LS_LAST);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        PERSIST_KEYS.forEach((k) => {
+          if (k in parsed) state[k] = parsed[k];
+        });
+      }
+    } catch (_) {}
+  }
+
+  function getSavedPresets() {
+    try {
+      const raw = localStorage.getItem(LS_PRESETS);
+      const arr = raw ? JSON.parse(raw) : [];
+      const out = [null, null, null, null];
+      for (let i = 0; i < 4; i++) {
+        if (arr && arr[i] && typeof arr[i] === 'object') out[i] = arr[i];
+      }
+      return out;
+    } catch (_) {
+      return [null, null, null, null];
+    }
+  }
+
+  function savePresetsArray(arr) {
+    try {
+      localStorage.setItem(LS_PRESETS, JSON.stringify(arr));
+    } catch (_) {}
+  }
+
+  function renderPresetList() {
+    const presets = getSavedPresets();
+    elPresetList.innerHTML = '';
+    presets.forEach((p, idx) => {
+      const row = document.createElement('div');
+      row.className = 'preset-item';
+
+      const info = document.createElement('div');
+      info.className = 'preset-info';
+      const title = document.createElement('div');
+      title.className = 'preset-name';
+      title.textContent = p ? (p.name || `個人配方 0${idx + 1}`) : `個人配方 0${idx + 1}（空）`;
+
+      const meta = document.createElement('div');
+      meta.className = 'preset-meta';
+      if (p && p.data) {
+        const filmObj = FILMS.find((f) => f.id === p.data.filmId) || FILMS[0];
+        const frLbl = FRAME_LABELS[p.data.frame] || '純圖';
+        const focLbl = p.data.focusMode && p.data.focusMode !== 'off' ? ` · 對焦` : '';
+        meta.textContent = `${filmObj.code} · ${frLbl} · ${p.data.fontStyle}${focLbl}`;
+      } else {
+        meta.textContent = '可儲存目前的底片、暗房微調、對焦與相紙設定';
+      }
+      info.appendChild(title);
+      info.appendChild(meta);
+
+      const btns = document.createElement('div');
+      btns.className = 'preset-btns';
+
+      const applyBtn = document.createElement('button');
+      applyBtn.type = 'button';
+      applyBtn.className = 'mini-hw-btn';
+      applyBtn.textContent = '套用';
+      applyBtn.disabled = !p;
+      if (!p) applyBtn.style.opacity = '0.35';
+      applyBtn.addEventListener('click', () => {
+        if (!p || !p.data) return;
+        haptic(10);
+        applyRecipeSnapshot(p.data);
+        closePresetSheet();
+        showToast(`已套用「${p.name}」`);
+      });
+
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'mini-sub-btn';
+      saveBtn.textContent = p ? '覆蓋' : '存入';
+      saveBtn.addEventListener('click', () => {
+        haptic(12);
+        const filmObj = getActiveFilm();
+        const frLbl = FRAME_LABELS[state.frame] || '純圖';
+        const list = getSavedPresets();
+        list[idx] = {
+          name: `${filmObj.code} × ${frLbl}`,
+          data: captureRecipeSnapshot()
+        };
+        savePresetsArray(list);
+        renderPresetList();
+        showToast(`已存至個人配方 0${idx + 1}`);
+      });
+
+      btns.appendChild(applyBtn);
+      btns.appendChild(saveBtn);
+
+      if (p) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'text-btn';
+        delBtn.textContent = '清';
+        delBtn.addEventListener('click', () => {
+          const list = getSavedPresets();
+          list[idx] = null;
+          savePresetsArray(list);
+          renderPresetList();
+        });
+        btns.appendChild(delBtn);
+      }
+
+      row.appendChild(info);
+      row.appendChild(btns);
+      elPresetList.appendChild(row);
+    });
+  }
+
+  function applyRecipeSnapshot(snap) {
+    PERSIST_KEYS.forEach((k) => {
+      if (k in snap) state[k] = snap[k];
+    });
+    syncAllUIFromState();
+    schedulePersistLast();
+    scheduleRender(false);
+  }
+
+  function syncAllUIFromState() {
+    elIntensitySlider.value = String(state.intensity);
+    elIntensityVal.textContent = `${state.intensity}%`;
+    sliderMap.forEach(([slId, valId, key, fmt]) => {
+      $(slId).value = String(state[key]);
+      $(valId).textContent = fmt(state[key]);
+    });
+
+    // Film wheel selection
     buildFilmWheel();
     updateFilmHeaderAndTips();
-    renderSceneTips('overcast');
+
+    // Crop buttons
+    document.querySelectorAll('.chip-btn[data-crop]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.crop === state.crop);
+    });
+
+    // Focus mode
+    document.querySelectorAll('.focus-opt').forEach((b) => {
+      b.classList.toggle('active', b.dataset.fmode === state.focusMode);
+    });
+    syncFocusControlsVisibility();
+
+    // Frame, font, options
+    document.querySelectorAll('.frame-opt').forEach((b) => {
+      b.classList.toggle('active', b.dataset.frame === state.frame);
+    });
+    document.querySelectorAll('.font-opt').forEach((b) => {
+      b.classList.toggle('active', b.dataset.font === state.fontStyle);
+    });
+    document.querySelectorAll('.seg-btn[data-obi]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.obi === state.albumObi);
+    });
+    document.querySelectorAll('.seg-btn[data-lydir]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.lydir === (state.lyricVertical ? 'vert' : 'horiz'));
+    });
+    document.querySelectorAll('.seg-btn[data-collage]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.collage === state.collageLayout);
+    });
+    document.querySelectorAll('.seg-btn[data-cbg]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.cbg === state.collageBg);
+    });
+    document.querySelectorAll('.seg-btn[data-tdir]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.tdir === state.ticketDir);
+    });
+
+    elDateStampToggle.checked = !!state.dateStamp;
+    elPaperMetaToggle.checked = !!state.paperMeta;
+    elTicketFromInput.value = state.ticketFrom;
+    elTicketToInput.value = state.ticketTo;
+    elTicketNoInput.value = state.ticketNo;
+    elTicketNoteInput.value = state.ticketNote;
+    elHapticsToggle.checked = !!state.haptics;
+
     syncFrameControlVisibility();
-    updateCollageStatus();
+    renderCollageSlotButtons();
+    updateStageHintAndRecenter();
+  }
+
+  // =========================================================
+  // 介面初始化與事件綁定
+  // =========================================================
+  let draftReleaseTimer = null;
+  function triggerSliderUpdate() {
+    schedulePersistLast();
+    scheduleRender(true);
+    clearTimeout(draftReleaseTimer);
+    draftReleaseTimer = setTimeout(() => {
+      scheduleRender(false);
+    }, 170);
+  }
+
+  function initUI() {
+    loadLastSettings();
+    elFrameCounter.textContent = String(state.frameCount).padStart(2, '0');
+    elDateStampInput.value = state.dateText;
+    syncAllUIFromState();
+    renderSceneTips('overcast');
+    renderPresetList();
 
     // 濾鏡分類
     document.querySelectorAll('.cat-pill').forEach((btn) => {
       btn.addEventListener('click', () => {
+        haptic(6);
         document.querySelectorAll('.cat-pill').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.filmCategory = btn.dataset.cat;
@@ -713,9 +1156,11 @@
       });
     });
 
-    // 主分頁
+    // 主四分頁
     document.querySelectorAll('.mode-tab').forEach((tab) => {
       tab.addEventListener('click', () => {
+        haptic(6);
+        state.activePanel = tab.dataset.panel;
         document.querySelectorAll('.mode-tab').forEach((t) => {
           t.classList.remove('active');
           t.setAttribute('aria-selected', 'false');
@@ -724,6 +1169,19 @@
         tab.classList.add('active');
         tab.setAttribute('aria-selected', 'true');
         $('panel-' + tab.dataset.panel).classList.add('active');
+        updateFocusOverlayVisual();
+        updateStageHintAndRecenter();
+      });
+    });
+
+    // 暗房子分頁
+    document.querySelectorAll('.adj-subtab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(5);
+        document.querySelectorAll('.adj-subtab').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.adj-subpanel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        $('adjsub-' + btn.dataset.adjsub).classList.add('active');
       });
     });
 
@@ -734,18 +1192,36 @@
       e.target.value = '';
     });
 
-    // 匯入拼貼副照片（可一次多選 1–3 張）
+    // 批次匯入拼貼照
     elCollageFilesInput.addEventListener('change', (e) => {
       const files = e.target.files ? Array.from(e.target.files) : [];
       if (files.length > 0) loadExtraCollageFiles(files);
       e.target.value = '';
     });
 
+    // 單格換圖
+    elSingleSlotInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) replaceSingleSlotFile(state.activeCollageSlot, file);
+      e.target.value = '';
+    });
+
     elAddCollageBtn.addEventListener('click', () => elCollageFilesInput.click());
+    elReplaceSlotBtn.addEventListener('click', () => {
+      if (!state.slots[0]) {
+        showToast('請先裝入主照片');
+        return;
+      }
+      elSingleSlotInput.click();
+    });
+    elSwapSlotBtn.addEventListener('click', () => {
+      if (!state.slots[0]) return;
+      swapActiveCollageSlot();
+    });
     elClearCollageBtn.addEventListener('click', () => {
-      clearExtraImages();
-      updateCollageStatus();
-      scheduleRender();
+      clearExtraSlots();
+      renderCollageSlotButtons();
+      scheduleRender(false);
       showToast('已清除拼貼副圖');
     });
 
@@ -761,17 +1237,19 @@
     elIntensitySlider.addEventListener('input', () => {
       state.intensity = Number(elIntensitySlider.value);
       elIntensityVal.textContent = `${state.intensity}%`;
-      scheduleRender();
+      triggerSliderUpdate();
     });
+    elIntensitySlider.addEventListener('change', () => scheduleRender(false));
 
     // 一鍵自動校正
     elAutoBtn.addEventListener('click', () => {
-      if (!state.previewBase) {
+      if (!state.slots[0]) {
         showToast('請先裝入照片');
         return;
       }
+      haptic(10);
       if (!state.autoActive) {
-        if (!state.autoValues) state.autoValues = analyzeAutoEnhance(state.previewBase);
+        if (!state.autoValues) state.autoValues = analyzeAutoEnhance(state.slots[0].preview);
         applyAdjustValues(state.autoValues);
         state.autoActive = true;
         elAutoBtn.classList.add('active');
@@ -782,122 +1260,204 @@
         elAutoBtn.classList.remove('active');
         showToast('已還原自動校正');
       }
-      scheduleRender();
+      schedulePersistLast();
+      scheduleRender(false);
     });
 
-    // 暗房滑桿
+    // 夜景一鍵救片（同時判斷極暗或死白燈光）
+    elNightRescueBtn.addEventListener('click', () => {
+      if (!state.slots[0]) {
+        showToast('請先裝入照片');
+        return;
+      }
+      haptic(12);
+      if (!state.nightRescueActive) {
+        const res = analyzeNightRescue(state.slots[0].preview);
+        applyAdjustValues(res.params);
+        state.nightRescueActive = true;
+        elNightRescueBtn.classList.add('active');
+        showToast(res.msg);
+      } else {
+        applyAdjustValues({ nightLift: 0, highlightRoll: 0, chromaDenoise: 0, sodiumFix: 0 });
+        state.nightRescueActive = false;
+        elNightRescueBtn.classList.remove('active');
+        showToast('已還原夜景救援參數');
+      }
+      schedulePersistLast();
+      scheduleRender(false);
+    });
+
+    // 所有滑桿（拉動時跑縮圖快預覽，放開補清晰版）
     sliderMap.forEach(([slId, valId, key, fmt]) => {
       const sl = $(slId);
       const valEl = $(valId);
       sl.addEventListener('input', () => {
         state[key] = Number(sl.value);
         valEl.textContent = fmt(state[key]);
-        scheduleRender();
+        if (key === 'focusAngle') updateFocusOverlayVisual();
+        triggerSliderUpdate();
+      });
+      sl.addEventListener('change', () => {
+        clearTimeout(draftReleaseTimer);
+        scheduleRender(false);
       });
     });
 
     // 裁切比例
     document.querySelectorAll('.chip-btn[data-crop]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        haptic(6);
         document.querySelectorAll('.chip-btn[data-crop]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.crop = btn.dataset.crop;
-        scheduleRender();
+        state.mainFx = 0.5;
+        state.mainFy = 0.5;
+        updateStageHintAndRecenter();
+        schedulePersistLast();
+        scheduleRender(false);
       });
     });
 
     $('resetAdjustBtn').addEventListener('click', () => {
+      haptic(10);
       const film = getActiveFilm();
+      const nd = film.nightDefaults || { nightLift: 0, highlightRoll: 0, chromaDenoise: 0, sodiumFix: 0 };
       applyAdjustValues({
         exposure: 0, highlights: 0, shadows: 0,
-        temp: 0, tint: 0, clarity: 0,
-        grain: film.defaultGrain, mist: 0, straighten: 0
+        temp: 0, tint: 0, saturation: 0, clarity: 0, vignette: 0,
+        grain: film.defaultGrain, mist: 0, straighten: 0,
+        nightLift: nd.nightLift, highlightRoll: nd.highlightRoll,
+        chromaDenoise: nd.chromaDenoise, sodiumFix: nd.sodiumFix
       });
       state.crop = 'orig';
+      state.mainFx = 0.5;
+      state.mainFy = 0.5;
       state.autoActive = false;
+      state.nightRescueActive = false;
       elAutoBtn.classList.remove('active');
+      elNightRescueBtn.classList.remove('active');
       document.querySelectorAll('.chip-btn[data-crop]').forEach((b) => {
         b.classList.toggle('active', b.dataset.crop === 'orig');
       });
-      scheduleRender();
-      showToast('暗房參數已歸零');
+      updateStageHintAndRecenter();
+      schedulePersistLast();
+      scheduleRender(false);
+      showToast('暗房與夜景參數已重設');
     });
 
-    // 面板 3：釘選相紙切換 + 三子分頁
+    // 對焦模式切換
+    document.querySelectorAll('.focus-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(8);
+        document.querySelectorAll('.focus-opt').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.focusMode = btn.dataset.fmode;
+        syncFocusControlsVisibility();
+        updateFocusOverlayVisual();
+        updateStageHintAndRecenter();
+        schedulePersistLast();
+        scheduleRender(false);
+      });
+    });
+
+    elFocusCenterBtn.addEventListener('click', () => {
+      haptic(6);
+      state.focusX = 0.5;
+      state.focusY = 0.5;
+      updateFocusOverlayVisual();
+      scheduleRender(false);
+    });
+
+    // 面板 4：釘選相紙切換 + 三子分頁（全部走 0ms 快取排版）
     document.querySelectorAll('.frame-opt').forEach((btn) => {
-      btn.addEventListener('click', () => selectFrame(btn.dataset.frame));
+      btn.addEventListener('click', () => {
+        haptic(8);
+        selectFrame(btn.dataset.frame);
+      });
     });
 
     elFrameQuickResetBtn.addEventListener('click', () => {
+      haptic(6);
       selectFrame('none');
       showToast('已回復純圖無框');
     });
 
     document.querySelectorAll('.subtab-btn').forEach((btn) => {
-      btn.addEventListener('click', () => switchFrameSubtab(btn.dataset.sub));
+      btn.addEventListener('click', () => {
+        haptic(5);
+        switchFrameSubtab(btn.dataset.sub);
+      });
     });
 
-    // 字體切換
     document.querySelectorAll('.font-opt').forEach((btn) => {
       btn.addEventListener('click', () => {
+        haptic(5);
         document.querySelectorAll('.font-opt').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.fontStyle = btn.dataset.font;
-        scheduleRender();
+        schedulePersistLast();
+        scheduleRender(false);
       });
     });
 
-    // 黑膠側標色系
     document.querySelectorAll('.seg-btn[data-obi]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        haptic(5);
         document.querySelectorAll('.seg-btn[data-obi]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.albumObi = btn.dataset.obi;
-        scheduleRender();
+        schedulePersistLast();
+        scheduleRender(false);
       });
     });
 
-    // 歌詞明信片排向
     document.querySelectorAll('.seg-btn[data-lydir]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        haptic(5);
         document.querySelectorAll('.seg-btn[data-lydir]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.lyricVertical = btn.dataset.lydir === 'vert';
-        scheduleRender();
+        schedulePersistLast();
+        scheduleRender(false);
       });
     });
 
-    // 拼貼格數與底紙
     document.querySelectorAll('.seg-btn[data-collage]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        haptic(6);
         document.querySelectorAll('.seg-btn[data-collage]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.collageLayout = btn.dataset.collage;
-        updateCollageStatus();
-        scheduleRender();
+        if (state.activeCollageSlot >= getCollageSlotCount()) state.activeCollageSlot = 0;
+        renderCollageSlotButtons();
+        schedulePersistLast();
+        scheduleRender(false);
       });
     });
 
     document.querySelectorAll('.seg-btn[data-cbg]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        haptic(5);
         document.querySelectorAll('.seg-btn[data-cbg]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.collageBg = btn.dataset.cbg;
-        scheduleRender();
+        schedulePersistLast();
+        scheduleRender(false);
       });
     });
 
-    // 登機證方向（直式／橫式）
     document.querySelectorAll('.seg-btn[data-tdir]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        haptic(5);
         document.querySelectorAll('.seg-btn[data-tdir]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.ticketDir = btn.dataset.tdir;
-        scheduleRender();
+        updateStageHintAndRecenter();
+        schedulePersistLast();
+        scheduleRender(false);
       });
     });
 
-    // 收鍵盤按鈕
     document.querySelectorAll('[data-blur]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (document.activeElement && document.activeElement.blur) {
@@ -906,95 +1466,142 @@
       });
     });
 
-    // 文字輸入綁定
+    // 文字輸入（重用調色快取，打字順滑零延遲）
     elDateStampToggle.addEventListener('change', () => {
       state.dateStamp = elDateStampToggle.checked;
-      scheduleRender();
+      schedulePersistLast();
+      scheduleRender(false);
     });
     elDateStampInput.addEventListener('input', () => {
       state.dateText = elDateStampInput.value;
-      scheduleRender();
+      scheduleRender(false);
     });
     elPaperMetaToggle.addEventListener('change', () => {
       state.paperMeta = elPaperMetaToggle.checked;
-      scheduleRender();
+      schedulePersistLast();
+      scheduleRender(false);
     });
     elPaperNoteInput.addEventListener('input', () => {
       state.paperNote = elPaperNoteInput.value;
-      scheduleRender();
+      scheduleRender(false);
     });
 
     elAlbumTitleInput.addEventListener('input', () => {
       state.albumTitle = elAlbumTitleInput.value;
-      scheduleRender();
+      scheduleRender(false);
     });
     elAlbumArtistInput.addEventListener('input', () => {
       state.albumArtist = elAlbumArtistInput.value;
-      scheduleRender();
+      scheduleRender(false);
     });
     elClearAlbumBtn.addEventListener('click', () => {
       state.albumTitle = '';
       state.albumArtist = '';
       elAlbumTitleInput.value = '';
       elAlbumArtistInput.value = '';
-      scheduleRender();
+      scheduleRender(false);
     });
 
     elLyricBodyInput.addEventListener('input', () => {
       state.lyricBody = elLyricBodyInput.value;
-      scheduleRender();
+      scheduleRender(false);
     });
     elLyricSongInput.addEventListener('input', () => {
       state.lyricSong = elLyricSongInput.value;
-      scheduleRender();
+      scheduleRender(false);
     });
     elLyricArtistInput.addEventListener('input', () => {
       state.lyricArtist = elLyricArtistInput.value;
-      scheduleRender();
+      scheduleRender(false);
     });
 
     elCollageTitleInput.addEventListener('input', () => {
       state.collageTitle = elCollageTitleInput.value;
-      scheduleRender();
+      scheduleRender(false);
     });
 
     elTicketFromInput.addEventListener('input', () => {
       state.ticketFrom = elTicketFromInput.value;
-      scheduleRender();
+      schedulePersistLast();
+      scheduleRender(false);
     });
     elTicketToInput.addEventListener('input', () => {
       state.ticketTo = elTicketToInput.value;
-      scheduleRender();
+      schedulePersistLast();
+      scheduleRender(false);
     });
     elTicketNoInput.addEventListener('input', () => {
       state.ticketNo = elTicketNoInput.value;
-      scheduleRender();
+      schedulePersistLast();
+      scheduleRender(false);
     });
     elTicketNoteInput.addEventListener('input', () => {
       state.ticketNote = elTicketNoteInput.value;
-      scheduleRender();
+      schedulePersistLast();
+      scheduleRender(false);
     });
 
-    // 長按對照原圖
-    const startCompare = (e) => {
-      if (!state.previewBase) return;
+    // =========================================================
+    // 畫布手勢系統：對焦點擊鎖焦 / 拖曳微調裁切焦點 / 置中 / 按住原圖
+    // =========================================================
+    setupCanvasGestures();
+
+    elRecenterCropBtn.addEventListener('click', () => {
+      haptic(6);
+      if (state.frame === 'collage') {
+        const sl = state.slots[state.activeCollageSlot];
+        if (sl) { sl.fx = 0.5; sl.fy = 0.5; }
+      } else {
+        state.mainFx = 0.5;
+        state.mainFy = 0.5;
+      }
+      updateStageHintAndRecenter();
+      scheduleRender(false);
+      showToast('構圖焦點已置中');
+    });
+
+    const startHoldCompare = (e) => {
+      if (!state.slots[0]) return;
       e.preventDefault();
+      e.stopPropagation();
       state.comparing = true;
       elCompareBadge.classList.remove('hidden');
-      renderPreview();
+      renderPreview(false);
     };
-    const endCompare = () => {
+    const endHoldCompare = () => {
       if (!state.comparing) return;
       state.comparing = false;
       elCompareBadge.classList.add('hidden');
-      renderPreview();
+      renderPreview(false);
     };
-    elCanvasWrap.addEventListener('pointerdown', startCompare);
-    window.addEventListener('pointerup', endCompare);
-    window.addEventListener('pointercancel', endCompare);
+    elHoldCompareBtn.addEventListener('pointerdown', startHoldCompare);
+    window.addEventListener('pointerup', endHoldCompare);
+    window.addEventListener('pointercancel', endHoldCompare);
+
+    // 配方與震動抽屜
+    const openPresetSheet = () => {
+      haptic(6);
+      renderPresetList();
+      elPresetSheet.classList.remove('hidden');
+      elPresetSheet.setAttribute('aria-hidden', 'false');
+    };
+    function closePresetSheet() {
+      elPresetSheet.classList.add('hidden');
+      elPresetSheet.setAttribute('aria-hidden', 'true');
+    }
+    elPresetSheetBtn.addEventListener('click', openPresetSheet);
+    elPresetBackdrop.addEventListener('click', closePresetSheet);
+    elPresetCloseBtn.addEventListener('click', closePresetSheet);
+
+    elHapticsToggle.addEventListener('change', () => {
+      state.haptics = elHapticsToggle.checked;
+      localStorage.setItem(LS_HAPTICS, state.haptics ? '1' : '0');
+      if (state.haptics) haptic(10);
+    });
 
     // 拍攝小抄
     const openTips = () => {
+      haptic(6);
       elTipsSheet.classList.remove('hidden');
       elTipsSheet.setAttribute('aria-hidden', 'false');
       elTipsToggleBtn.classList.add('lit');
@@ -1015,13 +1622,237 @@
 
     document.querySelectorAll('.scene-tab').forEach((btn) => {
       btn.addEventListener('click', () => {
+        haptic(5);
         document.querySelectorAll('.scene-tab').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         renderSceneTips(btn.dataset.scene);
       });
     });
 
+    // 出片抽屜
+    const closeExportSheet = () => {
+      elExportSheet.classList.add('hidden');
+      elExportSheet.setAttribute('aria-hidden', 'true');
+    };
+    elExportBackdrop.addEventListener('click', closeExportSheet);
+    elExportCloseBtn.addEventListener('click', closeExportSheet);
+
+    elDirectDownloadBtn.addEventListener('click', () => {
+      if (!pendingExport) return;
+      triggerBlobDownload(pendingExport.blob, pendingExport.fileName);
+      closeExportSheet();
+      showToast('已下載至相簿／下載資料夾');
+    });
+
+    elNativeShareBtn.addEventListener('click', async () => {
+      if (!pendingExport) return;
+      try {
+        const file = new File([pendingExport.blob], pendingExport.fileName, { type: 'image/jpeg' });
+        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+          await navigator.share({
+            files: [file],
+            title: '旅拍輕暗房沖印成品'
+          });
+          closeExportSheet();
+        } else {
+          triggerBlobDownload(pendingExport.blob, pendingExport.fileName);
+          closeExportSheet();
+        }
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          triggerBlobDownload(pendingExport.blob, pendingExport.fileName);
+          closeExportSheet();
+        }
+      }
+    });
+
     elExportBtn.addEventListener('click', exportHighRes);
+  }
+
+  function setupCanvasGestures() {
+    let dragging = false;
+    let mode = 'none'; // 'focus' | 'pan-main' | 'pan-collage'
+    let startX = 0, startY = 0;
+    let initFx = 0.5, initFy = 0.5;
+    let activeRect = null;
+
+    function clientToCanvasCoords(clientX, clientY) {
+      const rect = elCanvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return { cx: 0, cy: 0, rect };
+      const cx = ((clientX - rect.left) / rect.width) * lastLayoutMeta.canvasW;
+      const cy = ((clientY - rect.top) / rect.height) * lastLayoutMeta.canvasH;
+      return { cx, cy, rect };
+    }
+
+    function applyFocusFromClient(clientX, clientY, isDraft) {
+      const { cx, cy } = clientToCanvasCoords(clientX, clientY);
+      const pr = lastLayoutMeta.photoRect;
+      if (!pr || pr.w <= 0 || pr.h <= 0) return;
+      state.focusX = clamp((cx - pr.x) / pr.w, 0.04, 0.96);
+      state.focusY = clamp((cy - pr.y) / pr.h, 0.04, 0.96);
+      updateFocusOverlayVisual();
+      scheduleRender(isDraft);
+    }
+
+    elCanvas.addEventListener('pointerdown', (e) => {
+      if (!state.slots[0]) return;
+      e.preventDefault();
+      elCanvas.setPointerCapture && elCanvas.setPointerCapture(e.pointerId);
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+
+      // 1. 若目前在「對焦」分頁且有開啟景深模式 -> 點擊／拖曳直接設對焦點
+      if (state.activePanel === 'focus' && state.focusMode !== 'off') {
+        mode = 'focus';
+        haptic(10);
+        applyFocusFromClient(e.clientX, e.clientY, true);
+        return;
+      }
+
+      // 2. 若在拼貼模式 -> 判斷點到哪一格並自動選中、拖曳平移該格焦點
+      if (state.frame === 'collage' && lastLayoutMeta.collageRects.length > 0) {
+        const { cx, cy } = clientToCanvasCoords(e.clientX, e.clientY);
+        const hitIdx = lastLayoutMeta.collageRects.findIndex(
+          (r) => cx >= r.x && cx <= r.x + r.w && cy >= r.y && cy <= r.y + r.h
+        );
+        if (hitIdx >= 0) {
+          state.activeCollageSlot = hitIdx;
+          renderCollageSlotButtons();
+          // 確保此格有獨立焦點物件（若是自動補圖格，暫存在 slotFocals）
+          if (!state.slots[hitIdx]) {
+            state.slots[hitIdx] = {
+              source: state.slots[0].source,
+              preview: state.slots[0].preview,
+              scrub: state.slots[0].scrub,
+              fx: lastLayoutMeta.collageRects[hitIdx].fx,
+              fy: lastLayoutMeta.collageRects[hitIdx].fy,
+              isClone: true
+            };
+          }
+          mode = 'pan-collage';
+          initFx = state.slots[hitIdx].fx;
+          initFy = state.slots[hitIdx].fy;
+          activeRect = elCanvas.getBoundingClientRect();
+          return;
+        }
+      }
+
+      // 3. 一般可裁切模式（黑膠封面、橫式登機證、或非原圖裁切）-> 拖曳平移主圖焦點
+      if (isMainPannable()) {
+        mode = 'pan-main';
+        initFx = state.mainFx;
+        initFy = state.mainFy;
+        activeRect = elCanvas.getBoundingClientRect();
+      } else {
+        mode = 'none';
+      }
+    });
+
+    elCanvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      if (mode === 'focus') {
+        applyFocusFromClient(e.clientX, e.clientY, true);
+        return;
+      }
+      if (mode === 'pan-main' && activeRect) {
+        const dx = (e.clientX - startX) / Math.max(120, activeRect.width);
+        const dy = (e.clientY - startY) / Math.max(120, activeRect.height);
+        state.mainFx = clamp(initFx - dx * 1.15, 0, 1);
+        state.mainFy = clamp(initFy - dy * 1.15, 0, 1);
+        updateStageHintAndRecenter();
+        // 若是 album/ticket horiz 走快取零延遲；若是 crop!=orig 拖動時走 draft
+        scheduleRender(state.crop !== 'orig');
+        return;
+      }
+      if (mode === 'pan-collage' && activeRect) {
+        const sl = state.slots[state.activeCollageSlot];
+        if (!sl) return;
+        const dx = (e.clientX - startX) / Math.max(100, activeRect.width * 0.5);
+        const dy = (e.clientY - startY) / Math.max(100, activeRect.height * 0.5);
+        sl.fx = clamp(initFx - dx * 0.9, 0, 1);
+        sl.fy = clamp(initFy - dy * 0.9, 0, 1);
+        updateStageHintAndRecenter();
+        scheduleRender(false); // 拼貼平移完全走調色快取，極速清晰！
+      }
+    });
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      if (mode === 'focus' || (mode === 'pan-main' && state.crop !== 'orig')) {
+        scheduleRender(false);
+      }
+      mode = 'none';
+    };
+    elCanvas.addEventListener('pointerup', endDrag);
+    elCanvas.addEventListener('pointercancel', endDrag);
+  }
+
+  function isMainPannable() {
+    if (state.frame === 'collage') return true;
+    if (state.frame === 'album') return true;
+    if (state.frame === 'ticket' && state.ticketDir === 'horiz') return true;
+    if (state.crop !== 'orig') return true;
+    return false;
+  }
+
+  function updateStageHintAndRecenter() {
+    if (!state.slots[0]) return;
+    if (state.activePanel === 'focus' && state.focusMode !== 'off') {
+      elStageHint.textContent = '點擊或拖曳照片設定光學對焦點';
+      elRecenterCropBtn.classList.add('hidden');
+      return;
+    }
+    if (state.frame === 'collage') {
+      elStageHint.textContent = `拖曳任一格微調構圖（目前選中 格0${state.activeCollageSlot + 1}）`;
+      const sl = state.slots[state.activeCollageSlot];
+      const offCenter = sl && (Math.abs(sl.fx - 0.5) > 0.02 || Math.abs(sl.fy - 0.5) > 0.02);
+      elRecenterCropBtn.classList.toggle('hidden', !offCenter);
+      return;
+    }
+    if (isMainPannable()) {
+      elStageHint.textContent = '手指拖曳照片可微調裁切位置';
+      const offCenter = Math.abs(state.mainFx - 0.5) > 0.02 || Math.abs(state.mainFy - 0.5) > 0.02;
+      elRecenterCropBtn.classList.toggle('hidden', !offCenter);
+    } else {
+      elStageHint.textContent = '長按右上角「按住看原圖」可隨時對照';
+      elRecenterCropBtn.classList.add('hidden');
+    }
+  }
+
+  function syncFocusControlsVisibility() {
+    const isOff = state.focusMode === 'off';
+    elFocusOffHint.classList.toggle('hidden', !isOff);
+    elFocusControlsArea.classList.toggle('hidden', isOff);
+    elFocusAngleRow.classList.toggle('hidden', state.focusMode !== 'tilt');
+    elFocusCoordReadout.textContent = `AF LOCK · X ${Math.round(state.focusX * 100)}% / Y ${Math.round(state.focusY * 100)}%`;
+  }
+
+  function updateFocusOverlayVisual() {
+    elFocusCoordReadout.textContent = `AF LOCK · X ${Math.round(state.focusX * 100)}% / Y ${Math.round(state.focusY * 100)}%`;
+    const show = state.slots[0] && state.activePanel === 'focus' && state.focusMode !== 'off' && !state.comparing;
+    if (!show) {
+      elFocusReticle.classList.add('hidden');
+      elTiltGuide.classList.add('hidden');
+      return;
+    }
+    const pr = lastLayoutMeta.photoRect;
+    const pctX = ((pr.x + pr.w * state.focusX) / Math.max(1, lastLayoutMeta.canvasW)) * 100;
+    const pctY = ((pr.y + pr.h * state.focusY) / Math.max(1, lastLayoutMeta.canvasH)) * 100;
+
+    elFocusReticle.style.left = `${pctX}%`;
+    elFocusReticle.style.top = `${pctY}%`;
+    elFocusReticle.classList.remove('hidden');
+
+    if (state.focusMode === 'tilt') {
+      elTiltGuide.style.left = `${pctX}%`;
+      elTiltGuide.style.top = `${pctY}%`;
+      elTiltGuide.style.transform = `translate(-50%, -50%) rotate(${state.focusAngle}deg)`;
+      elTiltGuide.classList.remove('hidden');
+    } else {
+      elTiltGuide.classList.add('hidden');
+    }
   }
 
   function selectFrame(frameId) {
@@ -1037,7 +1868,10 @@
       document.activeElement.blur();
     }
     syncFrameControlVisibility();
-    scheduleRender();
+    renderCollageSlotButtons();
+    updateStageHintAndRecenter();
+    schedulePersistLast();
+    scheduleRender(false);
   }
 
   function switchFrameSubtab(subKey) {
@@ -1072,27 +1906,31 @@
     elFieldsLyric.classList.toggle('hidden', f !== 'lyric');
     elFieldsCollage.classList.toggle('hidden', f !== 'collage');
     elFieldsTicket.classList.toggle('hidden', f !== 'ticket');
+
+    const hasExtras = state.slots.slice(1).some((s) => s && !s.isClone);
+    elClearCollageBtn.classList.toggle('hidden', !hasExtras);
   }
 
-  function updateCollageStatus() {
-    const need = state.collageLayout === '4grid' ? 4 : state.collageLayout === '3strip' ? 3 : 2;
-    const loaded = (state.sourceImage ? 1 : 0) + state.extraImages.length;
-    if (state.extraImages.length > 0) {
-      elCollageCountLabel.textContent = `已裝 ${Math.min(loaded, need)}/${need} 張（同捲底片調色）`;
-      elClearCollageBtn.classList.remove('hidden');
-    } else {
-      elCollageCountLabel.textContent = `目前 ${loaded}/${need} 張（未補圖將自動切細節格）`;
-      elClearCollageBtn.classList.add('hidden');
+  function renderCollageSlotButtons() {
+    const count = getCollageSlotCount();
+    if (state.activeCollageSlot >= count) state.activeCollageSlot = 0;
+    elCollageSlotBtns.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slot-pill' + (i === state.activeCollageSlot ? ' active' : '');
+      const hasCustom = state.slots[i] && !state.slots[i].isClone;
+      b.textContent = `格0${i + 1}${hasCustom ? '•' : ''}`;
+      b.addEventListener('click', () => {
+        haptic(5);
+        state.activeCollageSlot = i;
+        renderCollageSlotButtons();
+        updateStageHintAndRecenter();
+      });
+      elCollageSlotBtns.appendChild(b);
     }
-  }
-
-  function clearExtraImages() {
-    state.extraImages.forEach((item) => {
-      if (item.source && item.source.close) {
-        try { item.source.close(); } catch (_) {}
-      }
-    });
-    state.extraImages = [];
+    const hasExtras = state.slots.slice(1).some((s) => s && !s.isClone);
+    elClearCollageBtn.classList.toggle('hidden', !hasExtras);
   }
 
   function buildFilmWheel() {
@@ -1110,6 +1948,7 @@
       let tagHtml = '<span class="fc-tag">FILM</span>';
       if (film.category === 'artist') tagHtml = '<span class="fc-tag art">ART</span>';
       else if (film.category === 'regional') tagHtml = '<span class="fc-tag loc">LOC</span>';
+      else if (film.category === 'night') tagHtml = '<span class="fc-tag ngt">NIGHT</span>';
       btn.innerHTML = `<div class="fc-top"><span class="fc-code">${film.code}</span>${tagHtml}</div><span class="fc-name">${film.name}</span>`;
       btn.addEventListener('click', () => selectFilm(film.id));
       elFilmWheel.appendChild(btn);
@@ -1127,6 +1966,7 @@
   }
 
   function selectFilm(filmId) {
+    haptic(8);
     state.filmId = filmId;
     const film = getActiveFilm();
     document.querySelectorAll('.film-chip').forEach((chip) => {
@@ -1136,9 +1976,19 @@
         chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       }
     });
-    applyAdjustValues({ grain: film.defaultGrain });
+    const nd = film.nightDefaults || { nightLift: 0, highlightRoll: 0, chromaDenoise: 0, sodiumFix: 0 };
+    applyAdjustValues({
+      grain: film.defaultGrain,
+      nightLift: nd.nightLift,
+      highlightRoll: nd.highlightRoll,
+      chromaDenoise: nd.chromaDenoise,
+      sodiumFix: nd.sodiumFix
+    });
+    state.nightRescueActive = false;
+    elNightRescueBtn.classList.remove('active');
     updateFilmHeaderAndTips();
-    scheduleRender();
+    schedulePersistLast();
+    scheduleRender(false);
   }
 
   function updateFilmHeaderAndTips() {
@@ -1151,6 +2001,9 @@
     } else if (film.category === 'regional') {
       elTipsKicker.textContent = 'REGIONAL SENSIBILITY / 地區感性小抄';
       elTipsFilmHeading.textContent = '這捲地區感性怎麼拍最對味';
+    } else if (film.category === 'night') {
+      elTipsKicker.textContent = 'NIGHT RESCUE / 夜景強化小抄';
+      elTipsFilmHeading.textContent = '這捲夜景底片怎麼拍最穩';
     } else {
       elTipsKicker.textContent = 'FILM BOX BACK / 底片盒拍攝小抄';
       elTipsFilmHeading.textContent = '目前底片建議拍法';
@@ -1165,7 +2018,7 @@
   }
 
   // =========================================================
-  // 圖片解碼與多圖拼貼載入
+  // 圖片解碼、單格抽換與互換
   // =========================================================
   async function decodeImageFile(file) {
     if (window.createImageBitmap) {
@@ -1180,6 +2033,28 @@
     });
   }
 
+  function makeSlotEntry(imgObj, isMain) {
+    return {
+      source: imgObj,
+      preview: createResizedCanvas(imgObj, isMain ? 1080 : 720),
+      scrub: createResizedCanvas(imgObj, isMain ? 460 : 340),
+      fx: 0.5,
+      fy: 0.5,
+      isClone: false
+    };
+  }
+
+  function clearExtraSlots() {
+    for (let i = 1; i < 4; i++) {
+      const item = state.slots[i];
+      if (item && !item.isClone && item.source && item.source.close) {
+        try { item.source.close(); } catch (_) {}
+      }
+      state.slots[i] = null;
+    }
+    state.photoVersion++;
+  }
+
   async function loadPhotoFile(file) {
     try {
       const detectedDate = await extractExifDate(file);
@@ -1187,21 +2062,32 @@
       elDateStampInput.value = detectedDate;
 
       const imgObj = await decodeImageFile(file);
-      if (state.sourceImage && state.sourceImage.close) {
-        try { state.sourceImage.close(); } catch (_) {}
+      const oldMain = state.slots[0];
+      if (oldMain && !oldMain.isClone && oldMain.source && oldMain.source.close) {
+        try { oldMain.source.close(); } catch (_) {}
       }
-      state.sourceImage = imgObj;
-      state.previewBase = createResizedCanvas(imgObj, 1080);
+      state.slots[0] = makeSlotEntry(imgObj, true);
+      // 清除舊的 clone 副格（保留使用者自己裝的副圖）
+      for (let i = 1; i < 4; i++) {
+        if (state.slots[i] && state.slots[i].isClone) state.slots[i] = null;
+      }
+
+      state.mainFx = 0.5;
+      state.mainFy = 0.5;
+      state.photoVersion++;
       state.autoValues = null;
       state.autoActive = false;
+      state.nightRescueActive = false;
       elAutoBtn.classList.remove('active');
+      elNightRescueBtn.classList.remove('active');
 
       elEmptyState.classList.add('hidden');
       elCanvasWrap.classList.remove('hidden');
       elExportBtn.disabled = false;
 
-      updateCollageStatus();
-      renderPreview();
+      renderCollageSlotButtons();
+      updateStageHintAndRecenter();
+      renderPreview(false);
       showToast('底片已裝妥');
     } catch (err) {
       console.error(err);
@@ -1211,29 +2097,81 @@
 
   async function loadExtraCollageFiles(files) {
     try {
-      const slice = files.slice(0, 3);
-      clearExtraImages();
-      for (const f of slice) {
-        const imgObj = await decodeImageFile(f);
-        const prev = createResizedCanvas(imgObj, 720);
-        state.extraImages.push({ source: imgObj, preview: prev });
+      const slice = files.slice(0, state.slots[0] ? 3 : 4);
+      if (state.slots[0]) clearExtraSlots();
+      let startSlot = state.slots[0] ? 1 : 0;
+      for (let i = 0; i < slice.length && startSlot + i < 4; i++) {
+        const imgObj = await decodeImageFile(slice[i]);
+        state.slots[startSlot + i] = makeSlotEntry(imgObj, startSlot + i === 0);
       }
-      // 若尚未裝主圖，直接把第一張升級為主圖
-      if (!state.sourceImage && state.extraImages.length > 0) {
-        const first = state.extraImages.shift();
-        state.sourceImage = first.source;
-        state.previewBase = createResizedCanvas(first.source, 1080);
+      state.photoVersion++;
+      if (state.slots[0]) {
         elEmptyState.classList.add('hidden');
         elCanvasWrap.classList.remove('hidden');
         elExportBtn.disabled = false;
       }
-      updateCollageStatus();
-      renderPreview();
-      showToast(`已補入 ${state.extraImages.length} 張拼貼副圖`);
+      renderCollageSlotButtons();
+      updateStageHintAndRecenter();
+      renderPreview(false);
+      showToast(`已載入 ${slice.length} 張拼貼照片`);
     } catch (err) {
       console.error(err);
       showToast('讀取拼貼照失敗');
     }
+  }
+
+  async function replaceSingleSlotFile(slotIdx, file) {
+    try {
+      const imgObj = await decodeImageFile(file);
+      const old = state.slots[slotIdx];
+      if (old && !old.isClone && old.source && old.source.close) {
+        try { old.source.close(); } catch (_) {}
+      }
+      state.slots[slotIdx] = makeSlotEntry(imgObj, slotIdx === 0);
+      if (slotIdx === 0) {
+        state.autoValues = null;
+        state.autoActive = false;
+        elAutoBtn.classList.remove('active');
+      }
+      state.photoVersion++;
+      renderCollageSlotButtons();
+      renderPreview(false);
+      showToast(`已更換 格0${slotIdx + 1} 相片`);
+    } catch (err) {
+      console.error(err);
+      showToast('換圖失敗，請再試一次');
+    }
+  }
+
+  function swapActiveCollageSlot() {
+    const count = getCollageSlotCount();
+    const cur = state.activeCollageSlot;
+    const nxt = (cur + 1) % count;
+
+    // 確保兩格都有實體參考再對調
+    [cur, nxt].forEach((idx) => {
+      if (!state.slots[idx] && state.slots[0]) {
+        state.slots[idx] = {
+          source: state.slots[0].source,
+          preview: state.slots[0].preview,
+          scrub: state.slots[0].scrub,
+          fx: 0.5,
+          fy: 0.5,
+          isClone: true
+        };
+      }
+    });
+
+    const tmp = state.slots[cur];
+    state.slots[cur] = state.slots[nxt];
+    state.slots[nxt] = tmp;
+    state.activeCollageSlot = nxt;
+    state.photoVersion++;
+    haptic(8);
+    renderCollageSlotButtons();
+    updateStageHintAndRecenter();
+    renderPreview(false);
+    showToast(`格0${cur + 1} 與 格0${nxt + 1} 已互換`);
   }
 
   function createResizedCanvas(src, maxEdge) {
@@ -1253,7 +2191,7 @@
   }
 
   // =========================================================
-  // 一鍵自動校正
+  // 智慧分析：一鍵自動校正 & 夜景一鍵救片
   // =========================================================
   function analyzeAutoEnhance(baseCanvas) {
     const sample = createResizedCanvas(baseCanvas, 180);
@@ -1292,6 +2230,45 @@
     return { exposure, highlights, shadows, temp, tint, clarity };
   }
 
+  function analyzeNightRescue(baseCanvas) {
+    const sample = createResizedCanvas(baseCanvas, 180);
+    const ctx = sample.getContext('2d', { willReadFrequently: true });
+    const data = ctx.getImageData(0, 0, sample.width, sample.height).data;
+    const total = sample.width * sample.height;
+    let darkCount = 0, blownCount = 0, warmCast = 0;
+
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const l = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (l < 58) darkCount++;
+      if (l > 232) blownCount++;
+      if (r > b + 22 && g > b + 12) warmCast++;
+    }
+
+    const darkRatio = darkCount / total;
+    const blownRatio = blownCount / total;
+    const warmRatio = warmCast / total;
+
+    const nightLift = darkRatio > 0.35 ? Math.round(clamp(darkRatio * 80, 28, 68)) : 18;
+    const highlightRoll = blownRatio > 0.015 ? Math.round(clamp(30 + blownRatio * 340, 35, 82)) : 28;
+    const chromaDenoise = darkRatio > 0.30 ? Math.round(clamp(28 + darkRatio * 55, 32, 72)) : 22;
+    const sodiumFix = warmRatio > 0.22 ? Math.round(clamp(warmRatio * 95, 22, 62)) : 16;
+
+    let msg = '已啟用夜景救援：平衡暗部與高光';
+    if (darkRatio > 0.52 && blownRatio > 0.025) {
+      msg = '偵測到高反差夜景：同步提亮暗部＋壓抑過曝燈光';
+    } else if (darkRatio > 0.52) {
+      msg = '偵測到偏暗夜景：已提亮暗部並清除暗部彩噪';
+    } else if (blownRatio > 0.03) {
+      msg = '偵測到強光燈箱：已啟動高光柔抑與去黃偏';
+    }
+
+    return {
+      params: { nightLift, highlightRoll, chromaDenoise, sodiumFix },
+      msg
+    };
+  }
+
   function findPercentile(hist, total, pct) {
     const target = total * pct;
     let acc = 0;
@@ -1303,30 +2280,100 @@
   }
 
   // =========================================================
-  // 影像處理管線（拆分「單張調色」與「相紙外框」以便拼貼複用）
+  // 調色快取鍵與渲染排程
   // =========================================================
+  function buildGradeCacheKey(isDraft) {
+    const effCrop = state.frame === 'collage' ? 'orig' : state.crop;
+    const fxKey = effCrop !== 'orig' ? `${state.mainFx.toFixed(3)},${state.mainFy.toFixed(3)}` : 'c';
+    const focusKey = state.focusMode === 'off'
+      ? 'off'
+      : `${state.focusMode},${state.focusX.toFixed(3)},${state.focusY.toFixed(3)},${state.focusAperture},${state.focusSize},${state.focusCrisp},${state.focusAngle}`;
+    return [
+      state.photoVersion,
+      isDraft ? 'd' : 'p',
+      effCrop, fxKey,
+      state.filmId, state.intensity,
+      state.exposure, state.highlights, state.shadows,
+      state.temp, state.tint, state.saturation, state.clarity, state.vignette,
+      state.grain, state.mist,
+      state.nightLift, state.highlightRoll, state.chromaDenoise, state.sodiumFix,
+      state.straighten,
+      focusKey
+    ].join('|');
+  }
+
   let rafId = null;
-  function scheduleRender() {
-    if (!state.previewBase) return;
+  let queuedDraft = false;
+  function scheduleRender(isDraft) {
+    if (!state.slots[0]) return;
+    queuedDraft = isDraft;
     if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(() => {
       rafId = null;
-      renderPreview();
+      renderPreview(queuedDraft);
     });
   }
 
-  function renderPreview() {
-    if (!state.previewBase) return;
-    const out = renderComposite(state.previewBase, state.extraImages.map((e) => e.preview), state.comparing, false);
-    elCanvas.width = out.width;
-    elCanvas.height = out.height;
-    const ctx = elCanvas.getContext('2d');
-    ctx.drawImage(out, 0, 0);
+  function renderPreview(isDraft) {
+    if (!state.slots[0]) return;
+    state.isDraft = !!isDraft;
+
+    if (state.comparing) {
+      const raw = applyGeometry(state.slots[0].preview, state.crop, 0, state.mainFx, state.mainFy);
+      elCanvas.width = raw.width;
+      elCanvas.height = raw.height;
+      elCanvas.getContext('2d').drawImage(raw, 0, 0);
+      lastLayoutMeta = {
+        canvasW: raw.width,
+        canvasH: raw.height,
+        photoRect: { x: 0, y: 0, w: raw.width, h: raw.height },
+        collageRects: []
+      };
+      updateFocusOverlayVisual();
+      return;
+    }
+
+    const gradeKey = buildGradeCacheKey(state.isDraft);
+    const needRegrade = gradedCache.key !== gradeKey;
+    const srcProp = state.isDraft ? 'scrub' : 'preview';
+    const effCrop = state.frame === 'collage' ? 'orig' : state.crop;
+
+    if (needRegrade) {
+      gradedCache.key = gradeKey;
+      gradedCache.main = gradeSingleCanvas(state.slots[0][srcProp], effCrop, state.mainFx, state.mainFy, true);
+      gradedCache.slots = [gradedCache.main, null, null, null];
+      if (state.frame === 'collage') {
+        for (let i = 1; i < 4; i++) {
+          const sl = state.slots[i];
+          if (sl && !sl.isClone) {
+            gradedCache.slots[i] = gradeSingleCanvas(sl[srcProp], 'orig', 0.5, 0.5, false);
+          }
+        }
+      }
+    } else if (state.frame === 'collage') {
+      // 若從非拼貼剛切進拼貼，補算尚未快取的副圖
+      for (let i = 1; i < 4; i++) {
+        const sl = state.slots[i];
+        if (sl && !sl.isClone && !gradedCache.slots[i]) {
+          gradedCache.slots[i] = gradeSingleCanvas(sl[srcProp], 'orig', 0.5, 0.5, false);
+        }
+      }
+    }
+
+    const composed = composeWithFrame(gradedCache.main, gradedCache.slots, false);
+    elCanvas.width = composed.canvas.width;
+    elCanvas.height = composed.canvas.height;
+    elCanvas.getContext('2d').drawImage(composed.canvas, 0, 0);
+
+    lastLayoutMeta = composed.meta;
+    updateFocusOverlayVisual();
   }
 
-  // 單張照片的幾何 + 暗房調色 + 膠片 + 顆粒 + 光暈（不含相紙）
-  function gradeSingleCanvas(sourceCanvas, cropOverride, applyStamp) {
-    const geoCanvas = applyGeometry(sourceCanvas, cropOverride, state.straighten / 10);
+  // =========================================================
+  // 單張底片管線（含夜景救援引擎 ＋ 光學對焦景深系統；日期章延後至排版後繪製）
+  // =========================================================
+  function gradeSingleCanvas(sourceCanvas, cropOverride, fx, fy, applyFocus) {
+    const geoCanvas = applyGeometry(sourceCanvas, cropOverride, state.straighten / 10, fx, fy);
     const w = geoCanvas.width;
     const h = geoCanvas.height;
     const ctx = geoCanvas.getContext('2d', { willReadFrequently: true });
@@ -1336,9 +2383,11 @@
     const film = getActiveFilm();
     const intensity = state.intensity / 100;
     const needClarity = Math.abs(state.clarity) > 0;
+    const needChromaDn = state.chromaDenoise > 0;
+
     let blurData = null;
-    if (needClarity) {
-      const blurred = makeFastBlur(geoCanvas, 10);
+    if (needClarity || needChromaDn) {
+      const blurred = makeFastBlur(geoCanvas, needChromaDn ? 6 : 10);
       blurData = blurred.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
     }
 
@@ -1347,9 +2396,15 @@
     const shAdj = state.shadows / 100;
     const tempAdj = state.temp / 100;
     const tintAdj = state.tint / 100;
+    const userSatMul = 1 + state.saturation / 100;
     const clarityAmt = state.clarity / 100;
+    const nightLiftAmt = state.nightLift / 100;
+    const hiRollAmt = state.highlightRoll / 100;
+    const chromaDnAmt = state.chromaDenoise / 100;
+    const sodiumAmt = state.sodiumFix / 100;
+
     const grainAmt = (state.grain / 100) * (film.coarseGrain ? 48 : 34);
-    const vigAmt = film.vignette * intensity;
+    const vigAmt = clamp(film.vignette * intensity + (state.vignette / 100) * 0.42, 0, 0.72);
 
     const g = film.grade;
     const invW = 1 / w;
@@ -1376,16 +2431,88 @@
         let gr = data[idx + 1];
         let b = data[idx + 2];
 
+        // 0. 夜景暗部 YCbCr 彩噪抑制（只柔化低亮度色度，100% 保留明度銳利邊緣）
+        if (needChromaDn && blurData) {
+          const yLum = 0.299 * r + 0.587 * gr + 0.114 * b;
+          if (yLum < 116) {
+            const dnW = Math.pow(1 - yLum / 116, 1.25) * chromaDnAmt * 0.92;
+            const br = blurData[idx], bg = blurData[idx + 1], bb = blurData[idx + 2];
+            const yBlur = 0.299 * br + 0.587 * bg + 0.114 * bb;
+            const cb = -0.1687 * r - 0.3313 * gr + 0.5 * b;
+            const cr = 0.5 * r - 0.4187 * gr - 0.0813 * b;
+            const cbB = -0.1687 * br - 0.3313 * bg + 0.5 * bb;
+            const crB = 0.5 * br - 0.4187 * bg - 0.0813 * bb;
+            const cbOut = cb + (cbB - cb) * dnW;
+            const crOut = cr + (crB - cr) * dnW;
+            r = yLum + 1.402 * crOut;
+            gr = yLum - 0.34414 * cbOut - 0.71414 * crOut;
+            b = yLum + 1.772 * cbOut;
+          }
+        }
+
+        // 1. 夜景去黃綠燈偏（專門中和都市鈉燈橘黃與廉價綠 LED 偏色）
+        if (sodiumAmt > 0) {
+          const minC = Math.min(r, gr, b);
+          if (r > b + 6 && gr > b + 4) {
+            const yellStrength = clamp((Math.min(r, gr) - b) / 255, 0, 1) * sodiumAmt;
+            r -= yellStrength * 26;
+            gr -= yellStrength * 34;
+            b += yellStrength * 38;
+          } else if (gr > r + 6 && gr > b + 6) {
+            const greenCast = clamp((gr - Math.max(r, b)) / 255, 0, 1) * sodiumAmt;
+            gr -= greenCast * 34;
+            r += greenCast * 10;
+            b += greenCast * 14;
+          }
+          if (minC < 0) { r = Math.max(0, r); gr = Math.max(0, gr); b = Math.max(0, b); }
+        }
+
+        // 2. 夜景智慧提暗（拉起昏暗區細節，保護純黑夜空不發灰）
+        if (nightLiftAmt > 0) {
+          const lumN = clamp((0.299 * r + 0.587 * gr + 0.114 * b) / 255, 0, 1);
+          if (lumN > 0.015 && lumN < 0.48) {
+            const toeGuard = clamp((lumN - 0.015) / 0.075, 0, 1);
+            const liftW = Math.pow(1 - lumN / 0.48, 1.45) * toeGuard;
+            const gain = 1 + liftW * nightLiftAmt * 1.18;
+            r *= gain;
+            gr *= gain;
+            b *= gain;
+          }
+        }
+
+        // 3. 夜景高光柔抑（Reinhard 軟肩壓縮過曝招牌與路燈，保留燈色不變死白）
+        if (hiRollAmt > 0) {
+          const maxC = Math.max(r, gr, b) / 255;
+          if (maxC > 0.56) {
+            const excess = (maxC - 0.56) / 0.44;
+            const compressed = excess / (1 + excess * hiRollAmt * 1.35);
+            const targetMax = (0.56 + compressed * 0.44) * 255;
+            const ratio = targetMax / Math.max(1, Math.max(r, gr, b));
+            r *= ratio;
+            gr *= ratio;
+            b *= ratio;
+            // 在被拉回的高光處微補一點彩度，讓霓虹招牌字跡鮮明
+            const lHi = 0.299 * r + 0.587 * gr + 0.114 * b;
+            const satBoost = 1 + hiRollAmt * excess * 0.22;
+            r = lHi + (r - lHi) * satBoost;
+            gr = lHi + (gr - lHi) * satBoost;
+            b = lHi + (b - lHi) * satBoost;
+          }
+        }
+
+        // 4. 基礎曝光
         if (state.exposure !== 0) {
           r *= expMul; gr *= expMul; b *= expMul;
         }
 
+        // 5. 白平衡
         if (tempAdj !== 0 || tintAdj !== 0) {
           r += tempAdj * 24 + tintAdj * 10;
           gr -= tintAdj * 14;
           b -= tempAdj * 24 - tintAdj * 10;
         }
 
+        // 6. 一般高光拉回／陰影提亮
         if (hiAdj !== 0 || shAdj !== 0) {
           const lum = (0.299 * r + 0.587 * gr + 0.114 * b) / 255;
           let delta = 0;
@@ -1400,7 +2527,8 @@
           r += delta; gr += delta; b += delta;
         }
 
-        if (blurData) {
+        // 7. 去霧微對比
+        if (needClarity && blurData) {
           const amt = clarityAmt * 0.55;
           r += (r - blurData[idx]) * amt;
           gr += (gr - blurData[idx + 1]) * amt;
@@ -1411,6 +2539,7 @@
         gr = clamp(gr, 0, 255);
         b = clamp(b, 0, 255);
 
+        // 8. 底片色彩科學
         let fr = r, fg = gr, fb = b;
         if (intensity > 0) {
           if (g.mono) {
@@ -1466,15 +2595,25 @@
           b = b + (fb - b) * intensity;
         }
 
+        // 9. 使用者飽和度微調
+        if (state.saturation !== 0 && !g.mono) {
+          const lSat = 0.299 * r + 0.587 * gr + 0.114 * b;
+          r = lSat + (r - lSat) * userSatMul;
+          gr = lSat + (gr - lSat) * userSatMul;
+          b = lSat + (b - lSat) * userSatMul;
+        }
+
+        // 10. 光學暗角（含使用者暗角強弱滑桿）
         if (vigAmt > 0) {
           const nx = (x * invW - 0.5) * 2;
           const dist2 = nx * nx + ny2;
-          if (dist2 > 0.42) {
-            const vFactor = 1 - clamp((dist2 - 0.42) * 0.48 * vigAmt, 0, 0.44);
+          if (dist2 > 0.36) {
+            const vFactor = 1 - clamp((dist2 - 0.36) * 0.48 * vigAmt, 0, 0.58);
             r *= vFactor; gr *= vFactor; b *= vFactor;
           }
         }
 
+        // 11. 單色銀鹽底片顆粒
         if (grainAmt > 0.1) {
           let rnd;
           if (coarseRow) {
@@ -1497,6 +2636,7 @@
 
     ctx.putImageData(imgData, 0, 0);
 
+    // 12. 黑柔焦與 800T / 夜景橘紅光暈
     const totalMist = clamp((state.mist / 100) * 0.42 + (film.pastelBloom || 0) * intensity * 0.55, 0, 0.62);
     if (totalMist > 0.01) {
       applyOpticalBloom(geoCanvas, totalMist, film.pastelBloom > 0.3 ? 148 : 165, null);
@@ -1506,49 +2646,185 @@
       applyOpticalBloom(geoCanvas, film.halation * intensity * 0.58, 204, [255, 76, 32]);
     }
 
-    if (applyStamp && state.dateStamp && state.dateText.trim()) {
-      drawQuartzDateStamp(geoCanvas, state.dateText.trim());
+    // 13. 光學景深與焦點微銳化對焦系統
+    if (applyFocus && state.focusMode !== 'off') {
+      applyOpticalFocus(
+        geoCanvas,
+        state.focusX,
+        state.focusY,
+        state.focusMode,
+        state.focusAperture,
+        state.focusSize,
+        state.focusCrisp,
+        state.focusAngle
+      );
     }
 
     return geoCanvas;
   }
 
-  function renderComposite(mainCanvas, extraCanvases, rawOnly, isHighRes) {
-    if (rawOnly) {
-      return applyGeometry(mainCanvas, state.crop, 0);
+  // =========================================================
+  // 光學對焦引擎（大光圈景深 / 移軸微縮 / 人像光學 ＋ 焦內微銳化）
+  // =========================================================
+  function applyOpticalFocus(targetCanvas, fx, fy, mode, aperture, sizePct, crisp, angleDeg) {
+    const w = targetCanvas.width;
+    const h = targetCanvas.height;
+    const minDim = Math.min(w, h);
+    const cx = fx * w;
+    const cy = fy * h;
+
+    // 1. 若有開啟焦點微銳化，先對焦內區域做極輕微光學微反差（不會波及散景）
+    if (crisp > 0) {
+      const sharpSoft = makeFastBlur(targetCanvas, 18);
+      const tCtx = targetCanvas.getContext('2d', { willReadFrequently: true });
+      const origImg = tCtx.getImageData(0, 0, w, h);
+      const blurImg = sharpSoft.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+      const d = origImg.data;
+      const amt = (crisp / 100) * 0.85;
+      const rZone = minDim * (sizePct / 100) * 0.55;
+      const rZone2 = rZone * rZone;
+      const rad = (angleDeg * Math.PI) / 180;
+      const sinA = Math.sin(rad), cosA = Math.cos(rad);
+
+      for (let y = 0; y < h; y++) {
+        const dy = y - cy;
+        for (let x = 0; x < w; x++) {
+          const dx = x - cx;
+          let inFocus = 0;
+          if (mode === 'tilt') {
+            const perp = Math.abs(-dx * sinA + dy * cosA);
+            if (perp < rZone) inFocus = 1 - perp / rZone;
+          } else {
+            const ey = mode === 'portrait' ? dy * 0.65 : dy;
+            const d2 = dx * dx + ey * ey;
+            if (d2 < rZone2) inFocus = 1 - Math.sqrt(d2) / rZone;
+          }
+          if (inFocus > 0.02) {
+            const i = (y * w + x) * 4;
+            const k = amt * inFocus;
+            d[i] = clamp(d[i] + (d[i] - blurImg[i]) * k, 0, 255);
+            d[i + 1] = clamp(d[i + 1] + (d[i + 1] - blurImg[i + 1]) * k, 0, 255);
+            d[i + 2] = clamp(d[i + 2] + (d[i + 2] - blurImg[i + 2]) * k, 0, 255);
+          }
+        }
+      }
+      tCtx.putImageData(origImg, 0, 0);
     }
 
+    if (aperture <= 1) return;
+
+    // 2. 兩階高速光學模糊（舊手機相容，零卡頓無色帶）
+    const div1 = Math.max(4, Math.round(4 + (aperture / 100) * 14));
+    const blur1 = makeFastBlur(targetCanvas, div1);
+    const blur2 = aperture > 35 ? makeFastBlur(blur1, 2) : blur1;
+
+    // 3. 建立焦外遮罩（焦點透明 alpha=0，焦外漸變至實心 alpha=1）
+    const maskCanvas = document.createElement('canvas');
+    maskCanvas.width = w;
+    maskCanvas.height = h;
+    const mctx = maskCanvas.getContext('2d');
+
+    if (mode === 'tilt') {
+      const bandHalf = minDim * (sizePct / 100) * 0.30;
+      const feather = minDim * 0.34;
+      const span = bandHalf + feather;
+      mctx.save();
+      mctx.translate(cx, cy);
+      mctx.rotate((angleDeg * Math.PI) / 180);
+      const grad = mctx.createLinearGradient(0, -span, 0, span);
+      const innerStop = clamp((feather / (span * 2)), 0.05, 0.45);
+      grad.addColorStop(0, 'rgba(0,0,0,1)');
+      grad.addColorStop(innerStop, 'rgba(0,0,0,0)');
+      grad.addColorStop(1 - innerStop, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, 'rgba(0,0,0,1)');
+      mctx.fillStyle = grad;
+      const diag = Math.hypot(w, h) * 1.5;
+      mctx.fillRect(-diag, -diag, diag * 2, diag * 2);
+      mctx.restore();
+    } else if (mode === 'portrait') {
+      const r0 = minDim * (sizePct / 100) * 0.36;
+      const r1 = r0 + minDim * 0.42;
+      mctx.save();
+      mctx.translate(cx, cy);
+      mctx.scale(1, 1.55); // 縱向人像光學橢圓
+      const grad = mctx.createRadialGradient(0, 0, r0, 0, 0, r1);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(0.55, 'rgba(0,0,0,0.48)');
+      grad.addColorStop(1, 'rgba(0,0,0,1)');
+      mctx.fillStyle = grad;
+      const big = Math.max(w, h) * 2;
+      mctx.fillRect(-big, -big, big * 2, big * 2);
+      mctx.restore();
+    } else {
+      // radial 單點大光圈景深
+      const r0 = minDim * (sizePct / 100) * 0.40;
+      const r1 = r0 + minDim * 0.40;
+      const grad = mctx.createRadialGradient(cx, cy, r0, cx, cy, r1);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(0.55, 'rgba(0,0,0,0.5)');
+      grad.addColorStop(1, 'rgba(0,0,0,1)');
+      mctx.fillStyle = grad;
+      mctx.fillRect(0, 0, w, h);
+    }
+
+    // 4. 透過遮罩將光學散景層疊回主圖
+    const bokehLayer = document.createElement('canvas');
+    bokehLayer.width = w;
+    bokehLayer.height = h;
+    const bctx = bokehLayer.getContext('2d');
+    bctx.drawImage(blur2, 0, 0, w, h);
+    bctx.globalCompositeOperation = 'destination-in';
+    bctx.drawImage(maskCanvas, 0, 0, w, h);
+
+    const outCtx = targetCanvas.getContext('2d');
+    outCtx.save();
+    outCtx.globalAlpha = clamp(0.45 + (aperture / 100) * 0.55, 0.3, 1);
+    outCtx.drawImage(bokehLayer, 0, 0);
+    outCtx.restore();
+  }
+
+  // =========================================================
+  // 相紙合成與延後日期章（徹底根治日期章被裁切）
+  // =========================================================
+  function composeWithFrame(gradedMain, gradedSlots, isHighRes) {
     const film = getActiveFilm();
-
-    // 拼貼印樣模式：將主圖與副圖統一走同一捲底片調色後排版
-    if (state.frame === 'collage') {
-      const gradedMain = gradeSingleCanvas(mainCanvas, 'orig', false);
-      const gradedExtras = extraCanvases.map((c) => gradeSingleCanvas(c, 'orig', false));
-      return wrapCollageSheet(gradedMain, gradedExtras, film, isHighRes);
-    }
-
-    const effectiveCrop = state.frame === 'album' ? '1:1' : state.crop;
-    const graded = gradeSingleCanvas(mainCanvas, effectiveCrop, true);
-
     switch (state.frame) {
       case 'paper':
-        return wrapPaperFrame(graded, film);
+        return wrapPaperFrame(gradedMain, film);
       case 'film35':
-        return wrap35mmFrame(graded, film);
+        return wrap35mmFrame(gradedMain, film);
       case 'album':
-        return wrapVinylObiCover(graded, film);
+        return wrapVinylObiCover(gradedMain, film);
       case 'lyric':
-        return wrapLyricPostcard(graded, film);
+        return wrapLyricPostcard(gradedMain, film);
+      case 'collage':
+        return wrapCollageSheet(gradedMain, gradedSlots, film, isHighRes);
       case 'ticket':
         return state.ticketDir === 'horiz'
-          ? wrapTicketHorizontal(graded, film)
-          : wrapTicketVertical(graded, film);
-      default:
-        return graded;
+          ? wrapTicketHorizontal(gradedMain, film)
+          : wrapTicketVertical(gradedMain, film);
+      default: {
+        // 純圖無框：複製快取底圖再蓋日期章（避免汙染快取）
+        const out = document.createElement('canvas');
+        out.width = gradedMain.width;
+        out.height = gradedMain.height;
+        const ctx = out.getContext('2d');
+        ctx.drawImage(gradedMain, 0, 0);
+        maybeStampInRect(ctx, 0, 0, out.width, out.height);
+        return {
+          canvas: out,
+          meta: {
+            canvasW: out.width,
+            canvasH: out.height,
+            photoRect: { x: 0, y: 0, w: out.width, h: out.height },
+            collageRects: []
+          }
+        };
+      }
     }
   }
 
-  function applyGeometry(src, cropMode, deg) {
+  function applyGeometry(src, cropMode, deg, fx, fy) {
     const sw = src.width;
     const sh = src.height;
     let cw = sw, ch = sh;
@@ -1579,11 +2855,16 @@
     const aspectMax = Math.max(cw / ch, ch / cw);
     const fillScale = Math.cos(absRad) + Math.sin(absRad) * aspectMax;
 
+    const focusX = fx !== undefined ? fx : 0.5;
+    const focusY = fy !== undefined ? fy : 0.5;
+    const offsetX = (0.5 - focusX) * Math.max(0, sw - cw);
+    const offsetY = (0.5 - focusY) * Math.max(0, sh - ch);
+
     ctx.save();
     ctx.translate(cw / 2, ch / 2);
     ctx.rotate(rad);
     ctx.scale(fillScale, fillScale);
-    ctx.drawImage(src, -sw / 2, -sh / 2);
+    ctx.drawImage(src, -sw / 2 + offsetX, -sh / 2 + offsetY);
     ctx.restore();
     return out;
   }
@@ -1666,7 +2947,7 @@
   }
 
   // =========================================================
-  // 90s 石英日期章
+  // 90s 石英日期章（直接對齊相紙最終相片顯示框，絕不被切半！）
   // =========================================================
   const SEG_MAP = {
     '0': [1, 1, 1, 1, 1, 1, 0],
@@ -1681,10 +2962,14 @@
     '9': [1, 1, 1, 1, 0, 1, 1]
   };
 
-  function drawQuartzDateStamp(canvas, text) {
-    const ctx = canvas.getContext('2d');
-    const shortSide = Math.min(canvas.width, canvas.height);
-    const charH = Math.max(14, shortSide * 0.032);
+  function maybeStampInRect(ctx, rx, ry, rw, rh) {
+    if (!state.dateStamp || !state.dateText.trim()) return;
+    drawQuartzDateStampInRect(ctx, rx, ry, rw, rh, state.dateText.trim());
+  }
+
+  function drawQuartzDateStampInRect(ctx, rx, ry, rw, rh, text) {
+    const shortSide = Math.min(rw, rh);
+    const charH = Math.max(11, shortSide * 0.034);
     const charW = charH * 0.56;
     const gap = charH * 0.24;
     const chars = text.toUpperCase().split('');
@@ -1696,15 +2981,21 @@
       else totalW += charW + gap;
     });
 
-    const marginR = canvas.width * 0.052;
-    const marginB = canvas.height * 0.048;
-    const startX = canvas.width - marginR - totalW;
-    const startY = canvas.height - marginB - charH;
+    const marginR = rw * 0.048;
+    const marginB = rh * 0.048;
+    const startX = rx + rw - marginR - totalW;
+    const startY = ry + rh - marginB - charH;
 
     const passes = [
-      { color: 'rgba(255, 58, 12, 0.48)', width: Math.max(2.2, charH * 0.19), blur: charH * 0.28 },
-      { color: 'rgba(255, 168, 72, 0.92)', width: Math.max(1.2, charH * 0.095), blur: charH * 0.05 }
+      { color: 'rgba(255, 58, 12, 0.48)', width: Math.max(2.0, charH * 0.19), blur: charH * 0.28 },
+      { color: 'rgba(255, 168, 72, 0.92)', width: Math.max(1.1, charH * 0.095), blur: charH * 0.05 }
     ];
+
+    ctx.save();
+    // 嚴格裁切保護：只繪製在最終顯示框內
+    ctx.beginPath();
+    ctx.rect(rx, ry, rw, rh);
+    ctx.clip();
 
     passes.forEach((pass) => {
       ctx.save();
@@ -1774,10 +3065,11 @@
       });
       ctx.restore();
     });
+    ctx.restore();
   }
 
   // =========================================================
-  // 共通紙紋、裁切貼圖與極簡排版工具
+  // 共通紙紋、焦點裁切與排版工具
   // =========================================================
   function fillPaperTexture(ctx, w, h, hexColor, strength) {
     ctx.fillStyle = hexColor;
@@ -1795,7 +3087,6 @@
     ctx.putImageData(pData, 0, 0);
   }
 
-  // 以 Cover 方式將圖片乾淨填入指定矩形（可選偏移焦點 fx, fy 與倍率 zoom，單張拼貼自動取不同細節）
   function drawCoverRect(ctx, src, dx, dy, dw, dh, fx, fy, zoom) {
     const sw = src.width;
     const sh = src.height;
@@ -1893,7 +3184,7 @@
   }
 
   // =========================================================
-  // 1. 沖印相紙留白框
+  // 各款相紙渲染（全部回傳 { canvas, meta } 且於最終顯示框補蓋日期章）
   // =========================================================
   function wrapPaperFrame(photoCanvas, film) {
     const pw = photoCanvas.width;
@@ -1910,6 +3201,8 @@
 
     fillPaperTexture(ctx, out.width, out.height, '#f3f0e8', 5);
     ctx.drawImage(photoCanvas, padSide, padTop);
+    maybeStampInRect(ctx, padSide, padTop, pw, ph);
+
     ctx.strokeStyle = 'rgba(28, 26, 22, 0.10)';
     ctx.lineWidth = Math.max(1, base * 0.0014);
     ctx.strokeRect(padSide, padTop, pw, ph);
@@ -1933,12 +3226,12 @@
       drawSpacedText(ctx, rightText, out.width - padSide, textY, fontSize * (fMeta.trackSub * 0.8), pw * 0.48);
     }
 
-    return out;
+    return {
+      canvas: out,
+      meta: { canvasW: out.width, canvasH: out.height, photoRect: { x: padSide, y: padTop, w: pw, h: ph }, collageRects: [] }
+    };
   }
 
-  // =========================================================
-  // 2. 35mm 暗房黑邊框
-  // =========================================================
   function wrap35mmFrame(photoCanvas, film) {
     const pw = photoCanvas.width;
     const ph = photoCanvas.height;
@@ -1954,6 +3247,8 @@
     ctx.fillStyle = '#131413';
     ctx.fillRect(0, 0, out.width, out.height);
     ctx.drawImage(photoCanvas, padX, padY);
+    maybeStampInRect(ctx, padX, padY, pw, ph);
+
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
     ctx.lineWidth = Math.max(1, base * 0.0014);
     ctx.strokeRect(padX, padY, pw, ph);
@@ -1975,25 +3270,26 @@
     ctx.textAlign = 'right';
     drawSpacedText(ctx, formatPaperDate(state.dateText), out.width - padX, out.height - padY * 0.5, fontSize * 0.10);
 
-    return out;
+    return {
+      canvas: out,
+      meta: { canvasW: out.width, canvasH: out.height, photoRect: { x: padX, y: padY, w: pw, h: ph }, collageRects: [] }
+    };
   }
 
-  // =========================================================
-  // 3. 黑膠唱片封套（1:1 滿版封面 ＋ 乾淨平貼日盤 OBI 側標，完全移除假陰影）
-  // =========================================================
   function wrapVinylObiCover(photoCanvas, film) {
-    const size = photoCanvas.width; // 1:1 square
+    const size = Math.min(photoCanvas.width, photoCanvas.height);
     const out = document.createElement('canvas');
     out.width = size;
     out.height = size;
     const ctx = out.getContext('2d');
 
-    // 1. 左側日盤 OBI 側標寬度（17.5%），右側完整放照片不再被陰影遮髒
     const obiW = Math.round(size * 0.175);
     const artW = size - obiW;
 
-    // 照片以乾淨 Cover 完整填入側標右側區域（不會被切臉、也不會有陰影蓋圖）
-    drawCoverRect(ctx, photoCanvas, obiW, 0, artW, size, 0.5, 0.5, 1);
+    // 支援使用者手指拖曳微調裁切焦點（state.mainFx, state.mainFy）
+    drawCoverRect(ctx, photoCanvas, obiW, 0, artW, size, state.mainFx, state.mainFy, 1);
+    // 在最終可見的封面右側區域壓上日期章（絕不被側標或裁切切斷！）
+    maybeStampInRect(ctx, obiW, 0, artW, size);
 
     const obiThemes = {
       dark:  { bg: '#181a19', ink: '#ece8dc', sub: '#9e9a8f', accent: '#d9532f', line: 'rgba(236,232,220,0.18)', seam: 'rgba(255,255,255,0.12)' },
@@ -2002,15 +3298,12 @@
     };
     const th = obiThemes[state.albumObi] || obiThemes.dark;
 
-    // 紙帶底色與紙紋（零假投影陰影）
     const obiBuf = document.createElement('canvas');
     obiBuf.width = obiW;
     obiBuf.height = size;
-    const octx = obiBuf.getContext('2d');
-    fillPaperTexture(octx, obiW, size, th.bg, 5);
+    fillPaperTexture(obiBuf.getContext('2d'), obiW, size, th.bg, 5);
     ctx.drawImage(obiBuf, 0, 0);
 
-    // 側標與相片交界僅保留 1px 俐落紙邊切線
     ctx.strokeStyle = th.seam;
     ctx.lineWidth = Math.max(1, size * 0.0012);
     ctx.beginPath();
@@ -2113,12 +3406,12 @@
     ctx.lineWidth = Math.max(1, size * 0.0014);
     ctx.strokeRect(0.5, 0.5, size - 1, size - 1);
 
-    return out;
+    return {
+      canvas: out,
+      meta: { canvasW: out.width, canvasH: out.height, photoRect: { x: obiW, y: 0, w: artW, h: size }, collageRects: [] }
+    };
   }
 
-  // =========================================================
-  // 4. 歌詞明信片
-  // =========================================================
   function wrapLyricPostcard(photoCanvas, film) {
     const pw = photoCanvas.width;
     const ph = photoCanvas.height;
@@ -2142,6 +3435,8 @@
 
       fillPaperTexture(ctx, out.width, out.height, '#f6f3ec', 5);
       ctx.drawImage(photoCanvas, pad, pad);
+      maybeStampInRect(ctx, pad, pad, pw, ph);
+
       ctx.strokeStyle = 'rgba(28, 26, 22, 0.09)';
       ctx.lineWidth = Math.max(1, base * 0.0014);
       ctx.strokeRect(pad, pad, pw, ph);
@@ -2178,7 +3473,10 @@
       ctx.font = makeFontStr(fMeta.weightSub, metaSize * 1.05, false);
       drawSpacedText(ctx, creditLine, rightEdge, botY - metaSize * 1.85, metaSize * 0.08, rightCol * 1.05);
 
-      return out;
+      return {
+        canvas: out,
+        meta: { canvasW: out.width, canvasH: out.height, photoRect: { x: pad, y: pad, w: pw, h: ph }, collageRects: [] }
+      };
     }
 
     const padSide = Math.round(base * 0.075);
@@ -2192,6 +3490,8 @@
 
     fillPaperTexture(ctx, out.width, out.height, '#f6f3ec', 5);
     ctx.drawImage(photoCanvas, padSide, padTop);
+    maybeStampInRect(ctx, padSide, padTop, pw, ph);
+
     ctx.strokeStyle = 'rgba(28, 26, 22, 0.09)';
     ctx.lineWidth = Math.max(1, base * 0.0014);
     ctx.strokeRect(padSide, padTop, pw, ph);
@@ -2235,28 +3535,26 @@
       drawSpacedText(ctx, formatPaperDate(state.dateText), padSide, creditY, metaSize * 0.10, pw * 0.25);
     }
 
-    return out;
+    return {
+      canvas: out,
+      meta: { canvasW: out.width, canvasH: out.height, photoRect: { x: padSide, y: padTop, w: pw, h: ph }, collageRects: [] }
+    };
   }
 
-  // =========================================================
-  // 5. 拼貼印樣（雙格 / 三格電影 / 四格印樣；支援多圖與單圖自動細節切格）
-  // =========================================================
-  function wrapCollageSheet(mainPhoto, extraPhotos, film, isHighRes) {
-    const allPhotos = [mainPhoto, ...extraPhotos];
+  function wrapCollageSheet(gradedMain, gradedSlots, film, isHighRes) {
     const isDark = state.collageBg === 'dark';
     const bgHex = isDark ? '#151716' : '#f3f0e8';
     const inkMain = isDark ? '#dedad0' : '#4a4740';
     const inkSub = isDark ? '#8e8a80' : '#7f7a70';
     const borderStroke = isDark ? 'rgba(255,255,255,0.09)' : 'rgba(28,26,22,0.10)';
 
-    const unit = isHighRes ? 1800 : 960;
+    const unit = isHighRes ? 1800 : (state.isDraft ? 540 : 960);
     let outW, outH, slots;
     const pad = Math.round(unit * 0.055);
     const gap = Math.round(unit * 0.024);
     const footH = Math.round(unit * 0.095);
 
     if (state.collageLayout === '2up') {
-      // 雙格並排（類似開本攝影書跨頁）
       const cellW = Math.round(unit * 0.48);
       const cellH = Math.round(cellW * 1.25);
       outW = pad * 2 + cellW * 2 + gap;
@@ -2266,7 +3564,6 @@
         { x: pad + cellW + gap, y: pad, w: cellW, h: cellH, fx: 0.62, fy: 0.46, z: 1.38 }
       ];
     } else if (state.collageLayout === '3strip') {
-      // 三格電影感寬銀幕直列（16:9 三聯幀）
       const cellW = Math.round(unit * 0.88);
       const cellH = Math.round(cellW * 0.56);
       outW = pad * 2 + cellW;
@@ -2277,7 +3574,6 @@
         { x: pad, y: pad + (cellH + gap) * 2, w: cellW, h: cellH, fx: 0.5, fy: 0.72, z: 1.22 }
       ];
     } else {
-      // 四格印樣（2x2 經典底片接觸印樣）
       const cell = Math.round(unit * 0.45);
       outW = pad * 2 + cell * 2 + gap;
       outH = pad + cell * 2 + gap + footH;
@@ -2297,31 +3593,26 @@
 
     const numSize = Math.max(9, Math.round(unit * 0.0135));
     slots.forEach((slot, idx) => {
-      const hasOwnImg = idx < allPhotos.length;
-      const src = hasOwnImg ? allPhotos[idx] : mainPhoto;
-      if (hasOwnImg) {
-        drawCoverRect(ctx, src, slot.x, slot.y, slot.w, slot.h, 0.5, 0.5, 1);
+      const slotMeta = state.slots[idx];
+      const ownCanvas = gradedSlots[idx];
+      if (ownCanvas) {
+        const fx = slotMeta ? slotMeta.fx : 0.5;
+        const fy = slotMeta ? slotMeta.fy : 0.5;
+        drawCoverRect(ctx, ownCanvas, slot.x, slot.y, slot.w, slot.h, fx, fy, 1);
+      } else if (slotMeta && slotMeta.isClone) {
+        drawCoverRect(ctx, gradedMain, slot.x, slot.y, slot.w, slot.h, slotMeta.fx, slotMeta.fy, 1.15);
       } else {
-        // 單圖時自動呈現遠景／局部細節呼應，不會像死板複製貼上
-        drawCoverRect(ctx, src, slot.x, slot.y, slot.w, slot.h, slot.fx, slot.fy, slot.z);
+        drawCoverRect(ctx, gradedMain, slot.x, slot.y, slot.w, slot.h, slot.fx, slot.fy, slot.z);
       }
 
       ctx.strokeStyle = borderStroke;
       ctx.lineWidth = Math.max(1, unit * 0.0014);
       ctx.strokeRect(slot.x, slot.y, slot.w, slot.h);
 
-      // 極小格號刻印（位於各格上方邊緣外一點點或右下角）
-      if (state.dateStamp && idx === slots.length - 1 && state.dateText.trim()) {
-        // 在最後一格打上石英日期章
-        const tmp = document.createElement('canvas');
-        tmp.width = slot.w;
-        tmp.height = slot.h;
-        tmp.getContext('2d').drawImage(out, slot.x, slot.y, slot.w, slot.h, 0, 0, slot.w, slot.h);
-        drawQuartzDateStamp(tmp, state.dateText.trim());
-        ctx.drawImage(tmp, slot.x, slot.y);
+      if (idx === slots.length - 1) {
+        maybeStampInRect(ctx, slot.x, slot.y, slot.w, slot.h);
       }
 
-      // 極克制片格號碼（僅 4grid 與 2up 印於上方細微處）
       if (state.collageLayout !== '3strip') {
         ctx.fillStyle = inkSub;
         ctx.font = makeFontStr(500, numSize, true);
@@ -2331,7 +3622,6 @@
       }
     });
 
-    // 底部印樣刻印資訊
     const fMeta = getActiveFont();
     const footSize = Math.max(11, Math.round(unit * 0.0185));
     const footY = outH - footH * 0.46;
@@ -2350,12 +3640,12 @@
     ctx.textAlign = 'right';
     drawSpacedText(ctx, rightTxt, outW - pad, footY, footSize * 0.09, (outW - pad * 2) * 0.42);
 
-    return out;
+    return {
+      canvas: out,
+      meta: { canvasW: outW, canvasH: outH, photoRect: slots[0], collageRects: slots }
+    };
   }
 
-  // =========================================================
-  // 6A. 登機證票根：直式
-  // =========================================================
   function wrapTicketVertical(photoCanvas, film) {
     const pw = photoCanvas.width;
     const ph = photoCanvas.height;
@@ -2388,6 +3678,8 @@
 
     const photoY = headerH + photoGap;
     ctx.drawImage(photoCanvas, padX, photoY);
+    maybeStampInRect(ctx, padX, photoY, pw, ph);
+
     ctx.strokeStyle = 'rgba(25, 24, 21, 0.14)';
     ctx.lineWidth = Math.max(1, base * 0.0014);
     ctx.strokeRect(padX, photoY, pw, ph);
@@ -2453,19 +3745,18 @@
       drawSpacedText(ctx, col.value, col.x, metaTop + valSize * 1.25, valSize * 0.08, pw * 0.26);
     });
 
-    return out;
+    return {
+      canvas: out,
+      meta: { canvasW: out.width, canvasH: out.height, photoRect: { x: padX, y: photoY, w: pw, h: ph }, collageRects: [] }
+    };
   }
 
-  // =========================================================
-  // 6B. 登機證票根：橫式（真實航空登機證比例，左圖主票＋垂直撕線＋右票根）
-  // =========================================================
   function wrapTicketHorizontal(photoCanvas, film) {
     const pw = photoCanvas.width;
     const ph = photoCanvas.height;
     const base = Math.max(640, Math.min(Math.max(pw, ph), 1600));
     const fMeta = getActiveFont();
 
-    // 橫式登機證經典 2.15 : 1 比例
     const outW = Math.round(base * 1.48);
     const outH = Math.round(outW / 2.08);
     const headH = Math.round(outH * 0.13);
@@ -2479,7 +3770,6 @@
 
     fillPaperTexture(ctx, outW, outH, '#f0ece1', 6);
 
-    // 頂部貫穿式富士墨綠票頭
     ctx.fillStyle = '#0b5d44';
     ctx.fillRect(0, 0, outW, headH);
 
@@ -2489,22 +3779,20 @@
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'left';
     drawSpacedText(ctx, 'BOARDING PASS  /  35MM', pad, headH * 0.52, headSize * 0.14, splitX - pad * 2);
-
-    ctx.textAlign = 'left';
     drawSpacedText(ctx, `STUB  NO.${String(state.frameCount).padStart(3, '0')}`, splitX + pad * 0.85, headH * 0.52, headSize * 0.10, outW - splitX - pad * 1.5);
 
-    // 左側主票區：內嵌完整相片與底緣細字
     const photoX = pad;
     const photoY = headH + pad * 0.85;
     const photoW = splitX - pad * 1.9;
     const photoH = outH - headH - pad * 2.45;
-    drawCoverRect(ctx, photoCanvas, photoX, photoY, photoW, photoH, 0.5, 0.5, 1);
+    // 支援直拍或橫拍拖曳微調焦點，並於最終顯示框內壓印日期章
+    drawCoverRect(ctx, photoCanvas, photoX, photoY, photoW, photoH, state.mainFx, state.mainFy, 1);
+    maybeStampInRect(ctx, photoX, photoY, photoW, photoH);
 
     ctx.strokeStyle = 'rgba(25, 24, 21, 0.14)';
     ctx.lineWidth = Math.max(1, outH * 0.0022);
     ctx.strokeRect(photoX, photoY, photoW, photoH);
 
-    // 相片下方細小捲標與日期
     const capSize = Math.max(9, Math.round(outH * 0.025));
     const capY = photoY + photoH + pad * 0.8;
     ctx.font = makeFontStr(500, capSize, true);
@@ -2515,7 +3803,6 @@
     ctx.textAlign = 'right';
     drawSpacedText(ctx, formatPaperDate(state.dateText), photoX + photoW, capY, capSize * 0.10, photoW * 0.38);
 
-    // 垂直虛線撕口與上下半圓切口
     const notchR = Math.round(outH * 0.042);
     ctx.save();
     ctx.strokeStyle = 'rgba(35, 33, 29, 0.26)';
@@ -2535,7 +3822,6 @@
     ctx.arc(splitX, outH, notchR, Math.PI, Math.PI * 2);
     ctx.fill();
 
-    // 右側登機證副聯資訊區
     const fromTxt = (state.ticketFrom.trim() || 'TPE').toUpperCase();
     const toTxt = (state.ticketTo.trim() || 'KIX').toUpperCase();
     const noTxt = (state.ticketNo.trim() || 'CI 156').toUpperCase();
@@ -2552,12 +3838,10 @@
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
 
-    // FROM -> TO
     ctx.fillStyle = '#1d1e1c';
     ctx.font = makeFontStr(fMeta.weightTitle, codeSize, false);
     drawSpacedText(ctx, `${fromTxt} → ${toTxt}`, stubX, headH + outH * 0.145, codeSize * fMeta.trackTitle * 0.7, stubW);
 
-    // 細分隔線
     const sepY = headH + outH * 0.245;
     ctx.strokeStyle = 'rgba(35, 33, 29, 0.14)';
     ctx.lineWidth = Math.max(1, outH * 0.002);
@@ -2566,11 +3850,9 @@
     ctx.lineTo(stubX + stubW, sepY);
     ctx.stroke();
 
-    // 兩列資訊欄位
     const r1Y = sepY + outH * 0.075;
     const r2Y = sepY + outH * 0.225;
 
-    // Row 1: TRANSIT & DATE
     ctx.fillStyle = '#858075';
     ctx.font = makeFontStr(500, lblSize, true);
     drawSpacedText(ctx, 'TRANSIT', stubX, r1Y, lblSize * 0.12);
@@ -2581,7 +3863,6 @@
     drawSpacedText(ctx, noTxt, stubX, r1Y + valSize * 1.15, valSize * 0.06, stubW * 0.48);
     drawSpacedText(ctx, dateStr, stubX + stubW * 0.52, r1Y + valSize * 1.15, valSize * 0.04, stubW * 0.48);
 
-    // Row 2: NOTE / FILM
     ctx.fillStyle = '#858075';
     ctx.font = makeFontStr(500, lblSize, true);
     drawSpacedText(ctx, 'SEAT / NOTE', stubX, r2Y, lblSize * 0.12);
@@ -2590,12 +3871,14 @@
     ctx.font = makeFontStr(fMeta.weightSub, valSize, false);
     drawSpacedText(ctx, noteTxt, stubX, r2Y + valSize * 1.15, valSize * 0.08, stubW);
 
-    // 副聯底部極簡條碼
     const bcH = Math.round(outH * 0.16);
     const bcY = outH - pad * 0.9 - bcH;
     drawMinimalBarcode(ctx, `${fromTxt}${toTxt}${noTxt}${dateStr}`, stubX, bcY, stubW, bcH);
 
-    return out;
+    return {
+      canvas: out,
+      meta: { canvasW: outW, canvasH: outH, photoRect: { x: photoX, y: photoY, w: photoW, h: photoH }, collageRects: [] }
+    };
   }
 
   function drawMinimalBarcode(ctx, seedStr, x, y, w, h) {
@@ -2622,23 +3905,49 @@
   }
 
   // =========================================================
-  // 高解析度沖印輸出
+  // 高解析度沖印輸出 ＋ 手機原生分享選單
   // =========================================================
+  function triggerBlobDownload(blob, fileName) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
   function exportHighRes() {
-    if (!state.sourceImage) return;
+    if (!state.slots[0]) return;
+    haptic([12, 24, 18]);
     elExportBtn.disabled = true;
     showToast('暗房沖印中…');
 
     setTimeout(() => {
       try {
         const isCollage = state.frame === 'collage';
-        const hiMain = createResizedCanvas(state.sourceImage, isCollage ? 1500 : 2400);
-        const hiExtras = isCollage
-          ? state.extraImages.map((item) => createResizedCanvas(item.source, 1400))
-          : [];
-        const resultCanvas = renderComposite(hiMain, hiExtras, false, true);
+        const effCrop = isCollage ? 'orig' : state.crop;
+        const hiMainBase = createResizedCanvas(state.slots[0].source, isCollage ? 1500 : 2400);
+        const hiGradedMain = gradeSingleCanvas(hiMainBase, effCrop, state.mainFx, state.mainFy, true);
 
-        resultCanvas.toBlob((blob) => {
+        const hiGradedSlots = [hiGradedMain, null, null, null];
+        if (isCollage) {
+          for (let i = 1; i < 4; i++) {
+            const sl = state.slots[i];
+            if (sl && !sl.isClone) {
+              const b = createResizedCanvas(sl.source, 1300);
+              hiGradedSlots[i] = gradeSingleCanvas(b, 'orig', 0.5, 0.5, false);
+            }
+          }
+        }
+
+        const prevDraft = state.isDraft;
+        state.isDraft = false;
+        const result = composeWithFrame(hiGradedMain, hiGradedSlots, true);
+        state.isDraft = prevDraft;
+
+        result.canvas.toBlob((blob) => {
           elExportBtn.disabled = false;
           if (!blob) {
             showToast('匯出失敗，請再試一次');
@@ -2648,19 +3957,31 @@
           const stampClean = formatPaperDate(state.dateText).replace(/\./g, '');
           const fileName = `Darkroom_${film.id}_${state.frame}_${stampClean}.jpg`;
 
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = fileName;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 4000);
-
           state.frameCount = state.frameCount > 1 ? state.frameCount - 1 : 27;
           localStorage.setItem('kd_frame_counter', String(state.frameCount));
           elFrameCounter.textContent = String(state.frameCount).padStart(2, '0');
-          showToast('沖印完成，已下載至相簿／下載資料夾');
+
+          pendingExport = { blob, fileName };
+
+          // 若手機瀏覽器支援原生檔案分享（iOS / Android），展開二選一抽屜方便直接存相簿或傳送
+          let canNativeShare = false;
+          try {
+            const testFile = new File([blob], fileName, { type: 'image/jpeg' });
+            canNativeShare = !!(navigator.share && (!navigator.canShare || navigator.canShare({ files: [testFile] })));
+          } catch (_) {
+            canNativeShare = false;
+          }
+
+          if (canNativeShare) {
+            const kb = Math.round(blob.size / 1024);
+            elExportMetaTitle.textContent = `${result.canvas.width}×${result.canvas.height} · ${kb} KB`;
+            elNativeShareBtn.classList.remove('hidden');
+            elExportSheet.classList.remove('hidden');
+            elExportSheet.setAttribute('aria-hidden', 'false');
+          } else {
+            triggerBlobDownload(blob, fileName);
+            showToast('沖印完成，已下載至相簿／下載資料夾');
+          }
         }, 'image/jpeg', 0.92);
       } catch (err) {
         console.error(err);

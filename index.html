@@ -33,6 +33,11 @@
         </label>
         <input id="fileInput" type="file" accept="image/*" hidden />
         <input id="collageFilesInput" type="file" accept="image/*" multiple hidden />
+        <input id="singleSlotInput" type="file" accept="image/*" hidden />
+
+        <button id="presetSheetBtn" class="hw-btn" type="button" title="常用配方與震動設定">
+          <span>配方</span>
+        </button>
 
         <button id="tipsToggleBtn" class="hw-btn flash-btn" type="button" aria-expanded="false" title="開啟底片盒拍攝小抄">
           <span class="flash-lamp" aria-hidden="true"></span>
@@ -48,7 +53,7 @@
     <!-- 富士綠機身飾條 -->
     <div class="fuji-stripe" aria-hidden="true">
       <span class="stripe-brand">SIMPLE DARKROOM 400</span>
-      <span class="stripe-spec">DAILY · LOCAL · ARTIST</span>
+      <span class="stripe-spec">NIGHT · FOCUS · OFFLINE</span>
     </div>
 
     <!-- 中央取景／相紙台 -->
@@ -60,36 +65,54 @@
         <div class="vf-bracket br"></div>
         <div class="vf-cross">+</div>
         <p class="vf-title">裝入相片開始沖印</p>
-        <p class="vf-desc">純本機離線運算・日常底片、地區感性與攝影師風格・長按看原圖</p>
+        <p class="vf-desc">純本機離線運算・夜景救援、光學對焦與可調焦點相紙</p>
         <span class="vf-cta">點此選擇相片</span>
       </div>
 
       <div id="canvasWrap" class="canvas-wrap hidden">
-        <canvas id="previewCanvas"></canvas>
+        <div class="canvas-stage-inner" id="canvasStageInner">
+          <canvas id="previewCanvas"></canvas>
+          <!-- 光學對焦輔助框（僅預覽疊加，絕不印進成品） -->
+          <div id="focusReticle" class="focus-reticle hidden" aria-hidden="true">
+            <span class="fr-corner tl"></span>
+            <span class="fr-corner tr"></span>
+            <span class="fr-corner bl"></span>
+            <span class="fr-corner br"></span>
+            <span class="fr-dot"></span>
+          </div>
+          <div id="tiltGuide" class="tilt-guide hidden" aria-hidden="true"></div>
+        </div>
+
         <div id="compareBadge" class="compare-badge hidden">ORIGINAL</div>
-        <div id="compareHint" class="compare-hint">長按對照原圖</div>
+        <div class="stage-tools">
+          <button id="recenterCropBtn" class="stage-pill hidden" type="button" title="裁切焦點歸中">置中</button>
+          <button id="holdCompareBtn" class="stage-pill" type="button" title="按住對照原圖">按住看原圖</button>
+        </div>
+        <div id="stageHint" class="compare-hint">拖曳可微調裁切位置</div>
       </div>
     </main>
 
-    <!-- 底部機身操作區 -->
+    <!-- 底部機身操作區（四分頁：底片捲 / 暗房 / 對焦 / 相紙） -->
     <section class="control-deck">
-      <nav class="mode-tabs" role="tablist">
+      <nav class="mode-tabs four-cols" role="tablist">
         <button class="mode-tab active" data-panel="film" role="tab" aria-selected="true">底片捲</button>
-        <button class="mode-tab" data-panel="adjust" role="tab" aria-selected="false">暗房微調</button>
-        <button class="mode-tab" data-panel="frame" role="tab" aria-selected="false">相紙與字體</button>
+        <button class="mode-tab" data-panel="adjust" role="tab" aria-selected="false">暗房</button>
+        <button class="mode-tab" data-panel="focus" role="tab" aria-selected="false">對焦</button>
+        <button class="mode-tab" data-panel="frame" role="tab" aria-selected="false">相紙</button>
       </nav>
 
-      <!-- 面板 1：底片捲（日常 7 + 地區感性 5 + 攝影師 5 = 17 捲） -->
+      <!-- 面板 1：底片捲（日常 6 + 地區感性 5 + 夜景強化 5 + 攝影師 5 = 21 捲） -->
       <div id="panel-film" class="deck-panel active">
         <div class="film-toolbar">
           <div class="cat-pills" role="group" aria-label="濾鏡分類">
             <button class="cat-pill active" data-cat="all" type="button">全部</button>
             <button class="cat-pill" data-cat="daily" type="button">日常</button>
-            <button class="cat-pill" data-cat="regional" type="button">地區感性</button>
+            <button class="cat-pill" data-cat="night" type="button">夜景</button>
+            <button class="cat-pill" data-cat="regional" type="button">地區</button>
             <button class="cat-pill" data-cat="artist" type="button">攝影師</button>
           </div>
           <button id="autoBtn" class="pill-btn" type="button">
-            <span class="dot"></span>自動校正
+            <span class="dot"></span>自動
           </button>
         </div>
 
@@ -106,68 +129,168 @@
         </div>
       </div>
 
-      <!-- 面板 2：暗房微調 -->
+      <!-- 面板 2：暗房微調（基礎調色 + 夜景手機救援子分頁） -->
       <div id="panel-adjust" class="deck-panel">
         <div class="panel-header-row">
-          <div class="crop-group" role="group" aria-label="裁切比例">
-            <button class="chip-btn active" data-crop="orig" type="button">原圖</button>
-            <button class="chip-btn" data-crop="3:2" type="button">3:2</button>
-            <button class="chip-btn" data-crop="4:5" type="button">4:5</button>
-            <button class="chip-btn" data-crop="1:1" type="button">1:1</button>
+          <div class="subtab-group" role="tablist" aria-label="暗房分組">
+            <button class="adj-subtab active" data-adjsub="basic" type="button">光影與色彩</button>
+            <button class="adj-subtab" data-adjsub="night" type="button">夜景救援</button>
+            <button class="adj-subtab" data-adjsub="geo" type="button">裁切水平</button>
           </div>
-          <button id="resetAdjustBtn" class="text-btn" type="button">重設參數</button>
+          <button id="resetAdjustBtn" class="text-btn" type="button">重設</button>
         </div>
 
-        <div class="sliders-scroll">
-          <div class="slider-row">
-            <label for="slExposure">曝光</label>
-            <input id="slExposure" type="range" min="-100" max="100" value="0" />
-            <span id="valExposure" class="mono-val">0</span>
+        <!-- 暗房子頁 A：光影與色彩（補上飽和度與暗角強弱） -->
+        <div id="adjsub-basic" class="adj-subpanel active">
+          <div class="sliders-scroll">
+            <div class="slider-row">
+              <label for="slExposure">曝光</label>
+              <input id="slExposure" type="range" min="-100" max="100" value="0" />
+              <span id="valExposure" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slHighlights">高光拉回</label>
+              <input id="slHighlights" type="range" min="-100" max="100" value="0" />
+              <span id="valHighlights" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slShadows">陰影提亮</label>
+              <input id="slShadows" type="range" min="-100" max="100" value="0" />
+              <span id="valShadows" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slTemp">色溫</label>
+              <input id="slTemp" type="range" min="-100" max="100" value="0" />
+              <span id="valTemp" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slTint">色調</label>
+              <input id="slTint" type="range" min="-100" max="100" value="0" />
+              <span id="valTint" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slSaturation">飽和度</label>
+              <input id="slSaturation" type="range" min="-100" max="100" value="0" />
+              <span id="valSaturation" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slClarity">去霧對比</label>
+              <input id="slClarity" type="range" min="-50" max="100" value="0" />
+              <span id="valClarity" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slVignette">暗角強弱</label>
+              <input id="slVignette" type="range" min="-50" max="100" value="0" />
+              <span id="valVignette" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slGrain">底片顆粒</label>
+              <input id="slGrain" type="range" min="0" max="100" value="22" />
+              <span id="valGrain" class="mono-val">22</span>
+            </div>
+            <div class="slider-row">
+              <label for="slMist">黑柔焦</label>
+              <input id="slMist" type="range" min="0" max="100" value="0" />
+              <span id="valMist" class="mono-val">0</span>
+            </div>
           </div>
-          <div class="slider-row">
-            <label for="slHighlights">高光拉回</label>
-            <input id="slHighlights" type="range" min="-100" max="100" value="0" />
-            <span id="valHighlights" class="mono-val">0</span>
+        </div>
+
+        <!-- 暗房子頁 B：夜景手機相機專屬救援引擎 -->
+        <div id="adjsub-night" class="adj-subpanel">
+          <div class="night-quick-row">
+            <button id="nightRescueBtn" class="pill-btn" type="button">
+              <span class="dot"></span>夜景一鍵救片（智慧偵測暗部／死白燈光）
+            </button>
           </div>
-          <div class="slider-row">
-            <label for="slShadows">陰影提亮</label>
-            <input id="slShadows" type="range" min="-100" max="100" value="0" />
-            <span id="valShadows" class="mono-val">0</span>
+          <div class="sliders-scroll compact-scroll">
+            <div class="slider-row">
+              <label for="slNightLift">夜景提暗</label>
+              <input id="slNightLift" type="range" min="0" max="100" value="0" />
+              <span id="valNightLift" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slHighlightRoll">高光柔抑</label>
+              <input id="slHighlightRoll" type="range" min="0" max="100" value="0" />
+              <span id="valHighlightRoll" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slChromaDenoise">暗部降噪</label>
+              <input id="slChromaDenoise" type="range" min="0" max="100" value="0" />
+              <span id="valChromaDenoise" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slSodiumFix">去黃綠燈</label>
+              <input id="slSodiumFix" type="range" min="0" max="100" value="0" />
+              <span id="valSodiumFix" class="mono-val">0</span>
+            </div>
           </div>
-          <div class="slider-row">
-            <label for="slTemp">色溫</label>
-            <input id="slTemp" type="range" min="-100" max="100" value="0" />
-            <span id="valTemp" class="mono-val">0</span>
+        </div>
+
+        <!-- 暗房子頁 C：裁切比例與水平校正 -->
+        <div id="adjsub-geo" class="adj-subpanel">
+          <div class="geo-row">
+            <span class="extra-label">比例裁切</span>
+            <div class="crop-group" role="group" aria-label="裁切比例">
+              <button class="chip-btn active" data-crop="orig" type="button">原圖</button>
+              <button class="chip-btn" data-crop="3:2" type="button">3:2</button>
+              <button class="chip-btn" data-crop="4:5" type="button">4:5</button>
+              <button class="chip-btn" data-crop="1:1" type="button">1:1</button>
+            </div>
           </div>
-          <div class="slider-row">
-            <label for="slTint">色調</label>
-            <input id="slTint" type="range" min="-100" max="100" value="0" />
-            <span id="valTint" class="mono-val">0</span>
-          </div>
-          <div class="slider-row">
-            <label for="slClarity">去霧對比</label>
-            <input id="slClarity" type="range" min="-50" max="100" value="0" />
-            <span id="valClarity" class="mono-val">0</span>
-          </div>
-          <div class="slider-row">
-            <label for="slGrain">底片顆粒</label>
-            <input id="slGrain" type="range" min="0" max="100" value="22" />
-            <span id="valGrain" class="mono-val">22</span>
-          </div>
-          <div class="slider-row">
-            <label for="slMist">黑柔焦</label>
-            <input id="slMist" type="range" min="0" max="100" value="0" />
-            <span id="valMist" class="mono-val">0</span>
-          </div>
-          <div class="slider-row">
+          <div class="slider-row geo-slider">
             <label for="slStraighten">水平校正</label>
             <input id="slStraighten" type="range" min="-50" max="50" value="0" />
             <span id="valStraighten" class="mono-val">0.0°</span>
           </div>
+          <p class="geo-note">裁切後可直接在上方照片拖曳微調構圖位置，按「置中」即可復位。</p>
         </div>
       </div>
 
-      <!-- 面板 3：相紙與字體（相紙列永久釘選在最上方） -->
+      <!-- 面板 3：光學對焦系統（點圖鎖焦＋景深／移軸／人像光學） -->
+      <div id="panel-focus" class="deck-panel">
+        <div class="focus-mode-row" role="group" aria-label="對焦模式">
+          <button class="focus-opt active" data-fmode="off" type="button">全圖清晰</button>
+          <button class="focus-opt" data-fmode="radial" type="button">單點景深</button>
+          <button class="focus-opt" data-fmode="tilt" type="button">移軸微縮</button>
+          <button class="focus-opt" data-fmode="portrait" type="button">人像光學</button>
+        </div>
+
+        <div id="focusOffHint" class="empty-subhint">
+          選擇右側任一對焦模式後，直接點擊或拖曳照片即可鎖定焦點並模擬大光圈景深。
+        </div>
+
+        <div id="focusControlsArea" class="hidden">
+          <div class="focus-readout-row">
+            <span id="focusCoordReadout" class="focus-coord">AF LOCK · X 50% / Y 50%</span>
+            <button id="focusCenterBtn" class="text-btn" type="button">焦點歸中</button>
+          </div>
+          <div class="sliders-scroll compact-scroll">
+            <div class="slider-row">
+              <label for="slFocusAperture">光圈虛化</label>
+              <input id="slFocusAperture" type="range" min="0" max="100" value="48" />
+              <span id="valFocusAperture" class="mono-val">f/2.0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slFocusSize">清晰範圍</label>
+              <input id="slFocusSize" type="range" min="15" max="80" value="36" />
+              <span id="valFocusSize" class="mono-val">36%</span>
+            </div>
+            <div class="slider-row">
+              <label for="slFocusCrisp">焦點銳化</label>
+              <input id="slFocusCrisp" type="range" min="0" max="60" value="18" />
+              <span id="valFocusCrisp" class="mono-val">+18</span>
+            </div>
+            <div id="focusAngleRow" class="slider-row hidden">
+              <label for="slFocusAngle">移軸角度</label>
+              <input id="slFocusAngle" type="range" min="-45" max="45" value="0" />
+              <span id="valFocusAngle" class="mono-val">0°</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 面板 4：相紙與字體（相紙列永久釘選） -->
       <div id="panel-frame" class="deck-panel">
         <div class="frame-pinned-bar">
           <div class="frame-style-scroll" id="frameStyleScroll" role="group" aria-label="相紙版型">
@@ -203,7 +326,6 @@
                 <button class="font-opt" data-font="condensed" type="button">窄版印刷</button>
               </div>
 
-              <!-- 沖印相紙選項 -->
               <div id="optPaperRow" class="style-extra-row hidden">
                 <label class="toggle-line">
                   <input id="paperMetaToggle" type="checkbox" checked />
@@ -211,7 +333,6 @@
                 </label>
               </div>
 
-              <!-- 黑膠唱片側標選項（無假陰影） -->
               <div id="optAlbumRow" class="style-extra-row hidden">
                 <span class="extra-label">日盤側標</span>
                 <div class="seg-mini" role="group" aria-label="側標色系">
@@ -221,7 +342,6 @@
                 </div>
               </div>
 
-              <!-- 歌詞明信片排向 -->
               <div id="optLyricRow" class="style-extra-row hidden">
                 <span class="extra-label">詩頁排版</span>
                 <div class="seg-mini" role="group" aria-label="明信片排向">
@@ -230,24 +350,27 @@
                 </div>
               </div>
 
-              <!-- 拼貼印樣選項（版式＋多圖選片） -->
+              <!-- 拼貼印樣：格數 + 單格抽換 / 互換位置 -->
               <div id="optCollageRow" class="style-extra-col hidden">
                 <div class="style-extra-row compact-top">
-                  <span class="extra-label">拼貼格數</span>
+                  <span class="extra-label">格數</span>
                   <div class="seg-mini" role="group" aria-label="拼貼版型">
                     <button class="seg-btn active" data-collage="2up" type="button">雙格</button>
                     <button class="seg-btn" data-collage="3strip" type="button">三格電影</button>
                     <button class="seg-btn" data-collage="4grid" type="button">四格印樣</button>
                   </div>
+                  <button id="addCollageBtn" class="mini-hw-btn" type="button">批次選圖</button>
                 </div>
-                <div class="collage-pick-row">
-                  <button id="addCollageBtn" class="mini-hw-btn" type="button">+ 加選拼貼照</button>
-                  <span id="collageCountLabel" class="collage-status">目前 1 張（未補圖會自動帶細節裁切）</span>
-                  <button id="clearCollageBtn" class="text-btn hidden" type="button">清副圖</button>
+
+                <div class="slot-manager-row">
+                  <div id="collageSlotBtns" class="slot-pills" role="group" aria-label="選擇格位"></div>
+                  <div class="slot-actions">
+                    <button id="replaceSlotBtn" class="mini-sub-btn" type="button">換此格</button>
+                    <button id="swapSlotBtn" class="mini-sub-btn" type="button">與下格換位</button>
+                  </div>
                 </div>
               </div>
 
-              <!-- 登機證方向選項（新增橫式登機證） -->
               <div id="optTicketRow" class="style-extra-row hidden">
                 <span class="extra-label">票根方向</span>
                 <div class="seg-mini" role="group" aria-label="機票票根方向">
@@ -266,7 +389,6 @@
           <div id="subpanel-text" class="subpanel">
             <div id="textDisabledHint" class="empty-subhint">「純圖無框」與「35mm 黑邊」不需手動輸入文字，可直接切換日期章。</div>
 
-            <!-- 沖印相紙文字 -->
             <div id="fieldsPaper" class="fields-group hidden">
               <div class="input-inline">
                 <label for="paperNoteInput">備註</label>
@@ -275,7 +397,6 @@
               </div>
             </div>
 
-            <!-- 黑膠唱片封套文字 -->
             <div id="fieldsAlbum" class="fields-group hidden">
               <div class="input-inline">
                 <label for="albumTitleInput">曲名</label>
@@ -289,7 +410,6 @@
               </div>
             </div>
 
-            <!-- 歌詞明信片文字 -->
             <div id="fieldsLyric" class="fields-group hidden">
               <div class="input-inline">
                 <label for="lyricBodyInput">歌詞</label>
@@ -308,7 +428,6 @@
               </div>
             </div>
 
-            <!-- 拼貼印樣文字 -->
             <div id="fieldsCollage" class="fields-group hidden">
               <div class="input-inline">
                 <label for="collageTitleInput">註記</label>
@@ -321,10 +440,10 @@
                   <button class="seg-btn active" data-cbg="cream" type="button">暖白棉紙</button>
                   <button class="seg-btn" data-cbg="dark" type="button">暗房炭黑</button>
                 </div>
+                <button id="clearCollageBtn" class="text-btn hidden" type="button">清副圖</button>
               </div>
             </div>
 
-            <!-- 登機證票根文字 -->
             <div id="fieldsTicket" class="fields-group hidden">
               <div class="ticket-pair">
                 <div class="input-inline compact">
@@ -354,7 +473,7 @@
             <div class="date-row-wrap">
               <label class="toggle-line">
                 <input id="dateStampToggle" type="checkbox" checked />
-                <span>開啟 90s 石英日期章（暗橘微光）</span>
+                <span>開啟 90s 石英日期章（自動對齊最終顯示框）</span>
               </label>
               <div class="input-inline">
                 <label for="dateStampInput">日期</label>
@@ -367,6 +486,47 @@
       </div>
     </section>
   </div>
+
+  <!-- 常用配方與機身設定抽屜 -->
+  <aside id="presetSheet" class="tips-sheet hidden" aria-hidden="true">
+    <div class="tips-backdrop" id="presetBackdrop"></div>
+    <div class="tips-card dark-sheet">
+      <div class="tips-head">
+        <div>
+          <span class="tips-kicker light-kicker">CUSTOM RECIPES / 我的常用配方</span>
+          <h2>本機個人配方（自動記憶上次設定）</h2>
+        </div>
+        <button id="presetCloseBtn" class="hw-btn small" type="button">收起</button>
+      </div>
+
+      <div id="presetList" class="preset-list"></div>
+
+      <div class="preset-footer">
+        <label class="toggle-line">
+          <input id="hapticsToggle" type="checkbox" checked />
+          <span>過片撥輪、對焦鎖定與快門觸覺震動</span>
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 出片選擇抽屜（原生分享存相簿 / 直接下載） -->
+  <aside id="exportSheet" class="tips-sheet hidden" aria-hidden="true">
+    <div class="tips-backdrop" id="exportBackdrop"></div>
+    <div class="tips-card dark-sheet compact-sheet">
+      <div class="tips-head">
+        <div>
+          <span class="tips-kicker light-kicker">DARKROOM PRINT / 沖印完成</span>
+          <h2 id="exportMetaTitle">高解析度底片已備妥</h2>
+        </div>
+        <button id="exportCloseBtn" class="hw-btn small" type="button">關閉</button>
+      </div>
+      <div class="export-actions-grid">
+        <button id="nativeShareBtn" class="export-big-btn primary hidden" type="button">原生分享 / 存至相簿</button>
+        <button id="directDownloadBtn" class="export-big-btn" type="button">直接下載 JPG 檔案</button>
+      </div>
+    </div>
+  </aside>
 
   <!-- 底片盒背面拍攝小抄 -->
   <aside id="tipsSheet" class="tips-sheet hidden" aria-hidden="true">
