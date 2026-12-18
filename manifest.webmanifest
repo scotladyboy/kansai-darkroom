@@ -1,7 +1,7 @@
 {
   "name": "旅拍輕暗房｜QuickSnap Darkroom",
   "short_name": "輕暗房",
-  "description": "離線口袋底片暗房：富士即可拍手感介面、七捲流行底片色調、真實石英日期章與現場拍攝小抄。",
+  "description": "離線口袋底片暗房：富士即可拍手感介面、日常底片與攝影師藝術調、唱片／歌詞／登機證極簡相紙與拍攝小抄。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

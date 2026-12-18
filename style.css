@@ -13,7 +13,7 @@
   --paper-cream: #ece8dc;
   --paper-ink: #1e201f;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --sans: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
 
 * {
@@ -32,7 +32,6 @@ html, body {
   user-select: none;
 }
 
-/* 極細霧面塑膠咬花質感（純本地 SVG，無外部網路） */
 body::before {
   content: "";
   position: fixed;
@@ -218,7 +217,7 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 10px 12px;
   background: #101211;
   overflow: hidden;
 }
@@ -344,7 +343,7 @@ body::before {
 }
 
 .mode-tab {
-  height: 36px;
+  height: 35px;
   border: none;
   background: transparent;
   color: var(--ink-muted);
@@ -373,28 +372,51 @@ body::before {
 
 .deck-panel {
   display: none;
-  padding: 10px 12px 12px;
+  padding: 9px 12px 11px;
 }
 
 .deck-panel.active {
   display: block;
 }
 
-/* 面板 1：濾鏡撥輪 */
-.quick-bar {
+/* 面板 1：濾鏡分類 + 撥輪 */
+.film-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.cat-pills {
+  display: flex;
+  gap: 4px;
+}
+
+.cat-pill {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 3px;
+  border: 1px solid #323734;
+  background: #171a18;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cat-pill.active {
+  background: var(--fuji-green);
+  border-color: #1f8666;
+  color: #f4f1e8;
 }
 
 .pill-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 10px;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
   border-radius: 3px;
   border: 1px solid var(--plastic-border);
   background: #181b19;
@@ -424,15 +446,18 @@ body::before {
 }
 
 .inline-slider {
-  flex: 1;
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: 11px;
   color: var(--ink-muted);
 }
 
-/* 即可拍齒紋過片撥輪外殼 */
+.intensity-row {
+  margin-bottom: 8px;
+}
+
+/* 即可拍齒紋過片撥輪 */
 .winder-housing {
   background: #141615;
   border: 1px solid #303532;
@@ -442,7 +467,7 @@ body::before {
 }
 
 .winder-teeth {
-  height: 6px;
+  height: 5px;
   margin: 0 8px;
   background: repeating-linear-gradient(
     90deg,
@@ -473,8 +498,8 @@ body::before {
 .film-chip {
   flex: 0 0 auto;
   scroll-snap-align: center;
-  width: 116px;
-  padding: 8px 9px;
+  width: 122px;
+  padding: 7px 9px;
   background: #232725;
   border: 1px solid #353b38;
   border-radius: 4px;
@@ -504,12 +529,34 @@ body::before {
   box-shadow: 0 0 0 1px rgba(230, 226, 213, 0.25);
 }
 
+.fc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-left: 4px;
+}
+
 .film-chip .fc-code {
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  padding-left: 4px;
+}
+
+.fc-tag {
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink-muted);
+}
+
+.fc-tag.art {
+  background: rgba(217, 83, 47, 0.2);
+  color: #f0a489;
 }
 
 .film-chip .fc-name {
@@ -562,7 +609,7 @@ body::before {
 }
 
 .sliders-scroll {
-  max-height: 152px;
+  max-height: 156px;
   overflow-y: auto;
   padding-right: 4px;
   display: flex;
@@ -609,23 +656,40 @@ input[type="range"]::-webkit-slider-thumb {
   cursor: pointer;
 }
 
-/* 面板 3：相紙與日期 */
-.frame-style-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-  margin-bottom: 10px;
+/* 面板 3：相紙與字體 */
+.frame-scroll-area {
+  max-height: 186px;
+  overflow-y: auto;
+  padding-right: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.frame-style-scroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.frame-style-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .frame-opt {
-  height: 32px;
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 11px;
   background: #171918;
   border: 1px solid var(--plastic-border);
   border-radius: 4px;
   color: var(--ink-muted);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .frame-opt.active {
@@ -634,10 +698,60 @@ input[type="range"]::-webkit-slider-thumb {
   color: var(--ink-main);
 }
 
+.sub-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed #323734;
+}
+
+.sub-label {
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.font-opt {
+  height: 28px;
+  background: #161918;
+  border: 1px solid #323734;
+  border-radius: 3px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.font-opt[data-font="mincho"] {
+  font-family: "Hiragino Mincho ProN", "Noto Serif TC", "Songti TC", Georgia, serif;
+}
+
+.font-opt[data-font="mono"] {
+  font-family: var(--mono);
+  font-size: 10.5px;
+}
+
+.font-opt[data-font="condensed"] {
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.font-opt.active {
+  background: var(--fuji-green);
+  border-color: #1f8666;
+  color: #f4f1e8;
+}
+
 .stamp-controls {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .toggle-line {
@@ -657,35 +771,39 @@ input[type="range"]::-webkit-slider-thumb {
 
 .input-inline {
   display: grid;
-  grid-template-columns: 42px 1fr;
+  grid-template-columns: 38px 1fr;
   align-items: center;
   gap: 8px;
   font-size: 11px;
   color: var(--ink-muted);
 }
 
+.input-inline.compact {
+  grid-template-columns: 32px 1fr;
+  gap: 6px;
+}
+
 .input-inline input[type="text"] {
-  height: 30px;
-  padding: 0 9px;
+  height: 29px;
+  padding: 0 8px;
   background: #121413;
   border: 1px solid #353b38;
   border-radius: 3px;
   color: var(--ink-main);
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   outline: none;
+  min-width: 0;
 }
 
 .input-inline input[type="text"]:focus {
   border-color: var(--fuji-green);
 }
 
-.caption-block {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding-top: 6px;
-  border-top: 1px dashed #323734;
+.ticket-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }
 
 /* 底片盒背面拍攝小抄 */
