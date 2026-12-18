@@ -1591,8 +1591,8 @@
     elTicketNoteInput.value = state.ticketNote;
     elHapticsToggle.checked = !!state.haptics;
 
-    if (frameId !== 'none') ensureFontReady(state.fontStyle, false);
-    if (frameId === 'postcard') setHandPadOrientation(state.pcDir);
+    if (state.frame !== 'none') ensureFontReady(state.fontStyle, false);
+    if (state.frame === 'postcard') setHandPadOrientation(state.pcDir);
     syncFrameControlVisibility();
     renderCollageSlotButtons();
     updateStageHintAndRecenter();
@@ -2393,6 +2393,8 @@
     if (document.activeElement && document.activeElement.tagName === 'INPUT') {
       document.activeElement.blur();
     }
+    if (frameId !== 'none') ensureFontReady(state.fontStyle, false);
+    if (frameId === 'postcard') setHandPadOrientation(state.pcDir);
     syncFrameControlVisibility();
     renderCollageSlotButtons();
     updateStageHintAndRecenter();
