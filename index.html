@@ -1,3471 +1,407 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#14221b">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23182b22'/%3E%3Crect x='8' y='14' width='48' height='36' rx='6' fill='%230d1612' stroke='%232d8a5b' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%231f2924' stroke='%23e8b34a' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23d97a38'/%3E%3Crect x='43' y='19' width='8' height='5' rx='1.5' fill='%23d4cec0'/%3E%3C/svg%3E">
-<link rel="manifest" href='data:application/manifest+json,{"name":"旅拍輕暗房 Kansai Darkroom","short_name":"輕暗房","start_url":"./","display":"standalone","background_color":"#0e1411","theme_color":"#14221b"}'>
-<title>旅拍輕暗房｜Kansai Darkroom v2.0</title>
-<style>
-:root {
-  --bg: #0e1411;
-  --body-top: #182b22;
-  --body-mid: #13211a;
-  --body-dark: #0d1612;
-  --card: #18201c;
-  --card-2: #1f2924;
-  --line: #2d3b34;
-  --line-soft: rgba(255,255,255,0.08);
-  --text: #ece7dc;
-  --muted: #9aa89f;
-  --silver: #d4cec0;
-  --accent: #d97a38;
-  --accent-2: #e8b34a;
-  --fuji: #2d8a5b;
-  --danger: #d9574a;
-  --radius: 14px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-  --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body {
-  margin: 0; padding: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.45;
-  overscroll-behavior-y: contain;
-}
-button, input, select, textarea { font-family: inherit; color: inherit; }
-button { cursor: pointer; border: none; background: none; padding: 0; }
-
-.app-shell {
-  max-width: 500px;
-  margin: 0 auto;
-  min-height: 100dvh;
-  padding: 10px 12px calc(92px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* ===== QuickSnap Camera Top Bar ===== */
-.cam-header {
-  background: linear-gradient(180deg, var(--body-top) 0%, var(--body-mid) 100%);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 10px 12px;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.35);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.cam-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.brand-wrap {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-}
-.viewfinder {
-  width: 28px; height: 22px;
-  border-radius: 6px;
-  background: radial-gradient(circle at 38% 38%, #3c5448 0%, #0b120e 72%);
-  border: 2px solid #596960;
-  box-shadow: inset 0 0 6px rgba(0,0,0,0.9);
-  flex-shrink: 0;
-  position: relative;
-}
-.viewfinder::after {
-  content: "";
-  position: absolute;
-  top: 4px; left: 5px;
-  width: 6px; height: 4px;
-  border-radius: 2px;
-  background: rgba(255,255,255,0.35);
-}
-.brand-title {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.ver-pill {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  padding: 1px 5px;
-  border-radius: 99px;
-  background: rgba(45,138,91,0.25);
-  border: 1px solid rgba(45,138,91,0.55);
-  color: #8ee0b4;
-}
-.brand-sub {
-  font-size: 11px;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.cam-tools {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-.counter-box {
-  background: #0a0f0c;
-  border: 1px solid #3c4a42;
-  border-radius: 7px;
-  padding: 2px 7px;
-  text-align: center;
-  min-width: 44px;
-}
-.counter-lbl { font-size: 8px; color: var(--muted); letter-spacing: 0.8px; display: block; line-height: 1; }
-.counter-num { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-2); line-height: 1.25; }
-.mini-toggle {
-  height: 30px;
-  padding: 0 8px;
-  border-radius: 8px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid var(--line);
-  font-size: 11px;
-  color: var(--muted);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: all 0.15s ease;
-}
-.mini-toggle.is-on {
-  background: rgba(217,122,56,0.18);
-  border-color: rgba(217,122,56,0.65);
-  color: #ffd3a8;
-}
-
-/* Film Advance Wheel (過片撥輪) */
-.winder-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(0,0,0,0.25);
-  border: 1px solid var(--line-soft);
-  border-radius: 10px;
-  padding: 5px 8px;
-}
-.winder-label {
-  font-size: 10px;
-  color: var(--muted);
-  white-space: nowrap;
-  font-family: var(--font-mono);
-}
-.winder-wheel {
-  flex: 1;
-  height: 24px;
-  border-radius: 6px;
-  background: repeating-linear-gradient(
-    90deg,
-    #252d29 0px, #252d29 4px,
-    #121714 4px, #121714 7px,
-    #34403a 7px, #34403a 8px
-  );
-  border: 1px solid #3f4d46;
-  box-shadow: inset 0 2px 5px rgba(0,0,0,0.65);
-  position: relative;
-  overflow: hidden;
-  touch-action: pan-y;
-  cursor: ew-resize;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.winder-film-readout {
-  background: rgba(10,15,12,0.88);
-  padding: 1px 8px;
-  border-radius: 4px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--silver);
-  border: 1px solid rgba(255,255,255,0.12);
-  pointer-events: none;
-  max-width: 90%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.winder-step-btn {
-  width: 26px; height: 24px;
-  border-radius: 6px;
-  background: #232f29;
-  border: 1px solid var(--line);
-  color: var(--silver);
-  font-size: 12px;
-  display: flex; align-items: center; justify-content: center;
-}
-.winder-step-btn:active { transform: scale(0.94); background: #2f3e36; }
-
-/* ===== Preview Stage ===== */
-.stage-card {
-  background: #0b0f0d;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.stage-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.interact-pills {
-  display: inline-flex;
-  background: #141c18;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  padding: 2px;
-  gap: 2px;
-}
-.interact-pill {
-  padding: 4px 9px;
-  border-radius: 7px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  transition: all 0.15s ease;
-}
-.interact-pill.is-active {
-  background: #283a31;
-  color: #fff;
-}
-.interact-pill.is-focus.is-active {
-  background: rgba(217,122,56,0.28);
-  color: #ffd7b0;
-}
-.stage-actions {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-.btn-xs {
-  padding: 4px 8px;
-  border-radius: 7px;
-  background: #1b2420;
-  border: 1px solid var(--line);
-  font-size: 11px;
-  color: var(--silver);
-  white-space: nowrap;
-}
-.btn-xs:active { transform: scale(0.96); }
-.btn-xs.is-on {
-  background: rgba(45,138,91,0.25);
-  border-color: rgba(45,138,91,0.7);
-  color: #9ff0c3;
-}
-
-.canvas-viewport {
-  position: relative;
-  width: 100%;
-  min-height: 250px;
-  max-height: 60vh;
-  background: radial-gradient(circle at center, #141b18 0%, #090d0b 100%);
-  border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  touch-action: none;
-  user-select: none;
-}
-#previewCanvas {
-  max-width: 100%;
-  max-height: 58vh;
-  width: auto;
-  height: auto;
-  display: block;
-  border-radius: 4px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.55);
-}
-.empty-state {
-  text-align: center;
-  padding: 28px 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-.empty-title { font-size: 15px; font-weight: 700; color: var(--text); }
-.empty-desc { font-size: 12px; color: var(--muted); max-width: 280px; }
-.empty-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 4px; }
-.btn-primary {
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: linear-gradient(180deg, #2f9260 0%, #226f48 100%);
-  color: #fff;
-  font-weight: 700;
-  font-size: 13px;
-  box-shadow: 0 4px 12px rgba(34,111,72,0.35);
-}
-.btn-secondary {
-  padding: 8px 11px;
-  border-radius: 10px;
-  background: #1c2621;
-  border: 1px solid var(--line);
-  color: var(--silver);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-/* Viewfinder Overlays (Never printed to export) */
-.af-reticle {
-  position: absolute;
-  width: 58px; height: 58px;
-  margin-left: -29px; margin-top: -29px;
-  pointer-events: none;
-  opacity: 0;
-  transform: scale(1.25);
-  transition: opacity 0.25s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-  z-index: 6;
-}
-.af-reticle.is-visible { opacity: 1; transform: scale(1); }
-.af-reticle::before, .af-reticle::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 6px;
-}
-.af-reticle svg { width: 100%; height: 100%; display: block; }
-.af-readout {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  margin-top: 4px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: rgba(10,14,12,0.85);
-  border: 1px solid rgba(232,179,74,0.65);
-  color: var(--accent-2);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  white-space: nowrap;
-}
-
-.crop-grid-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.15s ease;
-  background-image:
-    linear-gradient(to right, transparent 33.2%, rgba(255,255,255,0.28) 33.3%, transparent 33.6%, transparent 66.5%, rgba(255,255,255,0.28) 66.6%, transparent 66.9%),
-    linear-gradient(to bottom, transparent 33.2%, rgba(255,255,255,0.28) 33.3%, transparent 33.6%, transparent 66.5%, rgba(255,255,255,0.28) 66.6%, transparent 66.9%);
-  z-index: 5;
-}
-.crop-grid-overlay.is-visible { opacity: 1; }
-
-.shutter-flash {
-  position: absolute;
-  inset: 0;
-  background: #fff;
-  opacity: 0;
-  pointer-events: none;
-  z-index: 10;
-}
-.shutter-flash.is-firing { animation: flashAnim 0.28s ease-out; }
-@keyframes flashAnim {
-  0% { opacity: 0.92; }
-  100% { opacity: 0; }
-}
-
-.status-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 11px;
-  color: var(--muted);
-  padding: 0 2px;
-}
-.status-badge {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: #a8c7b6;
-}
-
-/* Histogram Drawer */
-.hist-wrap {
-  display: none;
-  background: #101714;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 7px 9px;
-  gap: 8px;
-  align-items: center;
-}
-.hist-wrap.is-open { display: flex; }
-#histCanvas { width: 150px; height: 46px; background: #080c0a; border-radius: 6px; flex-shrink: 0; }
-.hist-info { font-size: 11px; color: var(--muted); flex: 1; line-height: 1.45; }
-.hist-info b { color: var(--text); }
-
-/* Collage Slot Bar */
-.collage-bar {
-  display: none;
-  flex-direction: column;
-  gap: 6px;
-  background: #131b17;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px;
-}
-.collage-bar.is-open { display: flex; }
-.collage-slots-row {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-}
-.slot-chip {
-  flex: 1;
-  min-width: 72px;
-  padding: 6px 8px;
-  border-radius: 8px;
-  background: #1c2621;
-  border: 1px solid var(--line);
-  text-align: center;
-  font-size: 11px;
-  color: var(--muted);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-.slot-chip.is-selected {
-  border-color: var(--accent);
-  background: rgba(217,122,56,0.16);
-  color: #fff;
-}
-.slot-chip.is-swap-src {
-  border-color: var(--accent-2);
-  background: rgba(232,179,74,0.22);
-  color: #fff;
-}
-.collage-actions-row {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-}
-
-/* ===== My Recipes Strip ===== */
-.panel-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 10px 11px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-.panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.panel-title {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--silver);
-  letter-spacing: 0.4px;
-}
-.recipes-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-.recipe-slot {
-  background: #131a16;
-  border: 1px dashed #34443c;
-  border-radius: 10px;
-  padding: 6px 5px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.recipe-slot.is-filled {
-  border-style: solid;
-  border-color: #3d5247;
-  background: #18231d;
-}
-.recipe-apply {
-  text-align: left;
-  width: 100%;
-  min-width: 0;
-}
-.recipe-name {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.recipe-meta {
-  font-size: 9px;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.recipe-btns {
-  display: flex;
-  gap: 4px;
-}
-.recipe-mini-btn {
-  flex: 1;
-  font-size: 10px;
-  padding: 2px 0;
-  border-radius: 5px;
-  background: rgba(255,255,255,0.06);
-  color: var(--silver);
-  text-align: center;
-}
-.recipe-mini-btn:active { background: rgba(255,255,255,0.14); }
-
-/* ===== Main Tab Bar ===== */
-.main-tabs {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
-  background: #121815;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 4px;
-}
-.main-tab {
-  padding: 7px 4px;
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  text-align: center;
-  transition: all 0.15s ease;
-}
-.main-tab.is-active {
-  background: linear-gradient(180deg, #273c31 0%, #1d2d25 100%);
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
-}
-.tab-pane { display: none; flex-direction: column; gap: 10px; }
-.tab-pane.is-active { display: flex; }
-
-/* ===== Filter Category Pills & Grid ===== */
-.cat-pills {
-  display: flex;
-  gap: 5px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-  scrollbar-width: none;
-}
-.cat-pills::-webkit-scrollbar { display: none; }
-.cat-pill {
-  padding: 5px 10px;
-  border-radius: 99px;
-  background: #141c18;
-  border: 1px solid var(--line);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.cat-pill.is-active {
-  background: rgba(45,138,91,0.24);
-  border-color: var(--fuji);
-  color: #d6ffea;
-}
-.cat-pill.is-night.is-active {
-  background: rgba(217,122,56,0.24);
-  border-color: var(--accent);
-  color: #ffe0bf;
-}
-.filter-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 7px;
-}
-.filter-card {
-  background: #131a16;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px 9px;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  transition: all 0.15s ease;
-}
-.filter-card.is-active {
-  border-color: var(--accent);
-  background: linear-gradient(160deg, rgba(217,122,56,0.18), rgba(20,28,24,0.95));
-  box-shadow: 0 0 0 1px rgba(217,122,56,0.35);
-}
-.filter-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-.filter-name { font-size: 12px; font-weight: 700; color: var(--text); }
-.filter-swatch {
-  width: 20px; height: 10px;
-  border-radius: 99px;
-  border: 1px solid rgba(255,255,255,0.2);
-  flex-shrink: 0;
-}
-.filter-tag { font-size: 10px; color: var(--muted); line-height: 1.3; }
-.filter-rescue-badge {
-  display: inline-block;
-  font-size: 9px;
-  padding: 0 4px;
-  border-radius: 4px;
-  background: rgba(232,179,74,0.2);
-  color: var(--accent-2);
-  margin-right: 3px;
-}
-
-/* ===== Sliders ===== */
-.slider-list { display: flex; flex-direction: column; gap: 9px; }
-.slider-row { display: flex; flex-direction: column; gap: 3px; }
-.slider-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-}
-.slider-val {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--accent-2);
-}
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 6px;
-  border-radius: 99px;
-  background: #25322b;
-  outline: none;
-}
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 18px; height: 18px;
-  border-radius: 50%;
-  background: var(--silver);
-  border: 2px solid #16221c;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.45);
-}
-.slider-hint { font-size: 10px; color: var(--muted); }
-
-/* ===== Focus Mode Grid ===== */
-.mode-grid-4 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 6px;
-}
-.mode-btn {
-  padding: 8px 9px;
-  border-radius: 10px;
-  background: #131a16;
-  border: 1px solid var(--line);
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.mode-btn.is-active {
-  border-color: var(--accent);
-  background: rgba(217,122,56,0.16);
-}
-.mode-btn b { font-size: 12px; color: var(--text); }
-.mode-btn span { font-size: 10px; color: var(--muted); }
-
-/* ===== Frame Controls (Clean, Non-Overlapping Typography) ===== */
-.frame-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.frame-btn {
-  padding: 8px 6px;
-  border-radius: 10px;
-  background: #131a16;
-  border: 1px solid var(--line);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--muted);
-  text-align: center;
-}
-.frame-btn.is-active {
-  border-color: var(--fuji);
-  background: rgba(45,138,91,0.22);
-  color: #fff;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.field.is-full { grid-column: 1 / -1; }
-.field label { font-size: 11px; color: var(--muted); font-weight: 600; }
-.field input[type="text"],
-.field input[type="date"],
-.field textarea,
-.field select {
-  width: 100%;
-  background: #101613;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 7px 9px;
-  font-size: 13px;
-  color: var(--text);
-  outline: none;
-}
-.field input:focus, .field textarea:focus { border-color: var(--accent); }
-
-.font-row {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-.font-chip {
-  padding: 7px 4px;
-  border-radius: 8px;
-  background: #131a16;
-  border: 1px solid var(--line);
-  font-size: 12px;
-  color: var(--muted);
-  text-align: center;
-}
-.font-chip.is-active {
-  border-color: var(--accent-2);
-  background: rgba(232,179,74,0.16);
-  color: #fff;
-}
-
-.swatch-row {
-  display: flex;
-  gap: 7px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-.color-dot {
-  width: 26px; height: 26px;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
-}
-.color-dot.is-active {
-  border-color: #fff;
-  transform: scale(1.08);
-}
-
-.switch-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 6px 0;
-  border-top: 1px solid var(--line-soft);
-}
-.switch-row:first-child { border-top: none; padding-top: 0; }
-.switch-title { font-size: 12px; font-weight: 600; }
-.switch-sub { font-size: 10px; color: var(--muted); }
-.chk-pill {
-  width: 40px; height: 22px;
-  border-radius: 99px;
-  background: #25322b;
-  position: relative;
-  flex-shrink: 0;
-  transition: background 0.15s ease;
-}
-.chk-pill::after {
-  content: "";
-  position: absolute;
-  top: 2px; left: 2px;
-  width: 18px; height: 18px;
-  border-radius: 50%;
-  background: var(--silver);
-  transition: transform 0.15s ease;
-}
-.chk-pill.is-on { background: var(--fuji); }
-.chk-pill.is-on::after { transform: translateX(18px); background: #fff; }
-
-/* Prompt Builder */
-.prompt-box {
-  background: #0f1512;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: #cfe0d6;
-  white-space: pre-wrap;
-  word-break: break-word;
-  max-height: 150px;
-  overflow-y: auto;
-}
-.chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
-.p-chip {
-  padding: 5px 9px;
-  border-radius: 99px;
-  background: #141c18;
-  border: 1px solid var(--line);
-  font-size: 11px;
-  color: var(--muted);
-}
-.p-chip.is-active {
-  border-color: var(--accent-2);
-  background: rgba(232,179,74,0.16);
-  color: #fff2cc;
-}
-
-/* ===== Sticky Bottom Shutter Bar ===== */
-.shutter-dock {
-  position: fixed;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 500px;
-  background: linear-gradient(180deg, rgba(16,24,20,0.92) 0%, rgba(11,17,14,0.98) 100%);
-  backdrop-filter: blur(10px);
-  border-top: 1px solid var(--line);
-  padding: 9px 12px calc(10px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  z-index: 40;
-}
-.dock-btn {
-  height: 44px;
-  padding: 0 12px;
-  border-radius: 12px;
-  background: #1b2620;
-  border: 1px solid var(--line);
-  color: var(--silver);
-  font-size: 12px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-.dock-btn:active { transform: scale(0.96); }
-.shutter-btn {
-  flex: 1;
-  height: 44px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #e0823e 0%, #bf6022 100%);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.6px;
-  box-shadow: 0 4px 14px rgba(217,122,56,0.38), inset 0 1px 0 rgba(255,255,255,0.28);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-}
-.shutter-btn:active { transform: scale(0.97); }
-.share-btn {
-  height: 44px;
-  padding: 0 13px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #2d8a5b 0%, #206944 100%);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-.share-btn:active { transform: scale(0.96); }
-
-/* Toast */
-.toast {
-  position: fixed;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-16px);
-  background: rgba(15,22,18,0.96);
-  border: 1px solid var(--accent-2);
-  color: #fff5db;
-  padding: 7px 14px;
-  border-radius: 99px;
-  font-size: 12px;
-  font-weight: 600;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.45);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.18s ease, transform 0.18s ease;
-  z-index: 90;
-  max-width: 90vw;
-  text-align: center;
-}
-.toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-.hidden-input { display: none; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b5d44" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>旅拍輕暗房｜QuickSnap Darkroom</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-<div class="app-shell">
-  <!-- ===== QuickSnap Camera Header ===== -->
-  <header class="cam-header">
-    <div class="cam-top-row">
-      <div class="brand-wrap">
-        <div class="viewfinder" aria-hidden="true"></div>
-        <div style="min-width:0;">
-          <div class="brand-title">旅拍輕暗房 <span class="ver-pill">v2.0</span></div>
-          <div class="brand-sub" id="exifLine">Kansai Darkroom · 離線雙層快取引擎</div>
+  <div class="camera-shell">
+    <!-- 機頂狀態列 -->
+    <header class="top-plate">
+      <div class="top-left">
+        <div class="counter-box" title="模擬底片張數">
+          <span class="counter-label">EXP</span>
+          <span id="frameCounter" class="counter-num">27</span>
+        </div>
+        <div class="film-readout">
+          <span id="activeFilmCode" class="film-code">QS 400</span>
+          <span id="activeFilmSub" class="film-sub">写ルンです日常</span>
         </div>
       </div>
-      <div class="cam-tools">
-        <button id="btnHaptic" class="mini-toggle is-on" title="開關撥輪與快門觸覺震動">震動</button>
-        <button id="btnHist" class="mini-toggle" title="直方圖與過曝斑馬紋">測光</button>
-        <div class="counter-box" title="本捲剩餘張數">
-          <span class="counter-lbl">EXP</span>
-          <span class="counter-num" id="expCounter">27</span>
-        </div>
-      </div>
-    </div>
 
-    <!-- Tactile Film Advance Wheel -->
-    <div class="winder-row">
-      <span class="winder-label">過片輪</span>
-      <button class="winder-step-btn" id="btnPrevFilm" aria-label="上一捲底片">‹</button>
-      <div class="winder-wheel" id="winderWheel" title="左右滑動切換底片">
-        <span class="winder-film-readout" id="winderReadout">QS 400 · 即可拍日常</span>
-      </div>
-      <button class="winder-step-btn" id="btnNextFilm" aria-label="下一捲底片">›</button>
-    </div>
-  </header>
-
-  <!-- ===== Preview Stage ===== -->
-  <section class="stage-card">
-    <div class="stage-toolbar">
-      <div class="interact-pills">
-        <button class="interact-pill is-active" id="modePanBtn">✋ 拖移構圖</button>
-        <button class="interact-pill is-focus" id="modeFocusBtn">🎯 點選對焦</button>
-      </div>
-      <div class="stage-actions">
-        <button class="btn-xs" id="btnCompare" title="按住對比原圖">按住看原圖</button>
-        <button class="btn-xs" id="btnResetCrop" title="重置構圖焦點與對焦點">↺ 置中</button>
-        <button class="btn-xs" id="btnZebra" title="開啟過曝／死黑斑馬紋">斑馬紋</button>
-      </div>
-    </div>
-
-    <div class="canvas-viewport" id="canvasViewport">
-      <canvas id="previewCanvas" style="display:none;"></canvas>
-      <div class="crop-grid-overlay" id="cropGridOverlay"></div>
-      <div class="af-reticle" id="afReticle">
-        <svg viewBox="0 0 60 60" fill="none">
-          <path d="M14 4H6C4.9 4 4 4.9 4 6V14" stroke="#e8b34a" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M46 4H54C55.1 4 56 4.9 56 6V14" stroke="#e8b34a" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M14 56H6C4.9 56 4 55.1 4 54V46" stroke="#e8b34a" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M46 56H54C55.1 56 56 55.1 56 54V46" stroke="#e8b34a" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="30" cy="30" r="3" stroke="#e8b34a" stroke-width="1.6"/>
-          <line x1="30" y1="21" x2="30" y2="25" stroke="#e8b34a" stroke-width="1.5"/>
-          <line x1="30" y1="35" x2="30" y2="39" stroke="#e8b34a" stroke-width="1.5"/>
-          <line x1="21" y1="30" x2="25" y2="30" stroke="#e8b34a" stroke-width="1.5"/>
-          <line x1="35" y1="30" x2="39" y2="30" stroke="#e8b34a" stroke-width="1.5"/>
-        </svg>
-        <div class="af-readout" id="afReadout">AF · f/2.0</div>
-      </div>
-      <div class="shutter-flash" id="shutterFlash"></div>
-
-      <div class="empty-state" id="emptyState">
-        <div class="empty-title">裝入底片，開始沖印</div>
-        <div class="empty-desc">支援單張精修與多張拼貼，全程離線處理不佔流量；也可先載入內建測試夜拍試玩夜景修復與對焦系統。</div>
-        <div class="empty-btns">
-          <button class="btn-primary" id="btnPickEmpty">選擇相片</button>
-          <button class="btn-secondary" id="btnDemoNight">載入測試夜景</button>
-          <button class="btn-secondary" id="btnDemoDay">載入測試日景</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Histogram & Exposure Diagnostics -->
-    <div class="hist-wrap" id="histWrap">
-      <canvas id="histCanvas" width="150" height="46"></canvas>
-      <div class="hist-info" id="histInfo">載入相片後顯示亮暗部動態範圍與高光／暗部警示。</div>
-    </div>
-
-    <!-- Collage Individual Slot Manager -->
-    <div class="collage-bar" id="collageBar">
-      <div class="collage-slots-row" id="collageSlotsRow"></div>
-      <div class="collage-actions-row">
-        <span style="font-size:11px;color:var(--muted);" id="collageHint">點擊格子選中後可拖移構圖、單格換圖或交換位置</span>
-        <div style="display:flex;gap:5px;">
-          <button class="btn-xs" id="btnSlotReplace">更換此格相片</button>
-          <button class="btn-xs" id="btnSlotSwap">交換位置</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="status-strip">
-      <span id="stageHint">拖曳預覽圖可微調裁切焦點</span>
-      <span class="status-badge" id="perfBadge">快取待機</span>
-    </div>
-  </section>
-
-  <!-- ===== My Favorite Recipes (4 Local Slots) ===== -->
-  <section class="panel-card">
-    <div class="panel-head">
-      <span class="panel-title">我的常用配方（本機記憶 4 組＋自動記住上次設定）</span>
-      <button class="btn-xs" id="btnResetAll">重置參數</button>
-    </div>
-    <div class="recipes-grid" id="recipesGrid"></div>
-  </section>
-
-  <!-- ===== Main Control Tabs ===== -->
-  <nav class="main-tabs">
-    <button class="main-tab is-active" data-tab="film">底片・夜拍</button>
-    <button class="main-tab" data-tab="tone">暗房・夜救</button>
-    <button class="main-tab" data-tab="focus">對焦系統</button>
-    <button class="main-tab" data-tab="frame">相紙・日期</button>
-    <button class="main-tab" data-tab="prompt">提示詞</button>
-  </nav>
-
-  <!-- TAB 1: FILMS & NIGHT PRESETS -->
-  <section class="panel-card tab-pane is-active" id="tab-film">
-    <div class="cat-pills" id="catPills">
-      <button class="cat-pill is-active" data-cat="all">全部 (25)</button>
-      <button class="cat-pill is-night" data-cat="night">🌙 夜景・夜救 (8)</button>
-      <button class="cat-pill" data-cat="daily">日常底片 (6)</button>
-      <button class="cat-pill" data-cat="region">關西・地區 (6)</button>
-      <button class="cat-pill" data-cat="art">攝影師・藝術 (5)</button>
-    </div>
-    <div class="filter-grid" id="filterGrid"></div>
-  </section>
-
-  <!-- TAB 2: DARKROOM TONE & MOBILE NIGHT RESCUE -->
-  <section class="panel-card tab-pane" id="tab-tone">
-    <div class="panel-head">
-      <span class="panel-title">暗房基礎微調（含飽和度與暗角）</span>
-      <button class="btn-xs" id="btnResetTone">只重設調色</button>
-    </div>
-    <div class="slider-list">
-      <div class="slider-row">
-        <div class="slider-top"><span>曝光補償 Exposure</span><span class="slider-val" id="valExposure">0</span></div>
-        <input type="range" id="slExposure" min="-60" max="60" value="0">
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>反差對比 Contrast</span><span class="slider-val" id="valContrast">0</span></div>
-        <input type="range" id="slContrast" min="-40" max="50" value="0">
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>飽和度 Saturation</span><span class="slider-val" id="valSaturation">0</span></div>
-        <input type="range" id="slSaturation" min="-100" max="60" value="0">
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>色溫冷暖 Warmth</span><span class="slider-val" id="valWarmth">0</span></div>
-        <input type="range" id="slWarmth" min="-50" max="50" value="0">
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>暗角強弱 Vignette</span><span class="slider-val" id="valVignette">0</span></div>
-        <input type="range" id="slVignette" min="-40" max="80" value="0">
-        <div class="slider-hint">負值可減輕底片原本的暗角，正值可手動加壓四周暗角。</div>
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>銀鹽顆粒 Grain</span><span class="slider-val" id="valGrain">0</span></div>
-        <input type="range" id="slGrain" min="-30" max="60" value="0">
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>空氣褪色 Fade</span><span class="slider-val" id="valFade">0</span></div>
-        <input type="range" id="slFade" min="0" max="45" value="0">
-      </div>
-    </div>
-
-    <div class="panel-head" style="margin-top:6px;padding-top:10px;border-top:1px solid var(--line-soft);">
-      <span class="panel-title">🌙 手機夜景補強引擎（可疊加任何底片）</span>
-      <button class="btn-xs" id="btnAutoNight">一鍵夜拍診斷</button>
-    </div>
-    <div class="slider-list">
-      <div class="slider-row">
-        <div class="slider-top"><span>暗部提亮不發灰 Shadow Lift</span><span class="slider-val" id="valShadowLift">0</span></div>
-        <input type="range" id="slShadowLift" min="0" max="100" value="0">
-        <div class="slider-hint">針對環境太暗：非線性拉起暗部並鎖定純黑點，避免舊機硬提曝光變灰白。</div>
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>高光壓制保燈牌 Highlight Roll-Off</span><span class="slider-val" id="valHighlightRoll">0</span></div>
-        <input type="range" id="slHighlightRoll" min="0" max="100" value="0">
-        <div class="slider-hint">針對招牌／路燈過亮：軟膝壓縮高光反差，救回燈籠與霓虹字樣輪廓。</div>
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>暗部去彩噪 Shadow Chroma Denoise</span><span class="slider-val" id="valDenoise">0</span></div>
-        <input type="range" id="slDenoise" min="0" max="100" value="0">
-        <div class="slider-hint">僅平滑暗部色度（Cb/Cr）抹除紅綠雜點，保留畫面亮度銳利邊緣。</div>
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>去灰霧微對比 Night Dehaze</span><span class="slider-val" id="valDehaze">0</span></div>
-        <input type="range" id="slDehaze" min="0" max="100" value="0">
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>高光紅暈 Halation Glow</span><span class="slider-val" id="valHalation">0</span></div>
-        <input type="range" id="slHalation" min="0" max="100" value="0">
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 3: OPTICAL FOCUS SYSTEM -->
-  <section class="panel-card tab-pane" id="tab-focus">
-    <div class="panel-head">
-      <span class="panel-title">🎯 暗房光學對焦系統（支援點預覽圖鎖定對焦）</span>
-      <button class="btn-xs" id="btnJumpFocusMode">切到點選對焦</button>
-    </div>
-    <div class="mode-grid-4" id="focusModeGrid">
-      <button class="mode-btn is-active" data-fmode="off">
-        <b>關閉對焦模擬</b>
-        <span>保留原始全景清晰度</span>
-      </button>
-      <button class="mode-btn" data-fmode="point">
-        <b>點對焦淺景深</b>
-        <span>主體清晰＋自然大光圈散景</span>
-      </button>
-      <button class="mode-btn" data-fmode="tilt">
-        <b>移軸線性景深</b>
-        <span>街景／港灣／小火車微縮立體感</span>
-      </button>
-      <button class="mode-btn" data-fmode="vintage">
-        <b>主體微銳化＋老鏡柔邊</b>
-        <span>夜拍手震救微糊＋中心凝聚</span>
-      </button>
-    </div>
-
-    <div class="slider-list" id="focusSlidersWrap">
-      <div class="slider-row">
-        <div class="slider-top"><span>虛化光圈 Aperture Blur</span><span class="slider-val" id="valFocusBlur">f/2.0</span></div>
-        <input type="range" id="slFocusBlur" min="0" max="100" value="45">
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>清晰焦段半徑 Focus Zone</span><span class="slider-val" id="valFocusRadius">38%</span></div>
-        <input type="range" id="slFocusRadius" min="15" max="75" value="38">
-      </div>
-      <div class="slider-row">
-        <div class="slider-top"><span>焦點主體銳化 Subject Crispness</span><span class="slider-val" id="valFocusSharp">20</span></div>
-        <input type="range" id="slFocusSharp" min="0" max="100" value="20">
-        <div class="slider-hint">僅對合焦區做輕度反銳化遮罩（Unsharp Mask），不會放大焦外雜訊。</div>
-      </div>
-      <div class="slider-row" id="tiltAngleRow" style="display:none;">
-        <div class="slider-top"><span>移軸焦平面角度 Tilt Angle</span><span class="slider-val" id="valFocusAngle">0°</span></div>
-        <input type="range" id="slFocusAngle" min="-90" max="90" value="0">
-      </div>
-      <div class="switch-row">
-        <div>
-          <div class="switch-title">對焦輔助提示（僅預覽顯示、絕不印出）</div>
-          <div class="switch-sub">調整時顯示光學黃框與合焦範圍預覽</div>
-        </div>
-        <button class="chk-pill is-on" id="chkFocusGuide" role="switch" aria-checked="true"></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 4: FRAMES, TYPOGRAPHY & POST-CROP DATE STAMP -->
-  <section class="panel-card tab-pane" id="tab-frame">
-    <div class="panel-head">
-      <span class="panel-title">相紙排版（改字換字體零延遲快取）</span>
-    </div>
-    <div class="frame-grid" id="frameGrid">
-      <button class="frame-btn is-active" data-frame="none">無框滿版</button>
-      <button class="frame-btn" data-frame="lyric">歌詞明信片</button>
-      <button class="frame-btn" data-frame="vinyl">黑膠＋側標</button>
-      <button class="frame-btn" data-frame="ticket">橫式登機證</button>
-      <button class="frame-btn" data-frame="collage2">二格印樣</button>
-      <button class="frame-btn" data-frame="collage4">四格印樣</button>
-    </div>
-
-    <!-- Typography (Clean non-overlapping 4-column selector) -->
-    <div class="field">
-      <label>相紙字體（免下載系統字體，即時切換零延遲）</label>
-      <div class="font-row" id="fontRow">
-        <button class="font-chip is-active" data-font="sans" style="font-family:var(--font-sans);">黑體</button>
-        <button class="font-chip" data-font="serif" style="font-family:var(--font-serif);">明體</button>
-        <button class="font-chip" data-font="mono" style="font-family:var(--font-mono);">等寬</button>
-        <button class="font-chip" data-font="round" style="font-family:'Hiragino Maru Gothic ProN','Yu Gothic UI',rounded,sans-serif;">圓體</button>
-      </div>
-    </div>
-
-    <!-- Dynamic Frame Fields -->
-    <div class="form-grid" id="frameFields">
-      <div class="field is-full" data-show="lyric vinyl">
-        <label>標題／歌名</label>
-        <input type="text" id="inpTitle" value="夜半の舞鶴港" placeholder="輸入標題或歌名">
-      </div>
-      <div class="field is-full" data-show="lyric">
-        <label>歌詞／旅記短句</label>
-        <input type="text" id="inpLyric" value="海風吹過紅磚倉庫，港燈在冬夜裡微晃。" placeholder="輸入一句歌詞或筆記">
-      </div>
-      <div class="field" data-show="vinyl">
-        <label>演出者／副標</label>
-        <input type="text" id="inpArtist" value="KANSAI WINTER 2027" placeholder="Artist / Side A">
-      </div>
-      <div class="field" data-show="vinyl">
-        <label>側標紙帶主色（無陰影純紙帶）</label>
-        <div class="swatch-row" id="obiSwatches"></div>
-      </div>
-      <div class="field" data-show="ticket">
-        <label>起站代碼（如 KIX / TAO）</label>
-        <input type="text" id="inpFrom" value="KIX" maxlength="8">
-      </div>
-      <div class="field" data-show="ticket">
-        <label>訖站代碼（如 MAI / KYO）</label>
-        <input type="text" id="inpTo" value="MAIZURU" maxlength="10">
-      </div>
-      <div class="field" data-show="ticket">
-        <label>班次／車號</label>
-        <input type="text" id="inpFlight" value="HARUKA 21 · SEAT 08A" maxlength="24">
-      </div>
-      <div class="field" data-show="ticket">
-        <label>票根紙帶點綴色</label>
-        <div class="swatch-row" id="ticketSwatches"></div>
-      </div>
-    </div>
-
-    <!-- 90s Quartz Date Stamp (Post-Crop Anchored!) -->
-    <div class="switch-row">
-      <div>
-        <div class="switch-title">90s 石英日期章（裁切定框後才烙印，絕不切字）</div>
-        <div class="switch-sub">自動避開黑膠 OBI 側標與橫式票根邊緣</div>
-      </div>
-      <button class="chk-pill is-on" id="chkDateStamp" role="switch" aria-checked="true"></button>
-    </div>
-    <div class="form-grid" id="dateStampFields">
-      <div class="field">
-        <label>印字日期（自動讀 EXIF 或手動改）</label>
-        <input type="date" id="inpDate">
-      </div>
-      <div class="field">
-        <label>日期章格式</label>
-        <select id="selDateFmt">
-          <option value="jp90">'27 01 14（經典雙位年）</option>
-          <option value="full">2027.01.14</option>
-          <option value="ymd">27 01 14</option>
-        </select>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 5: GEMINI PROMPT BUILDER -->
-  <section class="panel-card tab-pane" id="tab-prompt">
-    <div class="panel-head">
-      <span class="panel-title">零費用 Gemini 修圖提示詞積木（防變形保真）</span>
-      <button class="btn-xs" id="btnCopyPrompt">複製提示詞</button>
-    </div>
-    <div class="chip-wrap" id="promptChips"></div>
-    <div class="prompt-box" id="promptOutput"></div>
-  </section>
-</div>
-
-<!-- Sticky Bottom Shutter Dock -->
-<div class="shutter-dock">
-  <button class="dock-btn" id="btnUpload">＋ 換圖</button>
-  <button class="shutter-btn" id="btnExport">● 出片儲存</button>
-  <button class="share-btn" id="btnShare">↗ 分享</button>
-</div>
-
-<input type="file" id="fileInput" class="hidden-input" accept="image/*" multiple>
-<input type="file" id="slotFileInput" class="hidden-input" accept="image/*">
-<div class="toast" id="toast"></div>
-
-<script>
-(() => {
-  'use strict';
-
-  /* =========================================================
-     1. DATA CATALOG: 25 FILMS (INCLUDING 8 NIGHT & RESCUE)
-     ========================================================= */
-  const FILMS = [
-    // --- 日常底片 (6) ---
-    { id:'qs400', cat:'daily', name:'QS 400', desc:'即可拍日常 · 清透微青綠', sw:['#2d8a5b','#c8d8b0'],
-      p:{ exp:4, con:8, sat:6, warm:-4, tint:6, vig:18, grain:16, fade:6, sR:-4, sG:6, sB:5, hR:4, hG:2, hB:-5, shLift:0, hiRoll:0, denoise:0, dehaze:0, hal:0 } },
-    { id:'superia', cat:'daily', name:'Superia 400', desc:'富士街拍 · 暗部翡翠綠調', sw:['#2a7057','#e3b888'],
-      p:{ exp:2, con:12, sat:10, warm:-6, tint:10, vig:16, grain:18, fade:4, sR:-8, sG:10, sB:6, hR:8, hG:3, hB:-6, shLift:0, hiRoll:0, denoise:0, dehaze:0, hal:0 } },
-    { id:'portra', cat:'daily', name:'Portra 400', desc:'溫潤人像 · 奶油柔和膚色', sw:['#d8a77b','#f0dfc8'],
-      p:{ exp:6, con:-4, sat:-6, warm:12, tint:2, vig:10, grain:10, fade:10, sR:6, sG:3, sB:-4, hR:10, hG:5, hB:-4, shLift:12, hiRoll:15, denoise:0, dehaze:0, hal:0 } },
-    { id:'gold200', cat:'daily', name:'Gold 200', desc:'陽光暖金 · 午後懷舊黃調', sw:['#d99536','#f3d58d'],
-      p:{ exp:4, con:10, sat:14, warm:20, tint:-2, vig:14, grain:14, fade:5, sR:10, sG:4, sB:-12, hR:14, hG:8, hB:-10, shLift:0, hiRoll:0, denoise:0, dehaze:0, hal:0 } },
-    { id:'pro400h', cat:'daily', name:'Pro 400H', desc:'微過曝粉彩 · 日系清透空氣', sw:['#85b8b0','#e9ecea'],
-      p:{ exp:10, con:-6, sat:-8, warm:-8, tint:6, vig:8, grain:9, fade:12, sR:-4, sG:8, sB:10, hR:2, hG:6, hB:4, shLift:14, hiRoll:12, denoise:0, dehaze:0, hal:0 } },
-    { id:'trix400', cat:'daily', name:'Tri-X 400', desc:'經典黑白銀鹽 · 粗獷顆粒', sw:['#1c1c1c','#d8d8d8'],
-      p:{ exp:0, con:24, sat:-100, warm:0, tint:0, vig:22, grain:28, fade:4, sR:0, sG:0, sB:0, hR:0, hG:0, hB:0, shLift:0, hiRoll:8, denoise:0, dehaze:10, hal:0 } },
-
-    // --- 夜景底片與手機夜拍補強 (8) ---
-    { id:'cine800t', cat:'night', name:'Cine 800T', desc:'電影鎢絲夜拍 · 青藍暗影＋紅暈', sw:['#1b4f66','#e85234'],
-      p:{ exp:4, con:14, sat:8, warm:-18, tint:4, vig:20, grain:14, fade:4, sR:-16, sG:4, sB:18, hR:16, hG:4, hB:-10, shLift:18, hiRoll:28, denoise:20, dehaze:10, hal:58 } },
-    { id:'kyoto_night', cat:'night', name:'夜京都・紙燈', desc:'靛青石板暗影 · 暖紙燈籠琥珀', sw:['#1c2a44','#e89e48'],
-      p:{ exp:2, con:10, sat:4, warm:6, tint:-2, vig:22, grain:12, fade:6, sR:-10, sG:-4, sB:16, hR:18, hG:8, hB:-12, shLift:24, hiRoll:32, denoise:28, dehaze:12, hal:26 } },
-    { id:'namba_rain', cat:'night', name:'難波・雨夜霓虹', desc:'潮濕街面反光 · 青紅雙色分離', sw:['#146672','#d64886'],
-      p:{ exp:0, con:18, sat:18, warm:-10, tint:-10, vig:24, grain:12, fade:2, sR:-14, sG:8, sB:18, hR:18, hG:-6, hB:10, shLift:15, hiRoll:35, denoise:22, dehaze:18, hal:42 } },
-    { id:'maizuru_port', cat:'night', name:'舞鶴・港夜 1600', desc:'軍港冷藍夜海 · 鈉燈微溫銀鹽', sw:['#182d3f','#c28b52'],
-      p:{ exp:6, con:12, sat:-8, warm:-12, tint:2, vig:20, grain:22, fade:8, sR:-12, sG:2, sB:16, hR:14, hG:6, hB:-8, shLift:32, hiRoll:22, denoise:24, dehaze:8, hal:18 } },
-    { id:'rescue_dark', cat:'night', rescue:true, name:'夜救・暗處提亮', desc:'環境太暗救星 · 提暗鎖黑去彩噪', sw:['#23332c','#9ec2ae'],
-      p:{ exp:16, con:6, sat:4, warm:2, tint:0, vig:4, grain:0, fade:0, sR:0, sG:0, sB:2, hR:2, hG:0, hB:-2, shLift:68, hiRoll:22, denoise:62, dehaze:18, hal:0 } },
-    { id:'rescue_sign', cat:'night', rescue:true, name:'夜救・壓光保燈牌', desc:'燈光太亮救星 · 軟膝壓高光防爆白', sw:['#1f242c','#f2ba5c'],
-      p:{ exp:-6, con:4, sat:6, warm:-2, tint:0, vig:8, grain:0, fade:0, sR:-2, sG:0, sB:4, hR:-4, hG:-2, hB:2, shLift:34, hiRoll:82, denoise:30, dehaze:15, hal:10 } },
-    { id:'rescue_dehaze', cat:'night', rescue:true, name:'夜救・去灰去霧', desc:'鏡頭炫光泛灰 · 重建深黑與通透度', sw:['#0f151b','#6f95ab'],
-      p:{ exp:-2, con:18, sat:10, warm:-4, tint:0, vig:10, grain:0, fade:0, sR:-4, sG:-2, sB:4, hR:4, hG:2, hB:0, shLift:14, hiRoll:36, denoise:48, dehaze:68, hal:0 } },
-    { id:'rescue_wb', cat:'night', rescue:true, name:'夜救・混合光源', desc:'修正死黃鈉燈／偏綠 LED 街燈色偏', sw:['#3d4a5c','#d9cfc0'],
-      p:{ exp:4, con:8, sat:-4, warm:-18, tint:-12, vig:6, grain:0, fade:0, sR:-4, sG:-6, sB:10, hR:4, hG:-4, hB:4, shLift:32, hiRoll:40, denoise:45, dehaze:20, hal:0 } },
-
-    // --- 關西・地區感性 (6) ---
-    { id:'maizuru_brick', cat:'region', name:'舞鶴・紅磚', desc:'明治海軍紅磚 · 鐵鏽暖紅與陰雲', sw:['#8c3e30','#6b7a85'],
-      p:{ exp:0, con:14, sat:6, warm:10, tint:-4, vig:18, grain:14, fade:6, sR:6, sG:-2, sB:4, hR:12, hG:2, hB:-8, shLift:8, hiRoll:14, denoise:0, dehaze:10, hal:0 } },
-    { id:'ine_boathouse', cat:'region', name:'伊根・舟屋', desc:'日本海冬青波色 · 舊木板低飽和', sw:['#2e5b68','#a89b86'],
-      p:{ exp:2, con:6, sat:-12, warm:-10, tint:4, vig:12, grain:12, fade:8, sR:-8, sG:4, sB:10, hR:4, hG:4, hB:0, shLift:10, hiRoll:12, denoise:0, dehaze:8, hal:0 } },
-    { id:'kyoto_paper', cat:'region', name:'京都・古紙', desc:'町家枯木與和紙 · 沉靜低反差', sw:['#7a6855','#dcd1be'],
-      p:{ exp:2, con:-2, sat:-18, warm:14, tint:2, vig:16, grain:12, fade:14, sR:8, sG:5, sB:-6, hR:10, hG:6, hB:-8, shLift:10, hiRoll:18, denoise:0, dehaze:0, hal:0 } },
-    { id:'kibune_snow', cat:'region', name:'貴船・雪藍', desc:'雪景清冷冰藍 · 朱紅燈籠跳色', sw:['#8db4cf','#c93c2b'],
-      p:{ exp:8, con:10, sat:8, warm:-16, tint:2, vig:10, grain:8, fade:4, sR:-10, sG:2, sB:16, hR:6, hG:2, hB:8, shLift:14, hiRoll:24, denoise:0, dehaze:6, hal:0 } },
-    { id:'osaka_showa', cat:'region', name:'大阪・昭和', desc:'商店街老底片 · 濃郁暖棕復古', sw:['#a65a2a','#566644'],
-      p:{ exp:0, con:16, sat:12, warm:18, tint:4, vig:22, grain:20, fade:8, sR:8, sG:6, sB:-10, hR:16, hG:6, hB:-12, shLift:0, hiRoll:12, denoise:0, dehaze:6, hal:0 } },
-    { id:'seto_dusk', cat:'region', name:'瀨戶・黃昏', desc:'港町夕陽餘暉 · 紫橘漸層光感', sw:['#d67d54','#564d75'],
-      p:{ exp:2, con:8, sat:10, warm:16, tint:-8, vig:16, grain:12, fade:8, sR:4, sG:-4, sB:14, hR:18, hG:6, hB:-8, shLift:8, hiRoll:18, denoise:0, dehaze:0, hal:18 } },
-
-    // --- 攝影師・藝術風格 (5) ---
-    { id:'kawauchi', cat:'art', name:'川內・空氣感', desc:'微過曝柔白光暈 · 輕盈詩意', sw:['#d4e4e2','#f7f4ec'],
-      p:{ exp:16, con:-12, sat:-14, warm:-4, tint:4, vig:4, grain:8, fade:18, sR:4, sG:8, sB:10, hR:8, hG:8, hB:6, shLift:20, hiRoll:10, denoise:0, dehaze:0, hal:16 } },
-    { id:'moriyama', cat:'art', name:'森山・高反差', desc:'新宿街頭粗顆粒 · 極端黑白張力', sw:['#080808','#efefef'],
-      p:{ exp:-4, con:44, sat:-100, warm:0, tint:0, vig:32, grain:42, fade:0, sR:0, sG:0, sB:0, hR:0, hG:0, hB:0, shLift:0, hiRoll:0, denoise:0, dehaze:25, hal:0 } },
-    { id:'hamada', cat:'art', name:'濱田・青藍', desc:'青空通透底片 · 清爽日系日常', sw:['#5496b8','#dce8ec'],
-      p:{ exp:8, con:4, sat:4, warm:-14, tint:4, vig:6, grain:8, fade:8, sR:-8, sG:6, sB:14, hR:2, hG:4, hB:8, shLift:12, hiRoll:14, denoise:0, dehaze:0, hal:0 } },
-    { id:'wkw', cat:'art', name:'王家衛・重慶', desc:'青綠暗部＋暖黃高光 · 迷離港片', sw:['#1c5c4b','#d9a038'],
-      p:{ exp:-2, con:18, sat:12, warm:8, tint:18, vig:26, grain:20, fade:6, sR:-14, sG:16, sB:6, hR:18, hG:12, hB:-14, shLift:6, hiRoll:20, denoise:0, dehaze:8, hal:34 } },
-    { id:'kodachrome', cat:'art', name:'Kodachrome 64', desc:'紀實正片質感 · 扎實紅黃發色', sw:['#b83a2d','#d9a848'],
-      p:{ exp:0, con:20, sat:16, warm:10, tint:-4, vig:16, grain:10, fade:2, sR:4, sG:-2, sB:-4, hR:12, hG:6, hB:-8, shLift:0, hiRoll:10, denoise:0, dehaze:12, hal:0 } }
-  ];
-
-  const OBI_COLORS = [
-    { name:'舞鶴紅磚', bg:'#8f3428', fg:'#f6efe6' },
-    { name:'即可拍深綠', bg:'#1f5c41', fg:'#eef5ef' },
-    { name:'TPS-L2 鈷藍', bg:'#1f3954', fg:'#edf1f5' },
-    { name:'京都和紙', bg:'#e7dfd0', fg:'#1f1c18' },
-    { name:'昭和芥黃', bg:'#c78e28', fg:'#1b1710' },
-    { name:'墨黑唱片', bg:'#191b1a', fg:'#e8e2d5' }
-  ];
-
-  const PROMPT_CHIPS = [
-    { id:'keep_geo', label:'嚴格鎖定原圖結構不變形', text:'嚴格保留原圖人物五官、建築幾何線條與文字招牌，禁止任何臉部重繪、扭曲或腦補新增物件。' },
-    { id:'night_clean', label:'夜景自然降噪不塑膠', text:'僅針對暗部消除舊款手機感測器的紅綠彩噪，保留自然細緻的 35mm 底片微顆粒，避免過度磨皮與油畫塑膠感。' },
-    { id:'sign_recover', label:'壓低過曝燈牌保字跡', text:'柔和壓制畫面中過曝的日文招牌、燈籠與路燈高光，還原招牌字體與周圍微弱光暈，暗部維持沉穩黑位不發灰。' },
-    { id:'shallow_dof', label:'自然光學景深過渡', text:'依據主體焦平面建立自然漸進的光學景深虛化，邊緣過渡平滑不生硬，背景燈光呈現柔和圓形光斑。' },
-    { id:'film_color', label:'日本冬季紀實膠片色調', text:'以日本冬季紀實底片風格微調色溫與反差，保留空氣濕度與真實材質細節，絕不套用過飽和 HDR 濾鏡。' }
-  ];
-
-  const FONT_STACKS = {
-    sans: '-apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif',
-    serif: '"Noto Serif TC", "Songti TC", "PMingLiU", Georgia, serif',
-    mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
-    round: '"Hiragino Maru Gothic ProN", "Yu Gothic UI", "PingFang TC", sans-serif'
-  };
-
-  /* =========================================================
-     2. STATE & PERSISTENCE (AUTO-REMEMBER + 4 RECIPES)
-     ========================================================= */
-  const LS_STATE_KEY = 'kd_v2_last_state';
-  const LS_RECIPES_KEY = 'kd_v2_recipes';
-
-  const DEFAULT_STATE = {
-    filmId: 'qs400',
-    cat: 'all',
-    exp: 0, con: 0, sat: 0, warm: 0, vig: 0, grain: 0, fade: 0,
-    shLift: 0, hiRoll: 0, denoise: 0, dehaze: 0, hal: 0,
-    focusMode: 'off', // off | point | tilt | vintage
-    focusX: 0.5, focusY: 0.5,
-    focusBlur: 45, focusRadius: 38, focusSharp: 20, focusAngle: 0,
-    focusGuide: true,
-    frame: 'none', // none | lyric | vinyl | ticket | collage2 | collage4
-    font: 'sans',
-    title: '夜半の舞鶴港',
-    lyric: '海風吹過紅磚倉庫，港燈在冬夜裡微晃。',
-    artist: 'KANSAI WINTER 2027',
-    obiIdx: 0,
-    ticketIdx: 2,
-    fromCode: 'KIX',
-    toCode: 'MAIZURU',
-    flightNo: 'HARUKA 21 · SEAT 08A',
-    dateStamp: true,
-    dateVal: '',
-    dateFmt: 'jp90',
-    haptics: true,
-    zebra: false,
-    histOpen: false,
-    expLeft: 27,
-    promptIds: ['keep_geo', 'night_clean', 'sign_recover']
-  };
-
-  let state = loadLastState();
-  let recipes = loadRecipes();
-
-  // Photos store: each item = { id, img, w, h, cropX, cropY, exifDate, exifMeta }
-  let photos = [];
-  let photoSeq = 1;
-  let selectedSlot = 0;
-  let swapSourceSlot = -1;
-  let interactMode = 'pan'; // 'pan' | 'focus'
-  let isComparingOriginal = false;
-
-  // Decoupled Layer-1 Cache: key -> { canvas, histData, overPct, underPct }
-  const gradeCache = new Map();
-  const MAX_CACHE_ENTRIES = 12;
-
-  // Render scheduling (Fast 420px drag preview -> 800px crisp settle)
-  let rafId = 0;
-  let settleTimer = 0;
-  let pendingDraft = false;
-  let lastPhotoRect = null; // In previewCanvas coordinates (for tap-to-focus & pan mapping)
-  let lastCropInfo = null;  // { sx, sy, cw, ch, sw, sh } exact source mapping for focus & zebra
-  let lastCellRects = [];   // Collage cell rects in previewCanvas coordinates
-  let saveStateTimer = 0;
-  let afFadeTimer = 0;
-  let showFocusMaskTemp = false;
-  let focusMaskTimer = 0;
-
-  function todayIso() {
-    const d = new Date();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${d.getFullYear()}-${m}-${day}`;
-  }
-
-  function loadLastState() {
-    try {
-      const raw = localStorage.getItem(LS_STATE_KEY);
-      const parsed = raw ? JSON.parse(raw) : {};
-      const merged = { ...DEFAULT_STATE, ...parsed };
-      if (!merged.dateVal) merged.dateVal = todayIso();
-      if (!FILMS.some(f => f.id === merged.filmId)) merged.filmId = 'qs400';
-      return merged;
-    } catch (_) {
-      return { ...DEFAULT_STATE, dateVal: todayIso() };
-    }
-  }
-
-  function scheduleSaveState() {
-    clearTimeout(saveStateTimer);
-    saveStateTimer = setTimeout(() => {
-      try { localStorage.setItem(LS_STATE_KEY, JSON.stringify(state)); } catch (_) {}
-    }, 220);
-  }
-
-  function loadRecipes() {
-    try {
-      const raw = localStorage.getItem(LS_RECIPES_KEY);
-      const arr = raw ? JSON.parse(raw) : null;
-      if (Array.isArray(arr) && arr.length === 4) return arr;
-    } catch (_) {}
-    return [null, null, null, null];
-  }
-
-  function persistRecipes() {
-    try { localStorage.setItem(LS_RECIPES_KEY, JSON.stringify(recipes)); } catch (_) {}
-  }
-
-  /* =========================================================
-     3. HAPTICS & TOAST
-     ========================================================= */
-  function haptic(pattern) {
-    if (!state.haptics) return;
-    if (navigator.vibrate) {
-      try { navigator.vibrate(pattern); } catch (_) {}
-    }
-  }
-
-  let toastTimer = 0;
-  function showToast(msg) {
-    const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.add('is-show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('is-show'), 2200);
-  }
-
-  /* =========================================================
-     4. ZERO-DEPENDENCY JPEG EXIF DATE/CAMERA READER
-     ========================================================= */
-  function parseJpegExif(buf) {
-    try {
-      const view = new DataView(buf);
-      if (view.byteLength < 12 || view.getUint16(0, false) !== 0xFFD8) return null;
-      let offset = 2;
-      while (offset + 4 < view.byteLength) {
-        const marker = view.getUint16(offset, false);
-        offset += 2;
-        if (marker === 0xFFE1) {
-          if (view.getUint32(offset + 2, false) !== 0x45786966) return null;
-          const tiffStart = offset + 8;
-          const little = view.getUint16(tiffStart, false) === 0x4949;
-          const firstIfd = view.getUint32(tiffStart + 4, little);
-          const readAscii = (pos, count) => {
-            let s = '';
-            for (let i = 0; i < count - 1 && pos + i < view.byteLength; i++) {
-              const c = view.getUint8(pos + i);
-              if (c === 0) break;
-              s += String.fromCharCode(c);
-            }
-            return s.trim();
-          };
-          const out = { model: '', date: '' };
-          const scanIfd = (ifdOffset) => {
-            const base = tiffStart + ifdOffset;
-            if (base + 2 > view.byteLength) return;
-            const entries = view.getUint16(base, little);
-            for (let i = 0; i < entries; i++) {
-              const e = base + 2 + i * 12;
-              if (e + 12 > view.byteLength) break;
-              const tag = view.getUint16(e, little);
-              const count = view.getUint32(e + 4, little);
-              const valOff = count > 4 ? tiffStart + view.getUint32(e + 8, little) : e + 8;
-              if (tag === 0x0110) out.model = readAscii(valOff, count);
-              if (tag === 0x0132 || tag === 0x9003) {
-                const rawDate = readAscii(valOff, count);
-                const m = rawDate.match(/^(\d{4}):(\d{2}):(\d{2})/);
-                if (m) out.date = `${m[1]}-${m[2]}-${m[3]}`;
-              }
-              if (tag === 0x8769) scanIfd(view.getUint32(e + 8, little));
-            }
-          };
-          scanIfd(firstIfd);
-          return out;
-        } else if ((marker & 0xFF00) !== 0xFF00) break;
-        else offset += view.getUint16(offset, false);
-      }
-    } catch (_) {}
-    return null;
-  }
-
-  /* =========================================================
-     5. IMAGE LOADING & SYNTHETIC NIGHT/DAY TEST PHOTOS
-     ========================================================= */
-  function loadFileAsPhoto(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const exif = parseJpegExif(reader.result);
-        const blobUrl = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = () => {
-          URL.revokeObjectURL(blobUrl);
-          resolve({
-            id: 'p' + (photoSeq++),
-            img,
-            w: img.naturalWidth || img.width,
-            h: img.naturalHeight || img.height,
-            cropX: 0, cropY: 0,
-            exifDate: exif && exif.date ? exif.date : '',
-            exifMeta: exif && exif.model ? exif.model : file.name
-          });
-        };
-        img.onerror = () => { URL.revokeObjectURL(blobUrl); reject(new Error('load failed')); };
-        img.src = blobUrl;
-      };
-      reader.onerror = () => reject(new Error('read failed'));
-      reader.readAsArrayBuffer(file);
-    });
-  }
-
-  // Generate realistic high-contrast Japanese alley night test photo (dark shadows + bright neon + chroma noise)
-  function createSyntheticPhoto(kind) {
-    const c = document.createElement('canvas');
-    c.width = 900; c.height = 1200;
-    const g = c.getContext('2d');
-
-    if (kind === 'night') {
-      const sky = g.createLinearGradient(0, 0, 0, 1200);
-      sky.addColorStop(0, '#070b14');
-      sky.addColorStop(0.55, '#111622');
-      sky.addColorStop(1, '#090b0f');
-      g.fillStyle = sky;
-      g.fillRect(0, 0, 900, 1200);
-
-      // Dark wooden Kyoto machiya silhouettes (very dark to test shadow lift)
-      g.fillStyle = '#121318';
-      g.fillRect(0, 260, 260, 940);
-      g.fillRect(620, 220, 280, 980);
-      g.strokeStyle = '#202229';
-      g.lineWidth = 5;
-      for (let y = 320; y < 1100; y += 54) {
-        g.beginPath(); g.moveTo(20, y); g.lineTo(240, y); g.stroke();
-        g.beginPath(); g.moveTo(640, y); g.lineTo(880, y); g.stroke();
-      }
-
-      // Wet cobblestone alley
-      const road = g.createLinearGradient(250, 560, 650, 1200);
-      road.addColorStop(0, '#0d1016');
-      road.addColorStop(0.6, '#1a1c24');
-      road.addColorStop(1, '#101219');
-      g.fillStyle = road;
-      g.beginPath(); g.moveTo(260, 560); g.lineTo(620, 560); g.lineTo(820, 1200); g.lineTo(80, 1200); g.closePath(); g.fill();
-
-      // Overbright glowing lanterns & neon signboard (to test highlight roll-off & halation)
-      const glow1 = g.createRadialGradient(290, 480, 10, 290, 480, 190);
-      glow1.addColorStop(0, 'rgba(255,245,215,1)');
-      glow1.addColorStop(0.28, 'rgba(255,155,62,0.85)');
-      glow1.addColorStop(1, 'rgba(255,90,30,0)');
-      g.fillStyle = glow1; g.fillRect(90, 280, 400, 400);
-
-      // Lantern body
-      g.fillStyle = '#fff9ea';
-      g.beginPath(); g.ellipse(290, 480, 42, 62, 0, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#a8331c';
-      g.font = 'bold 34px serif';
-      g.textAlign = 'center';
-      g.fillText('酒', 290, 492);
-
-      // Blown-out cyan-white street signboard
-      const glow2 = g.createRadialGradient(610, 390, 12, 610, 390, 175);
-      glow2.addColorStop(0, 'rgba(240,255,255,1)');
-      glow2.addColorStop(0.35, 'rgba(72,220,235,0.65)');
-      glow2.addColorStop(1, 'rgba(40,140,180,0)');
-      g.fillStyle = glow2; g.fillRect(420, 200, 380, 380);
-      g.fillStyle = '#f8ffff';
-      g.fillRect(555, 315, 110, 155);
-      g.fillStyle = '#185c72';
-      g.font = 'bold 32px sans-serif';
-      g.fillText('舞', 610, 372);
-      g.fillText('鶴', 610, 418);
-      g.fillText('亭', 610, 456);
-
-      // Distant bokeh streetlamps
-      [[420,565,16,'#ffe9b3'],[475,575,12,'#ffd27d'],[510,560,10,'#9ee9ff']].forEach(([x,y,r,col])=>{
-        g.fillStyle = col; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill();
-      });
-
-      // Wet street reflections
-      const ref1 = g.createLinearGradient(0, 620, 0, 1150);
-      ref1.addColorStop(0, 'rgba(255,160,70,0.42)');
-      ref1.addColorStop(1, 'rgba(255,120,40,0.03)');
-      g.fillStyle = ref1; g.fillRect(250, 620, 95, 520);
-      const ref2 = g.createLinearGradient(0, 600, 0, 1150);
-      ref2.addColorStop(0, 'rgba(90,230,245,0.35)');
-      ref2.addColorStop(1, 'rgba(40,150,180,0.02)');
-      g.fillStyle = ref2; g.fillRect(520, 600, 105, 500);
-
-      // Inject realistic old-phone shadow chroma noise so user can test Shadow Chroma Denoise!
-      const id = g.getImageData(0, 0, 900, 1200);
-      const d = id.data;
-      let seed = 1337;
-      const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed / 4294967296) - 0.5; };
-      for (let i = 0; i < d.length; i += 4) {
-        const lum = 0.299 * d[i] + 0.587 * d[i+1] + 0.114 * d[i+2];
-        if (lum < 75) {
-          const k = (1 - lum / 75) * 44;
-          d[i]   = Math.max(0, Math.min(255, d[i]   + rnd() * k * 1.2));
-          d[i+1] = Math.max(0, Math.min(255, d[i+1] + rnd() * k * 0.8));
-          d[i+2] = Math.max(0, Math.min(255, d[i+2] + rnd() * k * 1.4));
-        }
-      }
-      g.putImageData(id, 0, 0);
-    } else {
-      // Crisp Japanese winter sea & red brick harbor daytime scene
-      const sky = g.createLinearGradient(0, 0, 0, 560);
-      sky.addColorStop(0, '#5d8ab0');
-      sky.addColorStop(0.7, '#a8c6d9');
-      sky.addColorStop(1, '#e6e3d8');
-      g.fillStyle = sky; g.fillRect(0, 0, 900, 580);
-      const sea = g.createLinearGradient(0, 580, 0, 1200);
-      sea.addColorStop(0, '#365d75');
-      sea.addColorStop(1, '#1f3b4d');
-      g.fillStyle = sea; g.fillRect(0, 580, 900, 620);
-      // Distant hills
-      g.fillStyle = '#4a626b';
-      g.beginPath(); g.moveTo(0, 580); g.quadraticCurveTo(220, 450, 480, 550); g.quadraticCurveTo(720, 460, 900, 540); g.lineTo(900, 580); g.closePath(); g.fill();
-      // Red brick warehouse on right
-      g.fillStyle = '#8b4132';
-      g.fillRect(460, 430, 380, 260);
-      g.fillStyle = '#333b3e';
-      g.beginPath(); g.moveTo(440, 435); g.lineTo(650, 340); g.lineTo(860, 435); g.closePath(); g.fill();
-      g.fillStyle = '#e8dfd1';
-      for (let x = 500; x <= 780; x += 70) g.fillRect(x, 495, 36, 72);
-      // Pier & boat in foreground
-      g.fillStyle = '#5e564d'; g.fillRect(0, 690, 900, 46);
-      g.fillStyle = '#ebe6dc';
-      g.beginPath(); g.moveTo(150, 770); g.lineTo(390, 770); g.lineTo(350, 830); g.lineTo(180, 830); g.closePath(); g.fill();
-      g.fillStyle = '#254a66'; g.fillRect(210, 725, 95, 45);
-    }
-
-    const img = new Image();
-    return new Promise((resolve) => {
-      img.onload = () => resolve({
-        id: 'demo_' + kind + '_' + (photoSeq++),
-        img, w: 900, h: 1200,
-        cropX: 0, cropY: 0,
-        exifDate: '2027-01-14',
-        exifMeta: kind === 'night' ? '測試夜景（含暗部彩噪＋高光燈牌）' : '測試日景（舞鶴港灣）'
-      });
-      img.src = c.toDataURL('image/jpeg', 0.92);
-    });
-  }
-
-  /* =========================================================
-     6. LAYER 1: COLOR GRADING + NIGHT RESCUE + OPTICAL FOCUS
-        (Cached in memory; completely decoupled from Frame!)
-     ========================================================= */
-  function getActiveFilm() {
-    return FILMS.find(f => f.id === state.filmId) || FILMS[0];
-  }
-
-  function getGradeKey(photo, maxDim) {
-    return JSON.stringify([
-      photo.id, maxDim, state.filmId,
-      state.exp, state.con, state.sat, state.warm, state.vig, state.grain, state.fade,
-      state.shLift, state.hiRoll, state.denoise, state.dehaze, state.hal,
-      state.focusMode, Math.round(state.focusX * 200), Math.round(state.focusY * 200),
-      state.focusBlur, state.focusRadius, state.focusSharp, state.focusAngle,
-      isComparingOriginal ? 1 : 0
-    ]);
-  }
-
-  // Ultra-fast 2-pass separable box blur on raw RGBA (works on every old Android WebView!)
-  function fastBoxBlurRGBA(src, w, h, radius) {
-    const r = Math.max(1, Math.min(24, Math.round(radius)));
-    const tmp = new Uint8ClampedArray(src.length);
-    const out = new Uint8ClampedArray(src.length);
-    const div = r * 2 + 1;
-
-    // Horizontal pass
-    for (let y = 0; y < h; y++) {
-      let rSum = 0, gSum = 0, bSum = 0;
-      const row = y * w;
-      for (let k = -r; k <= r; k++) {
-        const idx = (row + Math.max(0, Math.min(w - 1, k))) * 4;
-        rSum += src[idx]; gSum += src[idx + 1]; bSum += src[idx + 2];
-      }
-      for (let x = 0; x < w; x++) {
-        const dstIdx = (row + x) * 4;
-        tmp[dstIdx] = (rSum / div) | 0;
-        tmp[dstIdx + 1] = (gSum / div) | 0;
-        tmp[dstIdx + 2] = (bSum / div) | 0;
-        tmp[dstIdx + 3] = 255;
-        const subX = Math.max(0, x - r);
-        const addX = Math.min(w - 1, x + r + 1);
-        const subI = (row + subX) * 4;
-        const addI = (row + addX) * 4;
-        rSum += src[addI] - src[subI];
-        gSum += src[addI + 1] - src[subI + 1];
-        bSum += src[addI + 2] - src[subI + 2];
-      }
-    }
-    // Vertical pass
-    for (let x = 0; x < w; x++) {
-      let rSum = 0, gSum = 0, bSum = 0;
-      for (let k = -r; k <= r; k++) {
-        const idx = (Math.max(0, Math.min(h - 1, k)) * w + x) * 4;
-        rSum += tmp[idx]; gSum += tmp[idx + 1]; bSum += tmp[idx + 2];
-      }
-      for (let y = 0; y < h; y++) {
-        const dstIdx = (y * w + x) * 4;
-        out[dstIdx] = (rSum / div) | 0;
-        out[dstIdx + 1] = (gSum / div) | 0;
-        out[dstIdx + 2] = (bSum / div) | 0;
-        out[dstIdx + 3] = 255;
-        const subY = Math.max(0, y - r);
-        const addY = Math.min(h - 1, y + r + 1);
-        const subI = (subY * w + x) * 4;
-        const addI = (addY * w + x) * 4;
-        rSum += tmp[addI] - tmp[subI];
-        gSum += tmp[addI + 1] - tmp[subI + 1];
-        bSum += tmp[addI + 2] - tmp[subI + 2];
-      }
-    }
-    return out;
-  }
-
-  // Fast Shadow-Only Chroma Denoise (smooths Cb/Cr on dark pixels, keeps Y luma sharp!)
-  function applyShadowChromaDenoise(data, w, h, strength01) {
-    const rad = strength01 > 0.6 ? 2 : 1;
-    const len = w * h;
-    const Y = new Float32Array(len);
-    const Cb = new Float32Array(len);
-    const Cr = new Float32Array(len);
-    for (let i = 0, p = 0; i < len; i++, p += 4) {
-      const r = data[p], g = data[p + 1], b = data[p + 2];
-      Y[i] = 0.299 * r + 0.587 * g + 0.114 * b;
-      Cb[i] = -0.168736 * r - 0.331264 * g + 0.5 * b;
-      Cr[i] = 0.5 * r - 0.418688 * g - 0.081312 * b;
-    }
-    const maxLuma = 92;
-    for (let y = rad; y < h - rad; y++) {
-      const row = y * w;
-      for (let x = rad; x < w - rad; x++) {
-        const i = row + x;
-        const l = Y[i];
-        if (l >= maxLuma) continue;
-        // Smooth chroma over small window only for pixels in shadow zone
-        let sumCb = 0, sumCr = 0, cnt = 0;
-        for (let dy = -rad; dy <= rad; dy++) {
-          const rOff = (y + dy) * w;
-          for (let dx = -rad; dx <= rad; dx++) {
-            const ni = rOff + x + dx;
-            if (Math.abs(Y[ni] - l) < 28) {
-              sumCb += Cb[ni]; sumCr += Cr[ni]; cnt++;
-            }
-          }
-        }
-        if (cnt > 1) {
-          const wDark = (1 - l / maxLuma) * strength01;
-          const nCb = Cb[i] + (sumCb / cnt - Cb[i]) * wDark;
-          const nCr = Cr[i] + (sumCr / cnt - Cr[i]) * wDark;
-          const p = i * 4;
-          data[p]     = Math.max(0, Math.min(255, l + 1.402 * nCr));
-          data[p + 1] = Math.max(0, Math.min(255, l - 0.344136 * nCb - 0.714136 * nCr));
-          data[p + 2] = Math.max(0, Math.min(255, l + 1.772 * nCb));
-        }
-      }
-    }
-  }
-
-  function buildGradedLayer(photo, maxDim) {
-    const key = getGradeKey(photo, maxDim);
-    if (gradeCache.has(key)) {
-      const hit = gradeCache.get(key);
-      // LRU refresh
-      gradeCache.delete(key);
-      gradeCache.set(key, hit);
-      return { ...hit, fromCache: true };
-    }
-
-    const scale = Math.min(1, maxDim / Math.max(photo.w, photo.h));
-    const w = Math.max(16, Math.round(photo.w * scale));
-    const h = Math.max(16, Math.round(photo.h * scale));
-
-    const canvas = document.createElement('canvas');
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(photo.img, 0, 0, w, h);
-
-    const imgData = ctx.getImageData(0, 0, w, h);
-    const d = imgData.data;
-
-    if (!isComparingOriginal) {
-      const f = getActiveFilm().p;
-      const exp = (f.exp + state.exp) / 100;
-      const con = (f.con + state.con) / 100;
-      const sat = Math.max(-1, (f.sat + state.sat) / 100);
-      const warm = (f.warm + state.warm) / 100;
-      const tint = f.tint / 100;
-      const fade = Math.max(0, (f.fade + state.fade) / 100);
-      const grain = Math.max(0, (f.grain + state.grain) / 100);
-      const vig = Math.max(0, (f.vig + state.vig) / 100);
-
-      // Mobile Night Rescue parameters (combine film default + user override, clamped 0..1)
-      const shLift = Math.max(0, Math.min(1, (f.shLift + state.shLift) / 100));
-      const hiRoll = Math.max(0, Math.min(1, (f.hiRoll + state.hiRoll) / 100));
-      const denoise = Math.max(0, Math.min(1, (f.denoise + state.denoise) / 100));
-      const dehaze = Math.max(0, Math.min(1, (f.dehaze + state.dehaze) / 100));
-      const hal = Math.max(0, Math.min(1, (f.hal + state.hal) / 100));
-
-      // Step A: Shadow Chroma Denoise first (clean sensor speckles before lifting shadows!)
-      if (denoise > 0.04) {
-        applyShadowChromaDenoise(d, w, h, denoise);
-      }
-
-      // Step B: Precompute exposure / contrast / night-rescue tone curve LUT (0..255 -> 0..1)
-      const expMul = Math.pow(2, exp * 1.45);
-      const conPow = Math.pow(1.0 + con * 0.72, 1.0);
-      const blackAnchor = dehaze * 0.075; // Restores deep black when night lens haze turns blacks grey
-      const toneLUT = new Float32Array(256);
-
-      for (let i = 0; i < 256; i++) {
-        let v = i / 255;
-
-        // 1. Night Dehaze black-level anchor & clear midtone stretch
-        if (dehaze > 0.01) {
-          v = Math.max(0, (v - blackAnchor) / (1 - blackAnchor));
-          v = v + dehaze * 0.14 * Math.sin(v * Math.PI) * (v - 0.42);
-        }
-
-        // 2. Nonlinear Shadow Lift with Black-Point Lock (v=0 stays 0, shadows open cleanly!)
-        if (shLift > 0.01) {
-          const shadowMask = Math.pow(1 - v, 2.35) * Math.min(1, v * 11.0);
-          v = v + shLift * 0.36 * shadowMask;
-        }
-
-        // 3. Exposure
-        v = v * expMul;
-
-        // 4. Soft-Knee Highlight Roll-Off (rescues blown-out Japanese neon signs & lanterns)
-        if (hiRoll > 0.01) {
-          const knee = 0.74 - hiRoll * 0.20;
-          if (v > knee) {
-            const over = v - knee;
-            const headroom = 1.0 - knee;
-            const comp = headroom * (1 - Math.exp(-over / (headroom * (1.05 - hiRoll * 0.45))));
-            v = knee + comp;
-          }
-        } else {
-          // Gentle filmic shoulder even without rescue
-          if (v > 0.9) v = 0.9 + (v - 0.9) / (1 + (v - 0.9) * 3);
-        }
-
-        // 5. Contrast around midpoint
-        v = ((v - 0.5) * conPow) + 0.5;
-
-        // 6. Airy Fade (lift toe subtly)
-        if (fade > 0.005) {
-          v = fade * 0.15 + v * (1 - fade * 0.15);
-        }
-
-        toneLUT[i] = Math.max(0, Math.min(1, v));
-      }
-
-      // Step C: Pixel color grading + split toning + grain + vignette
-      const rWarm = 1 + warm * 0.22;
-      const bWarm = 1 - warm * 0.22;
-      const gTint = 1 + tint * 0.14;
-      const sR = f.sR / 255, sG = f.sG / 255, sB = f.sB / 255;
-      const hR = f.hR / 255, hG = f.hG / 255, hB = f.hB / 255;
-      const satMul = 1 + sat;
-      const grainAmp = grain * 42;
-      const cx = w * 0.5, cy = h * 0.5;
-      const invRx = 1 / Math.max(1, cx), invRy = 1 / Math.max(1, cy);
-
-      let gSeed = 918273;
-      for (let y = 0; y < h; y++) {
-        const ny = (y - cy) * invRy;
-        const ny2 = ny * ny;
-        const row = y * w;
-        for (let x = 0; x < w; x++) {
-          const p = (row + x) * 4;
-          let r = toneLUT[d[p]];
-          let g = toneLUT[d[p + 1]];
-          let b = toneLUT[d[p + 2]];
-
-          // Highlight roll-off chroma protection (prevents neon magenta/yellow harsh clipping)
-          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          if (hiRoll > 0.15 && lum > 0.72) {
-            const des = Math.min(0.42, (lum - 0.72) * 1.4 * hiRoll);
-            r = r + (lum - r) * des;
-            g = g + (lum - g) * des;
-            b = b + (lum - b) * des;
-          }
-
-          // WB & Split Toning
-          r = r * rWarm + sR * (1 - lum) + hR * lum;
-          g = g * gTint + sG * (1 - lum) + hG * lum;
-          b = b * bWarm + sB * (1 - lum) + hB * lum;
-
-          // Saturation
-          const l2 = 0.299 * r + 0.587 * g + 0.114 * b;
-          r = l2 + (r - l2) * satMul;
-          g = l2 + (g - l2) * satMul;
-          b = l2 + (b - l2) * satMul;
-
-          // Vignette
-          if (vig > 0.01) {
-            const nx = (x - cx) * invRx;
-            const dist2 = nx * nx + ny2;
-            const vf = Math.max(0.28, 1 - vig * 0.52 * Math.max(0, dist2 - 0.28));
-            r *= vf; g *= vf; b *= vf;
-          }
-
-          // Film Grain (stronger in midtones, lighter in pure highlights)
-          let gn = 0;
-          if (grainAmp > 0.5) {
-            gSeed = (gSeed * 1664525 + 1013904223) >>> 0;
-            const n0 = ((gSeed & 0xFFFF) / 65535) - 0.5;
-            gn = n0 * grainAmp * (1 - Math.abs(l2 - 0.45) * 0.65);
-          }
-
-          d[p]     = Math.max(0, Math.min(255, r * 255 + gn));
-          d[p + 1] = Math.max(0, Math.min(255, g * 255 + gn));
-          d[p + 2] = Math.max(0, Math.min(255, b * 255 + gn));
-        }
-      }
-
-      ctx.putImageData(imgData, 0, 0);
-
-      // Step D: Halation / Red Night Glow (Downsampled 1/4 bright-extract + box blur + screen blend)
-      if (hal > 0.04) {
-        const hw = Math.max(16, w >> 2), hh = Math.max(16, h >> 2);
-        const hc = document.createElement('canvas');
-        hc.width = hw; hc.height = hh;
-        const hctx = hc.getContext('2d', { willReadFrequently: true });
-        hctx.drawImage(canvas, 0, 0, hw, hh);
-        const hid = hctx.getImageData(0, 0, hw, hh);
-        const hd = hid.data;
-        for (let i = 0; i < hd.length; i += 4) {
-          const lum = 0.299 * hd[i] + 0.587 * hd[i + 1] + 0.114 * hd[i + 2];
-          if (lum > 195) {
-            const k = (lum - 195) / 60;
-            hd[i]     = Math.min(255, 255 * k);
-            hd[i + 1] = Math.min(255, 118 * k);
-            hd[i + 2] = Math.min(255, 58 * k);
-          } else {
-            hd[i] = hd[i + 1] = hd[i + 2] = 0;
-          }
-        }
-        const blurredHal = fastBoxBlurRGBA(hd, hw, hh, Math.max(2, Math.round(hw * 0.025)));
-        hid.data.set(blurredHal);
-        hctx.putImageData(hid, 0, 0);
-        ctx.save();
-        ctx.globalCompositeOperation = 'screen';
-        ctx.globalAlpha = hal * 0.68;
-        ctx.drawImage(hc, 0, 0, w, h);
-        ctx.restore();
-      }
-
-      // Step E: Optical Focus System (Fast 1/4 blur + Focal-Zone Sharpening + Smooth Alpha Mask)
-      if (state.focusMode !== 'off') {
-        applyOpticalFocus(ctx, canvas, w, h);
-      }
-    }
-
-    // Compute 64-bin Histogram & Clipping stats
-    const finalData = ctx.getImageData(0, 0, w, h).data;
-    const bins = new Uint32Array(64);
-    let over = 0, under = 0;
-    const step = 4 * 4; // sample every 4th pixel for speed
-    let sampled = 0;
-    for (let i = 0; i < finalData.length; i += step) {
-      const lum = (0.299 * finalData[i] + 0.587 * finalData[i + 1] + 0.114 * finalData[i + 2]) | 0;
-      bins[lum >> 2]++;
-      if (lum >= 246) over++;
-      if (lum <= 10) under++;
-      sampled++;
-    }
-    const result = {
-      canvas,
-      histData: bins,
-      overPct: sampled ? (over / sampled * 100) : 0,
-      underPct: sampled ? (under / sampled * 100) : 0
-    };
-
-    if (gradeCache.size >= MAX_CACHE_ENTRIES) {
-      const firstKey = gradeCache.keys().next().value;
-      gradeCache.delete(firstKey);
-    }
-    gradeCache.set(key, result);
-    return { ...result, fromCache: false };
-  }
-
-  function applyOpticalFocus(ctx, baseCanvas, w, h) {
-    const mode = state.focusMode;
-    const blurAmt = state.focusBlur / 100;
-    const sharpAmt = state.focusSharp / 100;
-    const radiusPct = state.focusRadius / 100;
-    const fx = state.focusX * w;
-    const fy = state.focusY * h;
-
-    // 1. Optional Focal-Plane Subject Micro-Sharpening (lightweight 3x3 unsharp mask on crisp copy)
-    const sharpCanvas = document.createElement('canvas');
-    sharpCanvas.width = w; sharpCanvas.height = h;
-    const sctx = sharpCanvas.getContext('2d', { willReadFrequently: true });
-    sctx.drawImage(baseCanvas, 0, 0);
-
-    if (sharpAmt > 0.03) {
-      const sid = sctx.getImageData(0, 0, w, h);
-      const sd = sid.data;
-      const copy = new Uint8ClampedArray(sd);
-      const amt = sharpAmt * (mode === 'vintage' ? 0.95 : 0.65);
-      for (let y = 1; y < h - 1; y++) {
-        const row = y * w;
-        for (let x = 1; x < w - 1; x++) {
-          const i = (row + x) * 4;
-          for (let c = 0; c < 3; c++) {
-            const avg = (copy[i - 4 + c] + copy[i + 4 + c] + copy[i - w * 4 + c] + copy[i + w * 4 + c]) * 0.25;
-            const diff = copy[i + c] - avg;
-            // Threshold suppresses amplifying tiny sensor noise
-            if (Math.abs(diff) > 4) {
-              sd[i + c] = Math.max(0, Math.min(255, copy[i + c] + diff * amt));
-            }
-          }
-        }
-      }
-      sctx.putImageData(sid, 0, 0);
-    }
-
-    // 2. Fast Downsampled Bokeh / Soft-Edge Layer (1/4 res + 2-pass box blur)
-    const effectiveBlur = mode === 'vintage' ? blurAmt * 0.55 : blurAmt;
-    if (effectiveBlur > 0.02) {
-      const bw = Math.max(24, w >> 2), bh = Math.max(24, h >> 2);
-      const bc = document.createElement('canvas');
-      bc.width = bw; bc.height = bh;
-      const bctx = bc.getContext('2d', { willReadFrequently: true });
-      bctx.drawImage(baseCanvas, 0, 0, bw, bh);
-      const bid = bctx.getImageData(0, 0, bw, bh);
-      const rPx = Math.max(1, Math.round(effectiveBlur * Math.min(bw, bh) * 0.055));
-      let blurred = fastBoxBlurRGBA(bid.data, bw, bh, rPx);
-      if (effectiveBlur > 0.45) blurred = fastBoxBlurRGBA(blurred, bw, bh, Math.max(1, rPx >> 1));
-      bid.data.set(blurred);
-      bctx.putImageData(bid, 0, 0);
-
-      // Draw blurred base first
-      ctx.drawImage(bc, 0, 0, w, h);
-    }
-
-    // 3. Mask the sharpCanvas with smooth optical focal falloff
-    const maskCanvas = document.createElement('canvas');
-    maskCanvas.width = w; maskCanvas.height = h;
-    const mctx = maskCanvas.getContext('2d');
-    mctx.drawImage(sharpCanvas, 0, 0);
-    mctx.globalCompositeOperation = 'destination-in';
-
-    if (mode === 'point' || mode === 'vintage') {
-      const maxDim = Math.max(w, h);
-      const rInner = maxDim * radiusPct * (mode === 'vintage' ? 0.55 : 0.42);
-      const rOuter = rInner + maxDim * (mode === 'vintage' ? 0.50 : 0.34);
-      const grad = mctx.createRadialGradient(fx, fy, rInner * 0.35, fx, fy, rOuter);
-      grad.addColorStop(0, 'rgba(0,0,0,1)');
-      grad.addColorStop(0.55, 'rgba(0,0,0,0.92)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      mctx.fillStyle = grad;
-      mctx.fillRect(0, 0, w, h);
-    } else if (mode === 'tilt') {
-      const rad = (state.focusAngle * Math.PI) / 180;
-      const nx = -Math.sin(rad), ny = Math.cos(rad);
-      const span = Math.max(w, h) * (radiusPct * 0.9 + 0.12);
-      const grad = mctx.createLinearGradient(
-        fx - nx * span, fy - ny * span,
-        fx + nx * span, fy + ny * span
-      );
-      grad.addColorStop(0, 'rgba(0,0,0,0)');
-      grad.addColorStop(0.32, 'rgba(0,0,0,0.96)');
-      grad.addColorStop(0.5, 'rgba(0,0,0,1)');
-      grad.addColorStop(0.68, 'rgba(0,0,0,0.96)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      mctx.fillStyle = grad;
-      mctx.fillRect(0, 0, w, h);
-    }
-
-    // Composite masked sharp focal plane over blurred backdrop
-    ctx.drawImage(maskCanvas, 0, 0);
-  }
-
-  /* =========================================================
-     7. LAYER 2: FRAME COMPOSITOR & POST-CROP DATE STAMP!
-        (Fixes date stamp clipping on Vinyl OBI & Horizontal Ticket)
-     ========================================================= */
-  function drawCoverImage(ctx, srcCanvas, dx, dy, dw, dh, cropX, cropY) {
-    const sw = srcCanvas.width, sh = srcCanvas.height;
-    const srcRatio = sw / sh, dstRatio = dw / dh;
-    let cw, ch;
-    if (srcRatio > dstRatio) {
-      ch = sh; cw = sh * dstRatio;
-    } else {
-      cw = sw; ch = sw / dstRatio;
-    }
-    const maxShiftX = (sw - cw) * 0.5;
-    const maxShiftY = (sh - ch) * 0.5;
-    const sx = Math.max(0, Math.min(sw - cw, maxShiftX + cropX * maxShiftX));
-    const sy = Math.max(0, Math.min(sh - ch, maxShiftY + cropY * maxShiftY));
-    ctx.drawImage(srcCanvas, sx, sy, cw, ch, dx, dy, dw, dh);
-    return { sx, sy, cw, ch, sw, sh };
-  }
-
-  function formatQuartzDate() {
-    const raw = state.dateVal || todayIso();
-    const m = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-    if (!m) return "'27 01 14";
-    const yy = m[1].slice(2);
-    if (state.dateFmt === 'full') return `${m[1]}.${m[2]}.${m[3]}`;
-    if (state.dateFmt === 'ymd') return `${yy} ${m[2]} ${m[3]}`;
-    return `'${yy} ${m[2]} ${m[3]}`;
-  }
-
-  // Stamp 90s Quartz Date strictly INSIDE the finalized visible photo box (NEVER clipped!)
-  function drawQuartzDateStamp(ctx, rect) {
-    if (!state.dateStamp || !rect) return;
-    const label = formatQuartzDate();
-    const minSide = Math.min(rect.w, rect.h);
-    const fontSize = Math.max(12, Math.round(minSide * 0.046));
-    const padX = Math.max(10, Math.round(rect.w * 0.042));
-    const padY = Math.max(10, Math.round(rect.h * 0.042));
-    const tx = rect.x + rect.w - padX;
-    const ty = rect.y + rect.h - padY;
-
-    ctx.save();
-    ctx.font = `700 ${fontSize}px "Courier New", ui-monospace, monospace`;
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'bottom';
-    // Classic 90s quartz LED bleed glow
-    ctx.shadowColor = 'rgba(255, 78, 18, 0.88)';
-    ctx.shadowBlur = Math.max(4, fontSize * 0.38);
-    ctx.fillStyle = '#ff6d1f';
-    ctx.fillText(label, tx, ty);
-    ctx.shadowBlur = Math.max(1, fontSize * 0.12);
-    ctx.fillStyle = '#ffd59c';
-    ctx.fillText(label, tx, ty);
-    ctx.restore();
-  }
-
-  function drawZebraOverlay(ctx, rect, gradedCanvas, cropInfo) {
-    if (!state.zebra || !rect) return;
-    const gctx = gradedCanvas.getContext('2d', { willReadFrequently: true });
-    const gw = gradedCanvas.width, gh = gradedCanvas.height;
-    const c = cropInfo || { sx: 0, sy: 0, cw: gw, ch: gh, sw: gw, sh: gh };
-    const rx0 = Math.max(0, Math.floor(c.sx));
-    const ry0 = Math.max(0, Math.floor(c.sy));
-    const rcw = Math.max(1, Math.min(gw - rx0, Math.round(c.cw)));
-    const rch = Math.max(1, Math.min(gh - ry0, Math.round(c.ch)));
-    const d = gctx.getImageData(rx0, ry0, rcw, rch).data;
-    const step = Math.max(4, Math.round(Math.max(rcw, rch) / 90));
-    const scaleX = rect.w / rcw, scaleY = rect.h / rch;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(rect.x, rect.y, rect.w, rect.h);
-    ctx.clip();
-    for (let y = 0; y < rch; y += step) {
-      for (let x = 0; x < rcw; x += step) {
-        const i = (y * rcw + x) * 4;
-        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-        if (lum >= 246) {
-          ctx.fillStyle = 'rgba(255, 65, 54, 0.52)';
-          ctx.fillRect(rect.x + x * scaleX, rect.y + y * scaleY, step * scaleX, step * scaleY);
-        } else if (lum <= 10) {
-          ctx.fillStyle = 'rgba(56, 178, 255, 0.45)';
-          ctx.fillRect(rect.x + x * scaleX, rect.y + y * scaleY, step * scaleX, step * scaleY);
-        }
-      }
-    }
-    ctx.restore();
-  }
-
-  function composeOutputCanvas(maxDim, isExport) {
-    if (!photos.length) return null;
-    const frame = state.frame;
-    const fontFamily = FONT_STACKS[state.font] || FONT_STACKS.sans;
-    const out = document.createElement('canvas');
-    const ctx = out.getContext('2d');
-
-    const p0 = photos[0];
-    const g0 = buildGradedLayer(p0, maxDim);
-    let activeRect = null;
-    let activeCrop = null;
-    const cellRects = [];
-    let cacheHit = g0.fromCache;
-
-    if (frame === 'none') {
-      out.width = g0.canvas.width;
-      out.height = g0.canvas.height;
-      ctx.drawImage(g0.canvas, 0, 0);
-      activeRect = { x: 0, y: 0, w: out.width, h: out.height };
-      activeCrop = { sx: 0, sy: 0, cw: g0.canvas.width, ch: g0.canvas.height, sw: g0.canvas.width, sh: g0.canvas.height };
-      drawQuartzDateStamp(ctx, activeRect);
-      if (!isExport) drawZebraOverlay(ctx, activeRect, g0.canvas, activeCrop);
-    }
-
-    else if (frame === 'lyric') {
-      // Clean editorial lyric postcard
-      const W = Math.round(maxDim * 0.84);
-      const pad = Math.round(W * 0.065);
-      const photoW = W - pad * 2;
-      const aspect = Math.max(0.75, Math.min(1.25, g0.canvas.height / g0.canvas.width));
-      const photoH = Math.round(photoW * aspect);
-      const footerH = Math.round(W * 0.27);
-      const H = pad + photoH + footerH;
-      out.width = W; out.height = H;
-
-      ctx.fillStyle = '#f5f1e8';
-      ctx.fillRect(0, 0, W, H);
-      activeRect = { x: pad, y: pad, w: photoW, h: photoH };
-      activeCrop = drawCoverImage(ctx, g0.canvas, activeRect.x, activeRect.y, activeRect.w, activeRect.h, p0.cropX, p0.cropY);
-      // Date stamp AFTER photo crop box is finalized
-      drawQuartzDateStamp(ctx, activeRect);
-      if (!isExport) drawZebraOverlay(ctx, activeRect, g0.canvas, activeCrop);
-
-      // Clean typography in footer
-      const topY = pad + photoH + Math.round(footerH * 0.28);
-      ctx.fillStyle = '#1b1d1c';
-      ctx.font = `700 ${Math.round(W * 0.044)}px ${fontFamily}`;
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'top';
-      ctx.fillText(state.title || 'KANSAI DIARY', pad, topY, photoW * 0.72);
-
-      ctx.fillStyle = '#5a5852';
-      ctx.font = `400 ${Math.round(W * 0.030)}px ${fontFamily}`;
-      ctx.fillText(state.lyric || '', pad, topY + Math.round(W * 0.068), photoW);
-
-      ctx.fillStyle = '#8b8579';
-      ctx.font = `600 ${Math.round(W * 0.022)}px ${FONT_STACKS.mono}`;
-      ctx.textAlign = 'right';
-      ctx.fillText(getActiveFilm().name.toUpperCase(), W - pad, topY + Math.round(W * 0.012));
-    }
-
-    else if (frame === 'vinyl') {
-      // 1:1 Vinyl Sleeve with Shadowless OBI Strip on right (Date stamp avoids OBI!)
-      const S = Math.round(maxDim * 0.92);
-      out.width = S; out.height = S;
-      const obiW = Math.round(S * 0.195);
-      const photoVisibleRect = { x: 0, y: 0, w: S - obiW, h: S };
-      activeRect = photoVisibleRect;
-
-      // Draw photo across full sleeve, crop anchored cleanly
-      const vinylFullCrop = drawCoverImage(ctx, g0.canvas, 0, 0, S, S, p0.cropX, p0.cropY);
-      activeCrop = { ...vinylFullCrop, cw: vinylFullCrop.cw * ((S - obiW) / S) };
-
-      // Subtle vinyl ring wear edge
-      ctx.strokeStyle = 'rgba(255,255,255,0.10)';
-      ctx.lineWidth = Math.max(1, S * 0.003);
-      ctx.strokeRect(0, 0, S, S);
-
-      // Shadowless flat Japanese OBI side strip (right edge)
-      const obi = OBI_COLORS[state.obiIdx] || OBI_COLORS[0];
-      ctx.fillStyle = obi.bg;
-      ctx.fillRect(S - obiW, 0, obiW, S);
-
-      // Crisp hairline separator (zero drop-shadow!)
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      ctx.fillRect(S - obiW, 0, Math.max(1, Math.round(S * 0.002)), S);
-
-      // Vertical OBI text
-      const obiCenterX = S - obiW * 0.5;
-      ctx.fillStyle = obi.fg;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-
-      // Top catalog tag
-      ctx.font = `700 ${Math.round(S * 0.019)}px ${FONT_STACKS.mono}`;
-      ctx.fillText('STEREO 33⅓', obiCenterX, S * 0.07);
-      ctx.fillRect(S - obiW * 0.78, S * 0.105, obiW * 0.56, Math.max(1, S * 0.002));
-
-      // Vertical Japanese/Chinese title character by character
-      const titleChars = Array.from((state.title || '旅拍輕暗房').slice(0, 12));
-      const vFontSize = Math.round(S * 0.044);
-      ctx.font = `700 ${vFontSize}px ${fontFamily}`;
-      const lineStep = vFontSize * 1.18;
-      const startY = S * 0.18;
-      titleChars.forEach((ch, idx) => {
-        if (startY + idx * lineStep < S * 0.74) {
-          ctx.fillText(ch, obiCenterX, startY + idx * lineStep);
-        }
-      });
-
-      // Bottom artist & film stock on OBI
-      ctx.fillRect(S - obiW * 0.78, S * 0.80, obiW * 0.56, Math.max(1, S * 0.002));
-      ctx.font = `600 ${Math.round(S * 0.018)}px ${FONT_STACKS.mono}`;
-      ctx.fillText(getActiveFilm().name.toUpperCase(), obiCenterX, S * 0.85);
-      ctx.font = `400 ${Math.round(S * 0.016)}px ${fontFamily}`;
-      ctx.fillText((state.artist || 'SIDE A').slice(0, 14), obiCenterX, S * 0.905, obiW * 0.86);
-
-      // CRITICAL FIX: Stamp 90s Quartz Date inside photoVisibleRect (LEFT of OBI strip!) so it is NEVER clipped!
-      drawQuartzDateStamp(ctx, photoVisibleRect);
-      if (!isExport) drawZebraOverlay(ctx, photoVisibleRect, g0.canvas, activeCrop);
-    }
-
-    else if (frame === 'ticket') {
-      // Horizontal Boarding Pass / Railway Stub (16:9 wide ratio)
-      const W = maxDim;
-      const H = Math.round(W * 0.54);
-      out.width = W; out.height = H;
-      const accent = OBI_COLORS[state.ticketIdx] || OBI_COLORS[2];
-
-      // Ticket paper background
-      ctx.fillStyle = '#f2ede2';
-      ctx.fillRect(0, 0, W, H);
-
-      // Top color band
-      const bandH = Math.round(H * 0.11);
-      ctx.fillStyle = accent.bg;
-      ctx.fillRect(0, 0, W, bandH);
-      ctx.fillStyle = accent.fg;
-      ctx.font = `700 ${Math.round(H * 0.045)}px ${FONT_STACKS.mono}`;
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText('BOARDING PASS · KANSAI DARKROOM', W * 0.032, bandH * 0.52);
-      ctx.textAlign = 'right';
-      ctx.fillText(getActiveFilm().name.toUpperCase(), W * 0.968, bandH * 0.52);
-
-      // Left Photo Window (62% width) + Right Stub (38% width)
-      const pad = Math.round(H * 0.055);
-      const splitX = Math.round(W * 0.635);
-      activeRect = {
-        x: pad,
-        y: bandH + pad,
-        w: splitX - pad * 1.65,
-        h: H - bandH - pad * 2
-      };
-      activeCrop = drawCoverImage(ctx, g0.canvas, activeRect.x, activeRect.y, activeRect.w, activeRect.h, p0.cropX, p0.cropY);
-
-      // CRITICAL FIX: Stamp 90s Quartz Date inside the horizontal ticket photo window AFTER crop!
-      drawQuartzDateStamp(ctx, activeRect);
-      if (!isExport) drawZebraOverlay(ctx, activeRect, g0.canvas, activeCrop);
-
-      // Perforation dashed line + side punch notches
-      ctx.save();
-      ctx.strokeStyle = '#c5bdb0';
-      ctx.lineWidth = Math.max(1, W * 0.0022);
-      ctx.setLineDash([Math.round(H * 0.02), Math.round(H * 0.018)]);
-      ctx.beginPath(); ctx.moveTo(splitX, bandH + 4); ctx.lineTo(splitX, H - 4); ctx.stroke();
-      ctx.restore();
-
-      ctx.fillStyle = '#0e1411';
-      const notchR = Math.round(H * 0.038);
-      ctx.beginPath(); ctx.arc(splitX, H, notchR, Math.PI, 0); ctx.fill();
-
-      // Right Stub Metadata
-      const sx = splitX + Math.round(W * 0.032);
-      const sw = W - sx - pad;
-      ctx.fillStyle = '#1b1d1c';
-      ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-      ctx.font = `800 ${Math.round(H * 0.115)}px ${FONT_STACKS.mono}`;
-      ctx.fillText((state.fromCode || 'KIX').toUpperCase(), sx, bandH + pad);
-      ctx.fillStyle = accent.bg;
-      ctx.font = `700 ${Math.round(H * 0.055)}px ${FONT_STACKS.mono}`;
-      ctx.fillText('→', sx, bandH + pad + H * 0.145);
-      ctx.fillStyle = '#1b1d1c';
-      ctx.font = `800 ${Math.round(H * 0.115)}px ${FONT_STACKS.mono}`;
-      ctx.fillText((state.toCode || 'MAIZURU').toUpperCase(), sx + Math.round(H * 0.08), bandH + pad + H * 0.125, sw - H * 0.08);
-
-      ctx.fillStyle = '#5e594f';
-      ctx.font = `600 ${Math.round(H * 0.042)}px ${fontFamily}`;
-      ctx.fillText(state.flightNo || 'HARUKA 21', sx, bandH + pad + H * 0.30, sw);
-      ctx.fillStyle = '#7c766b';
-      ctx.font = `500 ${Math.round(H * 0.036)}px ${FONT_STACKS.mono}`;
-      ctx.fillText((state.dateVal || todayIso()).replace(/-/g, '.'), sx, bandH + pad + H * 0.39, sw);
-
-      // Decorative barcode
-      const bcY = H - pad - Math.round(H * 0.16);
-      const bcH = Math.round(H * 0.14);
-      ctx.fillStyle = '#1f2120';
-      let bx = sx;
-      const pattern = [3,2,5,2,2,4,3,2,6,2,3,2,4,3,2,5,2,3,4,2,3,2,5];
-      let pi = 0;
-      while (bx < sx + sw - 4) {
-        const bw = Math.max(2, Math.round(pattern[pi % pattern.length] * (W / 1100)));
-        if (pi % 2 === 0) ctx.fillRect(bx, bcY, bw, bcH);
-        bx += bw + Math.max(1, Math.round(W / 600));
-        pi++;
-      }
-    }
-
-    else if (frame === 'collage2' || frame === 'collage4') {
-      const count = frame === 'collage2' ? 2 : 4;
-      const W = Math.round(maxDim * 0.9);
-      const H = frame === 'collage2' ? Math.round(W * 1.18) : Math.round(W * 1.12);
-      out.width = W; out.height = H;
-
-      // Film contact sheet dark paper
-      ctx.fillStyle = '#121514';
-      ctx.fillRect(0, 0, W, H);
-      const pad = Math.round(W * 0.055);
-      const gap = Math.round(W * 0.028);
-      const headerH = Math.round(W * 0.075);
-      const footerH = Math.round(W * 0.08);
-
-      // Sprocket / film edge markings
-      ctx.fillStyle = '#c89b54';
-      ctx.font = `700 ${Math.round(W * 0.022)}px ${FONT_STACKS.mono}`;
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText(`◀ ${getActiveFilm().name.toUpperCase()}  ·  CONTACT SHEET`, pad, headerH * 0.56);
-      ctx.textAlign = 'right';
-      ctx.fillText(formatQuartzDate(), W - pad, headerH * 0.56);
-
-      const areaW = W - pad * 2;
-      const areaH = H - headerH - footerH;
-
-      for (let i = 0; i < count; i++) {
-        let rx, ry, rw, rh;
-        if (count === 2) {
-          rw = areaW;
-          rh = (areaH - gap) / 2;
-          rx = pad;
-          ry = headerH + i * (rh + gap);
-        } else {
-          rw = (areaW - gap) / 2;
-          rh = (areaH - gap) / 2;
-          rx = pad + (i % 2) * (rw + gap);
-          ry = headerH + Math.floor(i / 2) * (rh + gap);
-        }
-        const rect = { x: rx, y: ry, w: rw, h: rh, slotIdx: i };
-        cellRects.push(rect);
-
-        const p = photos[i] || photos[0];
-        const g = buildGradedLayer(p, Math.round(maxDim * 0.72));
-        cacheHit = cacheHit && g.fromCache;
-        const cellCrop = drawCoverImage(ctx, g.canvas, rx, ry, rw, rh, p.cropX, p.cropY);
-        if (i === selectedSlot) activeCrop = cellCrop;
-
-        // Stamp date ONLY on last frame (clean contact sheet feel, zero clipping)
-        if (i === count - 1) drawQuartzDateStamp(ctx, rect);
-
-        // Preview-only highlight border for selected collage slot
-        if (!isExport && i === selectedSlot) {
-          ctx.save();
-          ctx.strokeStyle = swapSourceSlot === i ? '#e8b34a' : '#d97a38';
-          ctx.lineWidth = Math.max(3, W * 0.008);
-          ctx.strokeRect(rx + 2, ry + 2, rw - 4, rh - 4);
-          ctx.restore();
-        }
-      }
-      activeRect = cellRects[selectedSlot] || cellRects[0];
-
-      ctx.fillStyle = '#8b938d';
-      ctx.font = `600 ${Math.round(W * 0.021)}px ${FONT_STACKS.mono}`;
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText((state.title || 'KANSAI DARKROOM').slice(0, 26), pad, H - footerH * 0.48);
-      ctx.textAlign = 'right';
-      ctx.fillText(`FRAME 01–0${count}`, W - pad, H - footerH * 0.48);
-    }
-
-    // Preview-only Focus Zone Ring (when actively adjusting focus sliders with guide on)
-    if (!isExport && showFocusMaskTemp && state.focusGuide && state.focusMode !== 'off' && activeRect) {
-      drawFocusGuideOverlay(ctx, activeRect, activeCrop);
-    }
-
-    return { canvas: out, activeRect, activeCrop, cellRects, g0, cacheHit };
-  }
-
-  function drawFocusGuideOverlay(ctx, rect, crop) {
-    let fx = rect.x + state.focusX * rect.w;
-    let fy = rect.y + state.focusY * rect.h;
-    if (crop && crop.cw > 0 && crop.ch > 0) {
-      fx = rect.x + ((state.focusX * crop.sw - crop.sx) / crop.cw) * rect.w;
-      fy = rect.y + ((state.focusY * crop.sh - crop.sy) / crop.ch) * rect.h;
-    }
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(rect.x, rect.y, rect.w, rect.h);
-    ctx.clip();
-    ctx.strokeStyle = 'rgba(232, 179, 74, 0.85)';
-    ctx.lineWidth = Math.max(1.5, rect.w * 0.004);
-    ctx.setLineDash([6, 5]);
-    if (state.focusMode === 'point' || state.focusMode === 'vintage') {
-      const r = Math.max(rect.w, rect.h) * (state.focusRadius / 100) * 0.45;
-      ctx.beginPath(); ctx.arc(fx, fy, r, 0, Math.PI * 2); ctx.stroke();
-    } else if (state.focusMode === 'tilt') {
-      const rad = (state.focusAngle * Math.PI) / 180;
-      const dx = Math.cos(rad) * Math.max(rect.w, rect.h);
-      const dy = Math.sin(rad) * Math.max(rect.w, rect.h);
-      const nx = -Math.sin(rad), ny = Math.cos(rad);
-      const halfBand = Math.max(rect.w, rect.h) * (state.focusRadius / 100) * 0.35;
-      ctx.beginPath();
-      ctx.moveTo(fx - dx + nx * halfBand, fy - dy + ny * halfBand);
-      ctx.lineTo(fx + dx + nx * halfBand, fy + dy + ny * halfBand);
-      ctx.moveTo(fx - dx - nx * halfBand, fy - dy - ny * halfBand);
-      ctx.lineTo(fx + dx - nx * halfBand, fy + dy - ny * halfBand);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  /* =========================================================
-     8. RENDER SCHEDULER (DRAFT 420px -> CRISP 800px)
-     ========================================================= */
-  function requestRender(mode = 'layout') {
-    // mode: 'layout' (instant 800px using Layer-1 cache), 'draft' (fast 420px while dragging slider), 'crisp' (full 800px)
-    if (!photos.length) return;
-    if (mode === 'draft') {
-      pendingDraft = true;
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => {
-        pendingDraft = false;
-        runRender(800);
-      }, 170);
-    } else {
-      pendingDraft = false;
-      clearTimeout(settleTimer);
-    }
-
-    if (!rafId) {
-      rafId = requestAnimationFrame(() => {
-        rafId = 0;
-        runRender(pendingDraft ? 420 : 800);
-      });
-    }
-  }
-
-  function runRender(maxDim) {
-    if (!photos.length) return;
-    const t0 = performance.now();
-    const res = composeOutputCanvas(maxDim, false);
-    if (!res) return;
-
-    const preview = document.getElementById('previewCanvas');
-    preview.style.display = 'block';
-    document.getElementById('emptyState').style.display = 'none';
-    preview.width = res.canvas.width;
-    preview.height = res.canvas.height;
-    preview.getContext('2d').drawImage(res.canvas, 0, 0);
-
-    lastPhotoRect = res.activeRect;
-    lastCropInfo = res.activeCrop;
-    lastCellRects = res.cellRects;
-
-    const ms = Math.max(1, Math.round(performance.now() - t0));
-    const badge = document.getElementById('perfBadge');
-    badge.textContent = res.cacheHit
-      ? `快取命中 · ${ms}ms`
-      : (maxDim <= 450 ? `極速預覽 ${maxDim}px · ${ms}ms` : `清晰預覽 ${maxDim}px · ${ms}ms`);
-
-    if (state.histOpen && res.g0) {
-      drawHistogram(res.g0);
-    }
-  }
-
-  function drawHistogram(g0) {
-    const hc = document.getElementById('histCanvas');
-    const ctx = hc.getContext('2d');
-    const W = hc.width, H = hc.height;
-    ctx.clearRect(0, 0, W, H);
-    const bins = g0.histData;
-    let maxV = 1;
-    for (let i = 0; i < 64; i++) if (bins[i] > maxV) maxV = bins[i];
-    const bw = W / 64;
-    for (let i = 0; i < 64; i++) {
-      const h = (bins[i] / maxV) * (H - 4);
-      ctx.fillStyle = i < 6 ? '#5fa8e6' : (i > 58 ? '#e86858' : '#a8c7b6');
-      ctx.fillRect(i * bw, H - h, Math.max(1.5, bw - 0.5), h);
-    }
-    const over = g0.overPct.toFixed(1), under = g0.underPct.toFixed(1);
-    let tip = '曝光平衡良好。';
-    if (g0.overPct > 6 && g0.underPct > 18) tip = '夜景大光比：建議拉高「壓高光」與「提暗部」。';
-    else if (g0.overPct > 6) tip = '燈牌／高光偏爆：建議開啟「夜救・壓光保燈牌」。';
-    else if (g0.underPct > 25) tip = '環境暗部偏多：建議調高「暗部提亮」與「去彩噪」。';
-    document.getElementById('histInfo').innerHTML = `<b>高光溢出 ${over}%</b> · <b>暗部死黑 ${under}%</b><br>${tip}`;
-  }
-
-  /* =========================================================
-     9. INTERACTIVE GESTURES: DRAG CROP PAN & TAP-TO-FOCUS
-     ========================================================= */
-  function clientToCanvasCoords(clientX, clientY) {
-    const preview = document.getElementById('previewCanvas');
-    const r = preview.getBoundingClientRect();
-    if (!r.width || !r.height) return null;
-    const x = (clientX - r.left) * (preview.width / r.width);
-    const y = (clientY - r.top) * (preview.height / r.height);
-    return { x, y, domX: clientX - r.left, domY: clientY - r.top, rect: r };
-  }
-
-  function showAfReticleAt(domX, domY) {
-    const vp = document.getElementById('canvasViewport');
-    const preview = document.getElementById('previewCanvas');
-    const vpR = vp.getBoundingClientRect();
-    const pvR = preview.getBoundingClientRect();
-    const relX = (pvR.left - vpR.left) + domX;
-    const relY = (pvR.top - vpR.top) + domY;
-    const ret = document.getElementById('afReticle');
-    ret.style.left = `${relX}px`;
-    ret.style.top = `${relY}px`;
-    const fStop = (5.6 - (state.focusBlur / 100) * 4.2).toFixed(1);
-    const modeTag = state.focusMode === 'tilt' ? 'TILT' : (state.focusMode === 'vintage' ? 'CRISP' : 'AF');
-    document.getElementById('afReadout').textContent = `${modeTag} · f/${fStop}`;
-    ret.classList.add('is-visible');
-    clearTimeout(afFadeTimer);
-    afFadeTimer = setTimeout(() => ret.classList.remove('is-visible'), 1450);
-  }
-
-  function setupViewportGestures() {
-    const vp = document.getElementById('canvasViewport');
-    const grid = document.getElementById('cropGridOverlay');
-    let dragging = false;
-    let startX = 0, startY = 0;
-    let initCropX = 0, initCropY = 0;
-    let moved = false;
-
-    const getTargetPhoto = () => {
-      if (state.frame === 'collage2' || state.frame === 'collage4') {
-        return photos[selectedSlot] || photos[0];
-      }
-      return photos[0];
-    };
-
-    vp.addEventListener('pointerdown', (e) => {
-      if (!photos.length) return;
-      const pt = clientToCanvasCoords(e.clientX, e.clientY);
-      if (!pt) return;
-
-      // In collage mode, tapping inside a cell selects or swaps that cell
-      if (lastCellRects.length) {
-        const hit = lastCellRects.find(c => pt.x >= c.x && pt.x <= c.x + c.w && pt.y >= c.y && pt.y <= c.y + c.h);
-        if (hit && hit.slotIdx !== selectedSlot) {
-          if (swapSourceSlot >= 0) {
-            performSlotSwap(swapSourceSlot, hit.slotIdx);
-            return;
-          }
-          selectedSlot = hit.slotIdx;
-          renderCollageBar();
-          requestRender('layout');
-        }
-      }
-
-      if (interactMode === 'focus') {
-        if (state.focusMode === 'off') {
-          state.focusMode = 'point';
-          syncControlsFromState();
-        }
-        const box = lastPhotoRect || { x: 0, y: 0, w: pt.rect.width, h: pt.rect.height };
-        const nx = Math.max(0.02, Math.min(0.98, (pt.x - box.x) / Math.max(1, box.w)));
-        const ny = Math.max(0.02, Math.min(0.98, (pt.y - box.y) / Math.max(1, box.h)));
-        if (lastCropInfo && lastCropInfo.sw > 0 && lastCropInfo.sh > 0) {
-          state.focusX = Math.max(0.02, Math.min(0.98, (lastCropInfo.sx + nx * lastCropInfo.cw) / lastCropInfo.sw));
-          state.focusY = Math.max(0.02, Math.min(0.98, (lastCropInfo.sy + ny * lastCropInfo.ch) / lastCropInfo.sh));
-        } else {
-          state.focusX = nx;
-          state.focusY = ny;
-        }
-        haptic(10);
-        showAfReticleAt(pt.domX, pt.domY);
-        triggerTempFocusMask();
-        scheduleSaveState();
-        requestRender('crisp');
-        return;
-      }
-
-      dragging = true;
-      moved = false;
-      startX = e.clientX; startY = e.clientY;
-      const tp = getTargetPhoto();
-      initCropX = tp.cropX; initCropY = tp.cropY;
-      vp.setPointerCapture(e.pointerId);
-    });
-
-    vp.addEventListener('pointermove', (e) => {
-      if (!dragging || !photos.length) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-        moved = true;
-        grid.classList.add('is-visible');
-      }
-      const tp = getTargetPhoto();
-      // Natural drag direction: dragging right moves image right (reduces cropX)
-      tp.cropX = Math.max(-1, Math.min(1, initCropX - dx / 130));
-      tp.cropY = Math.max(-1, Math.min(1, initCropY - dy / 130));
-      // Layer-1 cache is preserved -> zero-lag smooth pan!
-      requestRender('layout');
-    });
-
-    const endDrag = () => {
-      if (!dragging) return;
-      dragging = false;
-      grid.classList.remove('is-visible');
-      if (moved) haptic(6);
-    };
-    vp.addEventListener('pointerup', endDrag);
-    vp.addEventListener('pointercancel', endDrag);
-  }
-
-  function triggerTempFocusMask() {
-    showFocusMaskTemp = true;
-    clearTimeout(focusMaskTimer);
-    focusMaskTimer = setTimeout(() => {
-      showFocusMaskTemp = false;
-      requestRender('layout');
-    }, 900);
-  }
-
-  /* =========================================================
-     10. COLLAGE SINGLE-SLOT REPLACE & SWAP
-     ========================================================= */
-  function renderCollageBar() {
-    const isCollage = state.frame === 'collage2' || state.frame === 'collage4';
-    const bar = document.getElementById('collageBar');
-    bar.classList.toggle('is-open', isCollage);
-    if (!isCollage) { swapSourceSlot = -1; return; }
-
-    const count = state.frame === 'collage2' ? 2 : 4;
-    if (selectedSlot >= count) selectedSlot = 0;
-
-    const row = document.getElementById('collageSlotsRow');
-    row.innerHTML = '';
-    for (let i = 0; i < count; i++) {
-      const btn = document.createElement('button');
-      btn.className = 'slot-chip' + (i === selectedSlot ? ' is-selected' : '') + (i === swapSourceSlot ? ' is-swap-src' : '');
-      const hasOwn = Boolean(photos[i]);
-      btn.innerHTML = `<b>格 ${i + 1}</b><span>${hasOwn ? '已裝入' : '沿用圖1'}</span>`;
-      btn.onclick = () => {
-        if (swapSourceSlot >= 0 && swapSourceSlot !== i) {
-          performSlotSwap(swapSourceSlot, i);
-          return;
-        }
-        selectedSlot = i;
-        haptic(6);
-        renderCollageBar();
-        requestRender('layout');
-      };
-      row.appendChild(btn);
-    }
-    const swapBtn = document.getElementById('btnSlotSwap');
-    swapBtn.classList.toggle('is-on', swapSourceSlot >= 0);
-    swapBtn.textContent = swapSourceSlot >= 0 ? '取消交換' : '交換位置';
-    document.getElementById('collageHint').textContent = swapSourceSlot >= 0
-      ? `請點選要與「格 ${swapSourceSlot + 1}」交換的目標格`
-      : `目前選中：格 ${selectedSlot + 1}（可拖移構圖、單格換圖或交換）`;
-  }
-
-  function performSlotSwap(a, b) {
-    if (!photos.length) return;
-    while (photos.length <= Math.max(a, b)) {
-      const base = photos[0];
-      photos.push({ ...base, id: base.id + '_c' + photos.length, cropX: 0, cropY: 0 });
-    }
-    const tmp = photos[a];
-    photos[a] = photos[b];
-    photos[b] = tmp;
-    selectedSlot = b;
-    swapSourceSlot = -1;
-    haptic([8, 20, 8]);
-    showToast(`已交換格 ${a + 1} 與格 ${b + 1}`);
-    renderCollageBar();
-    requestRender('layout');
-  }
-
-  /* =========================================================
-     11. EXPORT & NATIVE MOBILE WEB SHARE
-     ========================================================= */
-  async function generateExportBlob() {
-    const outRes = composeOutputCanvas(1600, true);
-    if (!outRes) return null;
-    return new Promise((resolve) => {
-      outRes.canvas.toBlob((blob) => resolve(blob), 'image/jpeg', 0.93);
-    });
-  }
-
-  function fireShutterFx() {
-    const flash = document.getElementById('shutterFlash');
-    flash.classList.remove('is-firing');
-    void flash.offsetWidth;
-    flash.classList.add('is-firing');
-    haptic([12, 28, 18]);
-    state.expLeft = state.expLeft <= 1 ? 27 : state.expLeft - 1;
-    document.getElementById('expCounter').textContent = String(state.expLeft).padStart(2, '0');
-    scheduleSaveState();
-  }
-
-  async function handleExportDownload() {
-    if (!photos.length) { showToast('請先裝入相片'); return; }
-    fireShutterFx();
-    showToast('沖印 1600px 高清相片中…');
-    const blob = await generateExportBlob();
-    if (!blob) return;
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    const stamp = (state.dateVal || todayIso()).replace(/-/g, '');
-    a.href = url;
-    a.download = `kansai_${state.filmId}_${stamp}.jpg`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    showToast('出片完成！已儲存至下載資料夾');
-  }
-
-  async function handleNativeShare() {
-    if (!photos.length) { showToast('請先裝入相片'); return; }
-    fireShutterFx();
-    const blob = await generateExportBlob();
-    if (!blob) return;
-    const stamp = (state.dateVal || todayIso()).replace(/-/g, '');
-    const file = new File([blob], `kansai_${state.filmId}_${stamp}.jpg`, { type: 'image/jpeg' });
-    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-      try {
-        await navigator.share({
-          files: [file],
-          title: `旅拍輕暗房 · ${getActiveFilm().name}`,
-          text: state.title || 'Kansai Darkroom'
-        });
-        showToast('已開啟系統分享選單');
-        return;
-      } catch (err) {
-        if (err && err.name === 'AbortError') return;
-      }
-    }
-    // Graceful fallback
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = file.name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    showToast('此瀏覽器不支援檔案直傳，已改為直接下載');
-  }
-
-  /* =========================================================
-     12. MY RECIPES (4 PERSISTENT SLOTS)
-     ========================================================= */
-  const RECIPE_KEYS = [
-    'filmId','exp','con','sat','warm','vig','grain','fade',
-    'shLift','hiRoll','denoise','dehaze','hal',
-    'focusMode','focusBlur','focusRadius','focusSharp','focusAngle',
-    'frame','font','obiIdx','ticketIdx','dateStamp','dateFmt'
-  ];
-
-  function renderRecipes() {
-    const grid = document.getElementById('recipesGrid');
-    grid.innerHTML = '';
-    recipes.forEach((rec, idx) => {
-      const box = document.createElement('div');
-      box.className = 'recipe-slot' + (rec ? ' is-filled' : '');
-      const filmObj = rec ? FILMS.find(f => f.id === rec.data.filmId) : null;
-      const meta = rec ? `${filmObj ? filmObj.name : ''} · ${rec.data.frame}` : '點擊「存」記住目前設定';
-
-      box.innerHTML = `
-        <button class="recipe-apply" data-idx="${idx}">
-          <div class="recipe-name">${rec ? escapeHtml(rec.name) : `配方 ${idx + 1}`}</div>
-          <div class="recipe-meta">${escapeHtml(meta)}</div>
+      <div class="top-actions">
+        <label class="hw-btn" for="fileInput" title="載入主照片">
+          <span>裝片</span>
+        </label>
+        <input id="fileInput" type="file" accept="image/*" hidden />
+        <input id="collageFilesInput" type="file" accept="image/*" multiple hidden />
+
+        <button id="tipsToggleBtn" class="hw-btn flash-btn" type="button" aria-expanded="false" title="開啟底片盒拍攝小抄">
+          <span class="flash-lamp" aria-hidden="true"></span>
+          <span>小抄</span>
         </button>
-        <div class="recipe-btns">
-          <button class="recipe-mini-btn" data-save="${idx}">存</button>
-          ${rec ? `<button class="recipe-mini-btn" data-del="${idx}">刪</button>` : ''}
+
+        <button id="exportBtn" class="hw-btn shutter-btn" type="button" disabled title="沖印輸出照片">
+          <span>出片</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 富士綠機身飾條 -->
+    <div class="fuji-stripe" aria-hidden="true">
+      <span class="stripe-brand">SIMPLE DARKROOM 400</span>
+      <span class="stripe-spec">DAILY · LOCAL · ARTIST</span>
+    </div>
+
+    <!-- 中央取景／相紙台 -->
+    <main class="stage-area" id="stageArea">
+      <div id="emptyState" class="viewfinder-empty" role="button" tabindex="0">
+        <div class="vf-bracket tl"></div>
+        <div class="vf-bracket tr"></div>
+        <div class="vf-bracket bl"></div>
+        <div class="vf-bracket br"></div>
+        <div class="vf-cross">+</div>
+        <p class="vf-title">裝入相片開始沖印</p>
+        <p class="vf-desc">純本機離線運算・日常底片、地區感性與攝影師風格・長按看原圖</p>
+        <span class="vf-cta">點此選擇相片</span>
+      </div>
+
+      <div id="canvasWrap" class="canvas-wrap hidden">
+        <canvas id="previewCanvas"></canvas>
+        <div id="compareBadge" class="compare-badge hidden">ORIGINAL</div>
+        <div id="compareHint" class="compare-hint">長按對照原圖</div>
+      </div>
+    </main>
+
+    <!-- 底部機身操作區 -->
+    <section class="control-deck">
+      <nav class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-panel="film" role="tab" aria-selected="true">底片捲</button>
+        <button class="mode-tab" data-panel="adjust" role="tab" aria-selected="false">暗房微調</button>
+        <button class="mode-tab" data-panel="frame" role="tab" aria-selected="false">相紙與字體</button>
+      </nav>
+
+      <!-- 面板 1：底片捲（日常 7 + 地區感性 5 + 攝影師 5 = 17 捲） -->
+      <div id="panel-film" class="deck-panel active">
+        <div class="film-toolbar">
+          <div class="cat-pills" role="group" aria-label="濾鏡分類">
+            <button class="cat-pill active" data-cat="all" type="button">全部</button>
+            <button class="cat-pill" data-cat="daily" type="button">日常</button>
+            <button class="cat-pill" data-cat="regional" type="button">地區感性</button>
+            <button class="cat-pill" data-cat="artist" type="button">攝影師</button>
+          </div>
+          <button id="autoBtn" class="pill-btn" type="button">
+            <span class="dot"></span>自動校正
+          </button>
         </div>
-      `;
-      box.querySelector('.recipe-apply').onclick = () => {
-        if (!rec) { saveRecipeSlot(idx); return; }
-        Object.assign(state, rec.data);
-        haptic(10);
-        syncControlsFromState();
-        scheduleSaveState();
-        requestRender('crisp');
-        showToast(`已套用「${rec.name}」`);
-      };
-      box.querySelector(`[data-save="${idx}"]`).onclick = () => saveRecipeSlot(idx);
-      const delBtn = box.querySelector(`[data-del="${idx}"]`);
-      if (delBtn) delBtn.onclick = () => {
-        recipes[idx] = null;
-        persistRecipes();
-        renderRecipes();
-        showToast(`已清空配方 ${idx + 1}`);
-      };
-      grid.appendChild(box);
-    });
-  }
 
-  function saveRecipeSlot(idx) {
-    const defName = recipes[idx] ? recipes[idx].name : `${getActiveFilm().name}`;
-    const name = prompt(`儲存至「配方 ${idx + 1}」，請輸入簡短名稱：`, defName);
-    if (name === null) return;
-    const clean = name.trim() || defName;
-    const data = {};
-    RECIPE_KEYS.forEach(k => data[k] = state[k]);
-    recipes[idx] = { name: clean, data };
-    persistRecipes();
-    haptic([8, 20, 8]);
-    renderRecipes();
-    showToast(`已存為「${clean}」`);
-  }
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  }
-
-  /* =========================================================
-     13. AUTO NIGHT DIAGNOSTIC (ONE-TAP RESCUE FOR OLD PHONES)
-     ========================================================= */
-  function runAutoNightDiagnose() {
-    if (!photos.length) { showToast('請先載入相片再診斷'); return; }
-    const g0 = buildGradedLayer(photos[0], 320);
-    const over = g0.overPct, under = g0.underPct;
-    if (over > 5 && under > 18) {
-      state.shLift = 48; state.hiRoll = 72; state.denoise = 48; state.dehaze = 18;
-      showToast('偵測到大光比夜景：已同時提暗部、壓高光並啟用去彩噪');
-    } else if (over > 5) {
-      state.hiRoll = 80; state.shLift = 20; state.denoise = 25; state.exp = -6;
-      showToast('偵測到燈牌過亮：已啟動高光軟膝壓制');
-    } else if (under > 22) {
-      state.shLift = 65; state.denoise = 60; state.dehaze = 16; state.exp = 10;
-      showToast('偵測到環境過暗：已提亮暗部並清除暗部彩噪');
-    } else {
-      state.shLift = 24; state.hiRoll = 30; state.denoise = 30; state.dehaze = 14;
-      showToast('已套用均衡夜景清晰化微調');
-    }
-    haptic(12);
-    syncControlsFromState();
-    scheduleSaveState();
-    requestRender('crisp');
-  }
-
-  /* =========================================================
-     14. UI RENDERING & BINDING
-     ========================================================= */
-  function renderFilmGrid() {
-    const grid = document.getElementById('filterGrid');
-    grid.innerHTML = '';
-    const list = state.cat === 'all' ? FILMS : FILMS.filter(f => f.cat === state.cat);
-    list.forEach(f => {
-      const btn = document.createElement('button');
-      btn.className = 'filter-card' + (f.id === state.filmId ? ' is-active' : '');
-      btn.innerHTML = `
-        <div class="filter-head">
-          <span class="filter-name">${f.rescue ? '<span class="filter-rescue-badge">夜救</span>' : ''}${f.name}</span>
-          <span class="filter-swatch" style="background:linear-gradient(90deg,${f.sw[0]},${f.sw[1]});"></span>
+        <div class="inline-slider intensity-row">
+          <label for="intensitySlider">濾鏡濃度</label>
+          <input id="intensitySlider" type="range" min="0" max="100" value="88" />
+          <span id="intensityVal" class="mono-val">88%</span>
         </div>
-        <div class="filter-tag">${f.desc}</div>
-      `;
-      btn.onclick = () => selectFilm(f.id);
-      grid.appendChild(btn);
-    });
-    const cur = getActiveFilm();
-    document.getElementById('winderReadout').textContent = `${cur.name} · ${cur.desc.split('·')[0].trim()}`;
-  }
 
-  function selectFilm(id) {
-    state.filmId = id;
-    haptic(8);
-    renderFilmGrid();
-    updatePromptBuilder();
-    scheduleSaveState();
-    requestRender('crisp');
-  }
+        <div class="winder-housing">
+          <div class="winder-teeth top" aria-hidden="true"></div>
+          <div id="filmWheel" class="film-wheel" role="listbox" aria-label="底片選擇撥輪"></div>
+          <div class="winder-teeth bottom" aria-hidden="true"></div>
+        </div>
+      </div>
 
-  function stepFilm(delta) {
-    const idx = FILMS.findIndex(f => f.id === state.filmId);
-    const next = (idx + delta + FILMS.length) % FILMS.length;
-    selectFilm(FILMS[next].id);
-  }
+      <!-- 面板 2：暗房微調 -->
+      <div id="panel-adjust" class="deck-panel">
+        <div class="panel-header-row">
+          <div class="crop-group" role="group" aria-label="裁切比例">
+            <button class="chip-btn active" data-crop="orig" type="button">原圖</button>
+            <button class="chip-btn" data-crop="3:2" type="button">3:2</button>
+            <button class="chip-btn" data-crop="4:5" type="button">4:5</button>
+            <button class="chip-btn" data-crop="1:1" type="button">1:1</button>
+          </div>
+          <button id="resetAdjustBtn" class="text-btn" type="button">重設參數</button>
+        </div>
 
-  function renderSwatches() {
-    const renderRow = (elId, key) => {
-      const wrap = document.getElementById(elId);
-      wrap.innerHTML = '';
-      OBI_COLORS.forEach((c, idx) => {
-        const dot = document.createElement('button');
-        dot.className = 'color-dot' + (state[key] === idx ? ' is-active' : '');
-        dot.style.background = c.bg;
-        dot.title = c.name;
-        dot.onclick = () => {
-          state[key] = idx;
-          haptic(6);
-          renderSwatches();
-          scheduleSaveState();
-          // Layer-1 color cache hit -> instant layout update!
-          requestRender('layout');
-        };
-        wrap.appendChild(dot);
-      });
-    };
-    renderRow('obiSwatches', 'obiIdx');
-    renderRow('ticketSwatches', 'ticketIdx');
-  }
+        <div class="sliders-scroll">
+          <div class="slider-row">
+            <label for="slExposure">曝光</label>
+            <input id="slExposure" type="range" min="-100" max="100" value="0" />
+            <span id="valExposure" class="mono-val">0</span>
+          </div>
+          <div class="slider-row">
+            <label for="slHighlights">高光拉回</label>
+            <input id="slHighlights" type="range" min="-100" max="100" value="0" />
+            <span id="valHighlights" class="mono-val">0</span>
+          </div>
+          <div class="slider-row">
+            <label for="slShadows">陰影提亮</label>
+            <input id="slShadows" type="range" min="-100" max="100" value="0" />
+            <span id="valShadows" class="mono-val">0</span>
+          </div>
+          <div class="slider-row">
+            <label for="slTemp">色溫</label>
+            <input id="slTemp" type="range" min="-100" max="100" value="0" />
+            <span id="valTemp" class="mono-val">0</span>
+          </div>
+          <div class="slider-row">
+            <label for="slTint">色調</label>
+            <input id="slTint" type="range" min="-100" max="100" value="0" />
+            <span id="valTint" class="mono-val">0</span>
+          </div>
+          <div class="slider-row">
+            <label for="slClarity">去霧對比</label>
+            <input id="slClarity" type="range" min="-50" max="100" value="0" />
+            <span id="valClarity" class="mono-val">0</span>
+          </div>
+          <div class="slider-row">
+            <label for="slGrain">底片顆粒</label>
+            <input id="slGrain" type="range" min="0" max="100" value="22" />
+            <span id="valGrain" class="mono-val">22</span>
+          </div>
+          <div class="slider-row">
+            <label for="slMist">黑柔焦</label>
+            <input id="slMist" type="range" min="0" max="100" value="0" />
+            <span id="valMist" class="mono-val">0</span>
+          </div>
+          <div class="slider-row">
+            <label for="slStraighten">水平校正</label>
+            <input id="slStraighten" type="range" min="-50" max="50" value="0" />
+            <span id="valStraighten" class="mono-val">0.0°</span>
+          </div>
+        </div>
+      </div>
 
-  function updateFrameFieldsVisibility() {
-    document.querySelectorAll('#frameFields [data-show]').forEach(el => {
-      const modes = el.getAttribute('data-show').split(' ');
-      el.style.display = modes.includes(state.frame) ? 'flex' : 'none';
-    });
-    document.getElementById('dateStampFields').style.display = state.dateStamp ? 'grid' : 'none';
-    renderCollageBar();
-  }
+      <!-- 面板 3：相紙與字體（相紙列永久釘選在最上方） -->
+      <div id="panel-frame" class="deck-panel">
+        <div class="frame-pinned-bar">
+          <div class="frame-style-scroll" id="frameStyleScroll" role="group" aria-label="相紙版型">
+            <button class="frame-opt active" data-frame="none" type="button">純圖無框</button>
+            <button class="frame-opt" data-frame="paper" type="button">沖印相紙</button>
+            <button class="frame-opt" data-frame="film35" type="button">35mm 黑邊</button>
+            <button class="frame-opt" data-frame="album" type="button">黑膠唱片</button>
+            <button class="frame-opt" data-frame="lyric" type="button">歌詞明信片</button>
+            <button class="frame-opt" data-frame="collage" type="button">拼貼印樣</button>
+            <button class="frame-opt" data-frame="ticket" type="button">登機證票根</button>
+          </div>
+        </div>
 
-  function updatePromptBuilder() {
-    const chipsWrap = document.getElementById('promptChips');
-    chipsWrap.innerHTML = '';
-    PROMPT_CHIPS.forEach(c => {
-      const b = document.createElement('button');
-      const on = state.promptIds.includes(c.id);
-      b.className = 'p-chip' + (on ? ' is-active' : '');
-      b.textContent = c.label;
-      b.onclick = () => {
-        if (on) state.promptIds = state.promptIds.filter(x => x !== c.id);
-        else state.promptIds = [...state.promptIds, c.id];
-        scheduleSaveState();
-        updatePromptBuilder();
-      };
-      chipsWrap.appendChild(b);
-    });
-    const curFilm = getActiveFilm();
-    const lines = [
-      `請以這張原圖為基準進行輕度精修，參考風格為「${curFilm.name}（${curFilm.desc}）」。`,
-      ...PROMPT_CHIPS.filter(c => state.promptIds.includes(c.id)).map(c => '- ' + c.text)
-    ];
-    document.getElementById('promptOutput').textContent = lines.join('\n');
-  }
+        <div class="frame-subnav">
+          <div class="subtab-group" role="tablist" aria-label="相紙細項">
+            <button id="subtabFont" class="subtab-btn active" data-sub="font" type="button">字體與樣式</button>
+            <button id="subtabText" class="subtab-btn" data-sub="text" type="button">加印文字</button>
+            <button id="subtabDate" class="subtab-btn" data-sub="date" type="button">日期章</button>
+          </div>
+          <button id="frameQuickResetBtn" class="text-btn" type="button">回復純圖</button>
+        </div>
 
-  function syncControlsFromState() {
-    const bindVal = (id, val, fmt) => {
-      const el = document.getElementById(id);
-      if (el) el.value = val;
-      const vEl = document.getElementById(id.replace('sl', 'val'));
-      if (vEl) vEl.textContent = fmt ? fmt(val) : (val > 0 ? `+${val}` : `${val}`);
-    };
-    bindVal('slExposure', state.exp);
-    bindVal('slContrast', state.con);
-    bindVal('slSaturation', state.sat);
-    bindVal('slWarmth', state.warm);
-    bindVal('slVignette', state.vig);
-    bindVal('slGrain', state.grain);
-    bindVal('slFade', state.fade, v => `${v}`);
-    bindVal('slShadowLift', state.shLift, v => `${v}`);
-    bindVal('slHighlightRoll', state.hiRoll, v => `${v}`);
-    bindVal('slDenoise', state.denoise, v => `${v}`);
-    bindVal('slDehaze', state.dehaze, v => `${v}`);
-    bindVal('slHalation', state.hal, v => `${v}`);
-    bindVal('slFocusBlur', state.focusBlur, v => `f/${(5.6 - (v / 100) * 4.2).toFixed(1)}`);
-    bindVal('slFocusRadius', state.focusRadius, v => `${v}%`);
-    bindVal('slFocusSharp', state.focusSharp, v => `${v}`);
-    bindVal('slFocusAngle', state.focusAngle, v => `${v}°`);
+        <div class="frame-subbody">
+          <!-- 子頁 A：字體與版面專屬樣式 -->
+          <div id="subpanel-font" class="subpanel active">
+            <div id="fontDisabledHint" class="empty-subhint">目前為「純圖無框」，選上方任一相紙即可切換簡約字體與版式。</div>
 
-    document.getElementById('tiltAngleRow').style.display = state.focusMode === 'tilt' ? 'flex' : 'none';
-    document.querySelectorAll('#focusModeGrid .mode-btn').forEach(b => {
-      b.classList.toggle('is-active', b.dataset.fmode === state.focusMode);
-    });
-    document.querySelectorAll('#frameGrid .frame-btn').forEach(b => {
-      b.classList.toggle('is-active', b.dataset.frame === state.frame);
-    });
-    document.querySelectorAll('#fontRow .font-chip').forEach(b => {
-      b.classList.toggle('is-active', b.dataset.font === state.font);
-    });
-    document.querySelectorAll('#catPills .cat-pill').forEach(b => {
-      b.classList.toggle('is-active', b.dataset.cat === state.cat);
-    });
+            <div id="fontActiveArea" class="hidden">
+              <div class="font-grid" role="group" aria-label="簡約字體">
+                <button class="font-opt active" data-font="gothic" type="button">極簡黑體</button>
+                <button class="font-opt" data-font="mincho" type="button">細明宋體</button>
+                <button class="font-opt" data-font="mono" type="button">機械等寬</button>
+                <button class="font-opt" data-font="condensed" type="button">窄版印刷</button>
+              </div>
 
-    document.getElementById('inpTitle').value = state.title;
-    document.getElementById('inpLyric').value = state.lyric;
-    document.getElementById('inpArtist').value = state.artist;
-    document.getElementById('inpFrom').value = state.fromCode;
-    document.getElementById('inpTo').value = state.toCode;
-    document.getElementById('inpFlight').value = state.flightNo;
-    document.getElementById('inpDate').value = state.dateVal || todayIso();
-    document.getElementById('selDateFmt').value = state.dateFmt;
+              <!-- 沖印相紙選項 -->
+              <div id="optPaperRow" class="style-extra-row hidden">
+                <label class="toggle-line">
+                  <input id="paperMetaToggle" type="checkbox" checked />
+                  <span>底緣極簡刻印（型號與日期）</span>
+                </label>
+              </div>
 
-    document.getElementById('chkDateStamp').classList.toggle('is-on', state.dateStamp);
-    document.getElementById('chkFocusGuide').classList.toggle('is-on', state.focusGuide);
-    document.getElementById('btnHaptic').classList.toggle('is-on', state.haptics);
-    document.getElementById('btnZebra').classList.toggle('is-on', state.zebra);
-    document.getElementById('btnHist').classList.toggle('is-on', state.histOpen);
-    document.getElementById('histWrap').classList.toggle('is-open', state.histOpen);
-    document.getElementById('expCounter').textContent = String(state.expLeft).padStart(2, '0');
+              <!-- 黑膠唱片側標選項（無假陰影） -->
+              <div id="optAlbumRow" class="style-extra-row hidden">
+                <span class="extra-label">日盤側標</span>
+                <div class="seg-mini" role="group" aria-label="側標色系">
+                  <button class="seg-btn active" data-obi="dark" type="button">炭黑紙帶</button>
+                  <button class="seg-btn" data-obi="cream" type="button">暖白紙帶</button>
+                  <button class="seg-btn" data-obi="fuji" type="button">富士墨綠</button>
+                </div>
+              </div>
 
-    renderFilmGrid();
-    renderSwatches();
-    updateFrameFieldsVisibility();
-    updatePromptBuilder();
-  }
+              <!-- 歌詞明信片排向 -->
+              <div id="optLyricRow" class="style-extra-row hidden">
+                <span class="extra-label">詩頁排版</span>
+                <div class="seg-mini" role="group" aria-label="明信片排向">
+                  <button class="seg-btn active" data-lydir="horiz" type="button">橫排寬留白</button>
+                  <button class="seg-btn" data-lydir="vert" type="button">日文書頁直排</button>
+                </div>
+              </div>
 
-  function bindAllEvents() {
-    // Tabs
-    document.querySelectorAll('.main-tab').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.main-tab').forEach(b => b.classList.remove('is-active'));
-        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('is-active');
-        haptic(5);
-      };
-    });
+              <!-- 拼貼印樣選項（版式＋多圖選片） -->
+              <div id="optCollageRow" class="style-extra-col hidden">
+                <div class="style-extra-row compact-top">
+                  <span class="extra-label">拼貼格數</span>
+                  <div class="seg-mini" role="group" aria-label="拼貼版型">
+                    <button class="seg-btn active" data-collage="2up" type="button">雙格</button>
+                    <button class="seg-btn" data-collage="3strip" type="button">三格電影</button>
+                    <button class="seg-btn" data-collage="4grid" type="button">四格印樣</button>
+                  </div>
+                </div>
+                <div class="collage-pick-row">
+                  <button id="addCollageBtn" class="mini-hw-btn" type="button">+ 加選拼貼照</button>
+                  <span id="collageCountLabel" class="collage-status">目前 1 張（未補圖會自動帶細節裁切）</span>
+                  <button id="clearCollageBtn" class="text-btn hidden" type="button">清副圖</button>
+                </div>
+              </div>
 
-    // Category filter pills
-    document.querySelectorAll('#catPills .cat-pill').forEach(btn => {
-      btn.onclick = () => {
-        state.cat = btn.dataset.cat;
-        document.querySelectorAll('#catPills .cat-pill').forEach(b => b.classList.toggle('is-active', b === btn));
-        renderFilmGrid();
-        scheduleSaveState();
-      };
-    });
+              <!-- 登機證方向選項（新增橫式登機證） -->
+              <div id="optTicketRow" class="style-extra-row hidden">
+                <span class="extra-label">票根方向</span>
+                <div class="seg-mini" role="group" aria-label="機票票根方向">
+                  <button class="seg-btn active" data-tdir="vert" type="button">直式票根</button>
+                  <button class="seg-btn" data-tdir="horiz" type="button">橫式登機證</button>
+                </div>
+              </div>
 
-    // Film Advance Wheel (click & swipe!)
-    document.getElementById('btnPrevFilm').onclick = () => stepFilm(-1);
-    document.getElementById('btnNextFilm').onclick = () => stepFilm(1);
-    const wheel = document.getElementById('winderWheel');
-    let wx = 0, wActive = false;
-    wheel.addEventListener('pointerdown', (e) => { wActive = true; wx = e.clientX; wheel.setPointerCapture(e.pointerId); });
-    wheel.addEventListener('pointermove', (e) => {
-      if (!wActive) return;
-      const dx = e.clientX - wx;
-      if (Math.abs(dx) >= 26) {
-        stepFilm(dx > 0 ? 1 : -1);
-        wx = e.clientX;
-      }
-    });
-    wheel.addEventListener('pointerup', () => { wActive = false; });
-    wheel.addEventListener('pointercancel', () => { wActive = false; });
+              <div id="optSimpleHint" class="style-extra-hint hidden">
+                35mm 暗房黑邊自動帶入底片編號與日期，可切換上方四款字體微調氣質。
+              </div>
+            </div>
+          </div>
 
-    // Top toggles
-    document.getElementById('btnHaptic').onclick = () => {
-      state.haptics = !state.haptics;
-      document.getElementById('btnHaptic').classList.toggle('is-on', state.haptics);
-      if (state.haptics) haptic(10);
-      scheduleSaveState();
-      showToast(state.haptics ? '已開啟過片與快門觸覺震動' : '已關閉觸覺震動');
-    };
-    document.getElementById('btnHist').onclick = () => {
-      state.histOpen = !state.histOpen;
-      document.getElementById('btnHist').classList.toggle('is-on', state.histOpen);
-      document.getElementById('histWrap').classList.toggle('is-open', state.histOpen);
-      scheduleSaveState();
-      requestRender('layout');
-    };
-    document.getElementById('btnZebra').onclick = () => {
-      state.zebra = !state.zebra;
-      document.getElementById('btnZebra').classList.toggle('is-on', state.zebra);
-      scheduleSaveState();
-      requestRender('layout');
-    };
+          <!-- 子頁 B：加印文字 -->
+          <div id="subpanel-text" class="subpanel">
+            <div id="textDisabledHint" class="empty-subhint">「純圖無框」與「35mm 黑邊」不需手動輸入文字，可直接切換日期章。</div>
 
-    // Pan vs Focus interaction toggle
-    const setInteract = (mode) => {
-      interactMode = mode;
-      document.getElementById('modePanBtn').classList.toggle('is-active', mode === 'pan');
-      document.getElementById('modeFocusBtn').classList.toggle('is-active', mode === 'focus');
-      document.getElementById('stageHint').textContent = mode === 'focus'
-        ? '點擊預覽圖任意位置鎖定對焦點（AF）'
-        : '拖曳預覽圖可微調裁切焦點';
-      haptic(6);
-    };
-    document.getElementById('modePanBtn').onclick = () => setInteract('pan');
-    document.getElementById('modeFocusBtn').onclick = () => setInteract('focus');
-    document.getElementById('btnJumpFocusMode').onclick = () => {
-      if (state.focusMode === 'off') { state.focusMode = 'point'; syncControlsFromState(); }
-      setInteract('focus');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast('請直接在上方預覽圖點選想合焦的主體');
-    };
+            <!-- 沖印相紙文字 -->
+            <div id="fieldsPaper" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="paperNoteInput">備註</label>
+                <input id="paperNoteInput" type="text" maxlength="24" value="" placeholder="留空只印底片型號與日期" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+            </div>
 
-    // Compare original (hold)
-    const cmpBtn = document.getElementById('btnCompare');
-    const startCmp = () => { if (!photos.length) return; isComparingOriginal = true; requestRender('crisp'); };
-    const endCmp = () => { if (!isComparingOriginal) return; isComparingOriginal = false; requestRender('crisp'); };
-    cmpBtn.addEventListener('pointerdown', startCmp);
-    cmpBtn.addEventListener('pointerup', endCmp);
-    cmpBtn.addEventListener('pointerleave', endCmp);
-    cmpBtn.addEventListener('pointercancel', endCmp);
+            <!-- 黑膠唱片封套文字 -->
+            <div id="fieldsAlbum" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="albumTitleInput">曲名</label>
+                <input id="albumTitleInput" type="text" maxlength="24" value="" placeholder="專輯或單曲名（直排印於側標）" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+              <div class="input-inline">
+                <label for="albumArtistInput">演出</label>
+                <input id="albumArtistInput" type="text" maxlength="22" value="" placeholder="樂團／歌手（留空顯示底片型號）" />
+                <button class="clear-mini-btn" type="button" id="clearAlbumBtn">清空</button>
+              </div>
+            </div>
 
-    document.getElementById('btnResetCrop').onclick = () => {
-      if (!photos.length) return;
-      const p = (state.frame === 'collage2' || state.frame === 'collage4') ? (photos[selectedSlot] || photos[0]) : photos[0];
-      p.cropX = 0; p.cropY = 0;
-      state.focusX = 0.5; state.focusY = 0.5;
-      haptic(8);
-      scheduleSaveState();
-      requestRender('crisp');
-      showToast('已重置構圖與對焦中心');
-    };
+            <!-- 歌詞明信片文字 -->
+            <div id="fieldsLyric" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="lyricBodyInput">歌詞</label>
+                <input id="lyricBodyInput" type="text" maxlength="46" value="" placeholder="輸入歌詞（用 / 分隔兩行）" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+              <div class="ticket-pair">
+                <div class="input-inline compact">
+                  <label for="lyricSongInput">歌名</label>
+                  <input id="lyricSongInput" type="text" maxlength="20" value="" placeholder="曲名" />
+                </div>
+                <div class="input-inline compact">
+                  <label for="lyricArtistInput">歌手</label>
+                  <input id="lyricArtistInput" type="text" maxlength="18" value="" placeholder="演出者" />
+                </div>
+              </div>
+            </div>
 
-    // Sliders (Layer-1 heavy sliders use fast draft -> crisp settle!)
-    const sliderMap = [
-      ['slExposure', 'exp', null, false],
-      ['slContrast', 'con', null, false],
-      ['slSaturation', 'sat', null, false],
-      ['slWarmth', 'warm', null, false],
-      ['slVignette', 'vig', null, false],
-      ['slGrain', 'grain', null, false],
-      ['slFade', 'fade', v => `${v}`, false],
-      ['slShadowLift', 'shLift', v => `${v}`, false],
-      ['slHighlightRoll', 'hiRoll', v => `${v}`, false],
-      ['slDenoise', 'denoise', v => `${v}`, false],
-      ['slDehaze', 'dehaze', v => `${v}`, false],
-      ['slHalation', 'hal', v => `${v}`, false],
-      ['slFocusBlur', 'focusBlur', v => `f/${(5.6 - (v / 100) * 4.2).toFixed(1)}`, true],
-      ['slFocusRadius', 'focusRadius', v => `${v}%`, true],
-      ['slFocusSharp', 'focusSharp', v => `${v}`, true],
-      ['slFocusAngle', 'focusAngle', v => `${v}°`, true]
-    ];
-    sliderMap.forEach(([id, key, fmt, isFocus]) => {
-      const el = document.getElementById(id);
-      const valEl = document.getElementById(id.replace('sl', 'val'));
-      el.addEventListener('input', () => {
-        const v = Number(el.value);
-        state[key] = v;
-        valEl.textContent = fmt ? fmt(v) : (v > 0 ? `+${v}` : `${v}`);
-        if (isFocus) {
-          if (state.focusMode === 'off') { state.focusMode = 'point'; syncControlsFromState(); }
-          triggerTempFocusMask();
-        }
-        requestRender('draft');
-      });
-      el.addEventListener('change', () => {
-        scheduleSaveState();
-        requestRender('crisp');
-      });
-    });
+            <!-- 拼貼印樣文字 -->
+            <div id="fieldsCollage" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="collageTitleInput">註記</label>
+                <input id="collageTitleInput" type="text" maxlength="28" value="" placeholder="選填卷名或地點（留空印底片型號）" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+              <div class="style-extra-row compact-top">
+                <span class="extra-label">印樣底紙</span>
+                <div class="seg-mini" role="group" aria-label="拼貼底色">
+                  <button class="seg-btn active" data-cbg="cream" type="button">暖白棉紙</button>
+                  <button class="seg-btn" data-cbg="dark" type="button">暗房炭黑</button>
+                </div>
+              </div>
+            </div>
 
-    // Focus modes
-    document.querySelectorAll('#focusModeGrid .mode-btn').forEach(btn => {
-      btn.onclick = () => {
-        state.focusMode = btn.dataset.fmode;
-        haptic(8);
-        syncControlsFromState();
-        if (state.focusMode !== 'off') triggerTempFocusMask();
-        scheduleSaveState();
-        requestRender('crisp');
-      };
-    });
-    document.getElementById('chkFocusGuide').onclick = () => {
-      state.focusGuide = !state.focusGuide;
-      document.getElementById('chkFocusGuide').classList.toggle('is-on', state.focusGuide);
-      scheduleSaveState();
-    };
+            <!-- 登機證票根文字 -->
+            <div id="fieldsTicket" class="fields-group hidden">
+              <div class="ticket-pair">
+                <div class="input-inline compact">
+                  <label for="ticketFromInput">起點</label>
+                  <input id="ticketFromInput" type="text" maxlength="10" value="TPE" placeholder="TPE" />
+                </div>
+                <div class="input-inline compact">
+                  <label for="ticketToInput">終點</label>
+                  <input id="ticketToInput" type="text" maxlength="10" value="KIX" placeholder="KIX" />
+                </div>
+              </div>
+              <div class="ticket-pair">
+                <div class="input-inline compact">
+                  <label for="ticketNoInput">班次</label>
+                  <input id="ticketNoInput" type="text" maxlength="12" value="CI 156" placeholder="CI 156 / HARUKA" />
+                </div>
+                <div class="input-inline compact">
+                  <label for="ticketNoteInput">註記</label>
+                  <input id="ticketNoteInput" type="text" maxlength="14" value="WINDOW SEAT" placeholder="WINDOW / 35MM" />
+                </div>
+              </div>
+            </div>
+          </div>
 
-    // Frame modes (Layer-2 layout only -> instant!)
-    document.querySelectorAll('#frameGrid .frame-btn').forEach(btn => {
-      btn.onclick = () => {
-        state.frame = btn.dataset.frame;
-        haptic(8);
-        document.querySelectorAll('#frameGrid .frame-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-        updateFrameFieldsVisibility();
-        scheduleSaveState();
-        requestRender('layout');
-      };
-    });
+          <!-- 子頁 C：90s 石英日期章 -->
+          <div id="subpanel-date" class="subpanel">
+            <div class="date-row-wrap">
+              <label class="toggle-line">
+                <input id="dateStampToggle" type="checkbox" checked />
+                <span>開啟 90s 石英日期章（暗橘微光）</span>
+              </label>
+              <div class="input-inline">
+                <label for="dateStampInput">日期</label>
+                <input id="dateStampInput" type="text" maxlength="12" value="'26 12 18" placeholder="'26 12 18" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 
-    // Font chips (Layer-2 layout only -> instant!)
-    document.querySelectorAll('#fontRow .font-chip').forEach(btn => {
-      btn.onclick = () => {
-        state.font = btn.dataset.font;
-        haptic(6);
-        document.querySelectorAll('#fontRow .font-chip').forEach(b => b.classList.toggle('is-active', b === btn));
-        scheduleSaveState();
-        requestRender('layout');
-      };
-    });
+  <!-- 底片盒背面拍攝小抄 -->
+  <aside id="tipsSheet" class="tips-sheet hidden" aria-hidden="true">
+    <div class="tips-backdrop" id="tipsBackdrop"></div>
+    <div class="tips-card">
+      <div class="tips-head">
+        <div>
+          <span id="tipsKicker" class="tips-kicker">FILM BOX BACK / 拍攝小抄</span>
+          <h2 id="tipsFilmTitle">QS 400｜写ルンです日常</h2>
+        </div>
+        <button id="tipsCloseBtn" class="hw-btn small" type="button">收起</button>
+      </div>
 
-    // Text inputs (Layer-2 layout only -> zero-lag!)
-    const textBindings = [
-      ['inpTitle', 'title'], ['inpLyric', 'lyric'], ['inpArtist', 'artist'],
-      ['inpFrom', 'fromCode'], ['inpTo', 'toCode'], ['inpFlight', 'flightNo'],
-      ['inpDate', 'dateVal'], ['selDateFmt', 'dateFmt']
-    ];
-    textBindings.forEach(([id, key]) => {
-      const el = document.getElementById(id);
-      const evt = el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input';
-      el.addEventListener(evt, () => {
-        state[key] = el.value;
-        scheduleSaveState();
-        requestRender('layout');
-      });
-    });
+      <div class="tips-section">
+        <h3 id="tipsFilmHeading">目前底片建議拍法</h3>
+        <ul id="filmTipsList" class="tips-list"></ul>
+      </div>
 
-    document.getElementById('chkDateStamp').onclick = () => {
-      state.dateStamp = !state.dateStamp;
-      document.getElementById('chkDateStamp').classList.toggle('is-on', state.dateStamp);
-      haptic(6);
-      updateFrameFieldsVisibility();
-      scheduleSaveState();
-      requestRender('layout');
-    };
+      <div class="tips-divider"></div>
 
-    // Reset buttons & Auto night
-    document.getElementById('btnAutoNight').onclick = runAutoNightDiagnose;
-    document.getElementById('btnResetTone').onclick = () => {
-      Object.assign(state, { exp:0, con:0, sat:0, warm:0, vig:0, grain:0, fade:0, shLift:0, hiRoll:0, denoise:0, dehaze:0, hal:0 });
-      syncControlsFromState(); scheduleSaveState(); requestRender('crisp');
-      showToast('已重置所有暗房與夜救滑桿');
-    };
-    document.getElementById('btnResetAll').onclick = () => {
-      const keepHaptic = state.haptics;
-      const keepExp = state.expLeft;
-      state = { ...DEFAULT_STATE, dateVal: state.dateVal || todayIso(), haptics: keepHaptic, expLeft: keepExp };
-      syncControlsFromState(); scheduleSaveState(); requestRender('crisp');
-      showToast('已恢復預設參數');
-    };
+      <div class="tips-section">
+        <h3>四種現場速查卡（原生相機拍前瞄三秒）</h3>
+        <div class="scene-tabs" id="sceneTabs">
+          <button class="scene-tab active" data-scene="overcast" type="button">陰天街景</button>
+          <button class="scene-tab" data-scene="night" type="button">夜間招牌</button>
+          <button class="scene-tab" data-scene="table" type="button">室內餐桌</button>
+          <button class="scene-tab" data-scene="portrait" type="button">人物與大景</button>
+        </div>
+        <ul id="sceneTipsList" class="tips-list compact"></ul>
+      </div>
+    </div>
+  </aside>
 
-    // Upload & Demo Photos
-    const fileInput = document.getElementById('fileInput');
-    const slotFileInput = document.getElementById('slotFileInput');
-    const triggerUpload = () => fileInput.click();
-    document.getElementById('btnUpload').onclick = triggerUpload;
-    document.getElementById('btnPickEmpty').onclick = triggerUpload;
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-    fileInput.addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []).slice(0, 4);
-      if (!files.length) return;
-      try {
-        const loaded = await Promise.all(files.map(loadFileAsPhoto));
-        photos = loaded;
-        selectedSlot = 0;
-        swapSourceSlot = -1;
-        gradeCache.clear();
-        if (loaded[0].exifDate) state.dateVal = loaded[0].exifDate;
-        document.getElementById('exifLine').textContent = `EXIF：${loaded[0].exifMeta || '已載入相片'} (${loaded[0].w}×${loaded[0].h})`;
-        if (loaded.length >= 3 && state.frame !== 'collage4') state.frame = 'collage4';
-        else if (loaded.length === 2 && state.frame !== 'collage2') state.frame = 'collage2';
-        syncControlsFromState();
-        scheduleSaveState();
-        requestRender('crisp');
-        showToast(`已載入 ${loaded.length} 張相片`);
-      } catch (_) {
-        showToast('讀取相片失敗，請再試一次');
-      } finally {
-        fileInput.value = '';
-      }
-    });
-
-    // Collage single-slot replace & swap
-    document.getElementById('btnSlotReplace').onclick = () => slotFileInput.click();
-    slotFileInput.addEventListener('change', async (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      try {
-        const p = await loadFileAsPhoto(f);
-        while (photos.length <= selectedSlot) {
-          const base = photos[0] || p;
-          photos.push({ ...base, id: base.id + '_pad' + photos.length, cropX: 0, cropY: 0 });
-        }
-        photos[selectedSlot] = p;
-        haptic(10);
-        renderCollageBar();
-        requestRender('crisp');
-        showToast(`已更換格 ${selectedSlot + 1} 相片`);
-      } catch (_) {
-        showToast('單格換圖失敗');
-      } finally {
-        slotFileInput.value = '';
-      }
-    });
-
-    document.getElementById('btnSlotSwap').onclick = () => {
-      if (swapSourceSlot >= 0) {
-        swapSourceSlot = -1;
-      } else {
-        swapSourceSlot = selectedSlot;
-      }
-      renderCollageBar();
-    };
-
-    const loadDemo = async (kind) => {
-      const p = await createSyntheticPhoto(kind);
-      photos = [p];
-      selectedSlot = 0;
-      gradeCache.clear();
-      state.dateVal = p.exifDate;
-      document.getElementById('exifLine').textContent = p.exifMeta;
-      syncControlsFromState();
-      requestRender('crisp');
-      showToast(kind === 'night' ? '已載入高反差夜景測試圖，可切換「夜景・夜救」試效果' : '已載入舞鶴港日景測試圖');
-    };
-    document.getElementById('btnDemoNight').onclick = () => loadDemo('night');
-    document.getElementById('btnDemoDay').onclick = () => loadDemo('day');
-
-    // Prompt copy
-    document.getElementById('btnCopyPrompt').onclick = async () => {
-      const txt = document.getElementById('promptOutput').textContent;
-      try { await navigator.clipboard.writeText(txt); showToast('已複製提示詞，可直接貼給 Gemini'); }
-      catch (_) { showToast('請長按上方文字框手動複製'); }
-    };
-
-    // Export & Share
-    document.getElementById('btnExport').onclick = handleExportDownload;
-    document.getElementById('btnShare').onclick = handleNativeShare;
-  }
-
-  /* =========================================================
-     15. BOOTSTRAP
-     ========================================================= */
-  syncControlsFromState();
-  renderRecipes();
-  bindAllEvents();
-  setupViewportGestures();
-})();
-</script>
+  <script src="./app.js"></script>
 </body>
 </html>
