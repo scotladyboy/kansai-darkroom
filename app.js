@@ -1397,6 +1397,7 @@
     autoValues: null,
     autoActive: false,
     autoWbMode: 'ambience',          // 'ambience' (氛圍優先) | 'white' (白優先)
+    autoSceneOverride: 'auto',       // 'auto' | sceneKey
     nightRescueActive: false,
     filmCategory: 'all',
     filmId: 'quicksnap400',
@@ -1524,7 +1525,15 @@
   const elFocusReticle = $('focusReticle');
   const elTiltGuide = $('tiltGuide');
   const elCompareBadge = $('compareBadge');
+  const elAutoHudGroup = $('autoHudGroup');
   const elAutoSceneBadge = $('autoSceneBadge');
+  const elAutoWbBadge = $('autoWbBadge');
+  const elAutoInspectSheet = $('autoInspectSheet');
+  const elAutoInspectBackdrop = $('autoInspectBackdrop');
+  const elAutoInspectCloseBtn = $('autoInspectCloseBtn');
+  const elAutoInspectTitle = $('autoInspectTitle');
+  const elAutoTelemetryGrid = $('autoTelemetryGrid');
+  const elAutoProbBars = $('autoProbBars');
   const elRecenterCropBtn = $('recenterCropBtn');
   const elHoldCompareBtn = $('holdCompareBtn');
   const elStageHint = $('stageHint');
@@ -2251,11 +2260,52 @@
       scheduleRender(false);
     });
 
+    const openAutoInspectSheet = () => {
+      if (!state.slots[0] || !state.autoActive) return;
+      haptic(6);
+      renderAutoInspectSheet();
+      elAutoInspectSheet.classList.remove('hidden');
+      elAutoInspectSheet.setAttribute('aria-hidden', 'false');
+    };
+    const closeAutoInspectSheet = () => {
+      elAutoInspectSheet.classList.add('hidden');
+      elAutoInspectSheet.setAttribute('aria-hidden', 'true');
+    };
+
     elAutoSceneBadge.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openAutoInspectSheet();
+    });
+
+    elAutoWbBadge.addEventListener('click', (e) => {
       e.stopPropagation();
       if (!state.slots[0] || !state.autoActive) return;
       haptic(8);
       toggleAutoWbPriority();
+    });
+
+    elAutoInspectBackdrop.addEventListener('click', closeAutoInspectSheet);
+    elAutoInspectCloseBtn.addEventListener('click', closeAutoInspectSheet);
+
+    document.querySelectorAll('.seg-btn[data-awb]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(6);
+        state.autoWbMode = btn.dataset.awb;
+        updateAutoSceneBadge();
+        renderAutoInspectSheet();
+        schedulePersistLast();
+        scheduleRender(false);
+      });
+    });
+
+    document.querySelectorAll('.seg-btn[data-ascene]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(6);
+        state.autoSceneOverride = btn.dataset.ascene;
+        updateAutoSceneBadge();
+        renderAutoInspectSheet();
+        scheduleRender(false);
+      });
     });
 
     // 夜景一鍵救片（同時判斷極暗或死白燈光）
@@ -2330,9 +2380,11 @@
       state.posterY = null;
       state.posterAutoCache = null;
       state.autoActive = false;
+      state.autoSceneOverride = 'auto';
       state.nightRescueActive = false;
       elAutoBtn.classList.remove('active');
       elNightRescueBtn.classList.remove('active');
+      updateAutoSceneBadge();
       document.querySelectorAll('.chip-btn[data-crop]').forEach((b) => {
         b.classList.toggle('active', b.dataset.crop === 'orig');
       });
@@ -2775,7 +2827,7 @@
       e.stopPropagation();
       state.comparing = true;
       elCompareBadge.classList.remove('hidden');
-      elAutoSceneBadge.classList.add('hidden');
+      elAutoHudGroup.classList.add('hidden');
       renderPreview(false);
     };
     const endHoldCompare = () => {
@@ -3354,6 +3406,7 @@
       state.nightRescueActive = false;
       elNightRescueBtn.classList.remove('active');
 
+      state.autoSceneOverride = 'auto';
       // 若已開啟自動模式，裝入新相片立即以新照片獨立分析場景（不殘留舊照片參數）
       let loadToast = '底片已裝妥';
       if (state.autoActive) {
@@ -3671,19 +3724,98 @@
     return `智慧校正：${prof.zh}（${prof.hint}・${wbTag}）`;
   }
 
+  function resolveEffectiveAnalysis(rawAnalysis) {
+    if (!rawAnalysis) return null;
+    const ov = state.autoSceneOverride;
+    if (!ov || ov === 'auto' || !SCENE_PROFILES[ov]) return rawAnalysis;
+    const p = SCENE_PROFILES[ov];
+    const lDiff = p.targetL - rawAnalysis.meanL;
+    const rawEV = clamp(lDiff / 82, -1.10, 1.15);
+    const expEV = ov === 'night'
+      ? clamp(rawEV, -0.35, 0.55)
+      : ov === 'snow'
+        ? clamp(rawEV, -0.25, 0.85)
+        : rawEV;
+    return {
+      ...rawAnalysis,
+      sceneKey: ov,
+      sceneLabel: p.tag,
+      expEV,
+      wbD: p.wbD,
+      contrast: p.contrast,
+      baseComp: p.baseComp,
+      clarity: p.clarity,
+      vibrance: p.vibrance,
+      skyBoost: p.sky,
+      foliageBoost: p.foliage,
+      foodBoost: p.food,
+      deYellow: p.deYellow,
+      nightWeight: p.night
+    };
+  }
+
   function updateAutoSceneBadge() {
-    if (!elAutoSceneBadge) return;
+    if (!elAutoHudGroup) return;
     const show = !!(state.slots[0] && state.autoActive && !state.comparing);
     if (!show) {
-      elAutoSceneBadge.classList.add('hidden');
+      elAutoHudGroup.classList.add('hidden');
       return;
     }
-    const analysis = ensureSlotAutoAnalysis(state.slots[0]);
-    const tag = analysis ? analysis.sceneLabel : 'NATURAL';
+    const raw = ensureSlotAutoAnalysis(state.slots[0]);
+    const eff = resolveEffectiveAnalysis(raw);
+    const tag = eff ? eff.sceneLabel : 'NATURAL';
+    const isOv = state.autoSceneOverride !== 'auto';
     const modeTag = state.autoWbMode === 'white' ? 'WHT' : 'AMB';
-    elAutoSceneBadge.textContent = `AUTO · ${tag} · ${modeTag}`;
-    elAutoSceneBadge.classList.toggle('is-white-prio', state.autoWbMode === 'white');
-    elAutoSceneBadge.classList.remove('hidden');
+    elAutoSceneBadge.textContent = `${isOv ? 'LOCK' : 'AUTO'} · ${tag} ▾`;
+    elAutoSceneBadge.classList.toggle('is-override', isOv);
+    elAutoWbBadge.textContent = modeTag;
+    elAutoWbBadge.classList.toggle('is-white-prio', state.autoWbMode === 'white');
+    elAutoHudGroup.classList.remove('hidden');
+  }
+
+  function renderAutoInspectSheet() {
+    if (!state.slots[0]) return;
+    const raw = ensureSlotAutoAnalysis(state.slots[0]);
+    if (!raw) return;
+    const eff = resolveEffectiveAnalysis(raw);
+    const film = getActiveFilm();
+    const intensity = film.isNatural ? 0 : (state.intensity / 100);
+    const syn = computeFilmSynergy(film, intensity, eff);
+    const prof = SCENE_PROFILES[eff.sceneKey] || SCENE_PROFILES.neutral;
+
+    elAutoInspectTitle.textContent = `${prof.zh}（${state.autoSceneOverride === 'auto' ? '自動判讀' : '手動檢驗'}）`;
+
+    const evStr = `${syn.expEV >= 0 ? '+' : ''}${syn.expEV.toFixed(2)} EV`;
+    const wbStr = state.autoWbMode === 'white' ? `白優先 ${Math.round(syn.dEff * 100)}%` : `氛圍 ${Math.round(syn.dEff * 100)}%`;
+    const illStr = `R${raw.illuminant[0].toFixed(2)} B${raw.illuminant[2].toFixed(2)}`;
+    const vibStr = `+${Math.round(syn.vibrance * 100)}%`;
+    const wgifStr = `${Math.round(syn.baseComp * 100)}% / ${Math.round(syn.clarity * 100)}%`;
+    const contStr = `×${syn.contrast.toFixed(2)}`;
+
+    elAutoTelemetryGrid.innerHTML = [
+      ['自動曝光', evStr],
+      ['色適應模式', wbStr],
+      ['光源偵測', illStr],
+      ['中灰對比', contStr],
+      ['保邊／清晰', wgifStr],
+      ['護膚自然飽', vibStr]
+    ].map(([l, v]) => `<div class="tel-cell"><span class="tel-lbl">${l}</span><span class="tel-val">${v}</span></div>`).join('');
+
+    const topList = Object.entries(raw.weights)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4);
+    elAutoProbBars.innerHTML = topList.map(([k, w]) => {
+      const pct = Math.round(w * 100);
+      const name = (SCENE_PROFILES[k] && SCENE_PROFILES[k].zh) || k;
+      return `<div class="prob-row"><span>${name}</span><div class="prob-track"><div class="prob-fill" style="width:${pct}%"></div></div><span class="mono-val">${pct}%</span></div>`;
+    }).join('');
+
+    document.querySelectorAll('.seg-btn[data-awb]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.awb === state.autoWbMode);
+    });
+    document.querySelectorAll('.seg-btn[data-ascene]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.ascene === state.autoSceneOverride);
+    });
   }
 
   function toggleAutoWbPriority() {
@@ -3694,9 +3826,10 @@
       if (state.slots[0]) ensureSlotAutoAnalysis(state.slots[0]);
     }
     updateAutoSceneBadge();
+    if (!elAutoInspectSheet.classList.contains('hidden')) renderAutoInspectSheet();
     schedulePersistLast();
     scheduleRender(false);
-    showToast(state.autoWbMode === 'white' ? '白平衡切換：白優先（淨化色偏）' : '白平衡切換：氛圍優先（保留現場光色）');
+    showToast(state.autoWbMode === 'white' ? '白優先：淨化色偏、冷靜通透' : '氛圍優先：保留現場暖光情緒');
   }
 
   // 180px 多維空間—色彩—EXIF 特徵萃取 ＋ 顯著灰像素/灰邊緣混合光源估計 ＋ Softmax 軟混合
@@ -4071,6 +4204,7 @@
     };
 
     return {
+      meanL,
       sceneKey: domKey,
       sceneLabel: SCENE_PROFILES[domKey].tag,
       weights,
@@ -4184,22 +4318,29 @@
       }
     }
 
-    const wbBoost = state.autoWbMode === 'white' ? 1.28 : 1.0;
-    const dEff = clamp(analysis.wbD * analysis.wConf * wbBoost, 0, state.autoWbMode === 'white' ? 0.92 : 0.86);
+    const isWhitePrio = state.autoWbMode === 'white';
+    // 氛圍優先（AMB）降低適應度並保留現場暖光；白優先（WHT）拉高色適應並施加清透白校正
+    const dEff = isWhitePrio
+      ? clamp(0.82 * analysis.wConf + 0.14, 0.74, 0.95)
+      : clamp(analysis.wbD * analysis.wConf * 0.55, 0.10, 0.52);
+
+    // 零濾鏡直出（NATURAL）稍微提升細節與自然飽和度表現力，讓無濾鏡即具通透質感
+    const natBoost = effInt === 0 ? 1.25 : 1.0;
 
     return {
       illuminant: analysis.illuminant,
       dEff,
+      wbBias: isWhitePrio ? [0.985, 1.0, 1.032] : [1.028, 1.004, 0.968],
       expEV: analysis.expEV,
-      contrast: 1 + (analysis.contrast - 1) * contrastMult,
+      contrast: 1 + (analysis.contrast - 1) * contrastMult * (effInt === 0 ? 1.15 : 1.0),
       hiSoftRoll,
       baseComp: analysis.baseComp * (isHighKeyFilm ? (1 - 0.55 * effInt) : 1.0),
-      clarity: analysis.clarity * (isHighKeyFilm ? (1 - 0.65 * effInt) : 1.0),
-      vibrance: analysis.vibrance * vibMult,
-      skyBoost: analysis.skyBoost * memMult,
-      foliageBoost: analysis.foliageBoost * memMult,
-      foodBoost: analysis.foodBoost * memMult,
-      deYellow: analysis.deYellow * memMult,
+      clarity: analysis.clarity * (isHighKeyFilm ? (1 - 0.65 * effInt) : natBoost),
+      vibrance: analysis.vibrance * vibMult * natBoost,
+      skyBoost: analysis.skyBoost * memMult * natBoost,
+      foliageBoost: analysis.foliageBoost * memMult * natBoost,
+      foodBoost: analysis.foodBoost * memMult * natBoost,
+      deYellow: analysis.deYellow * memMult * (isWhitePrio ? 1.35 : 0.85),
       logMean: analysis.logMean,
       nightWeight: analysis.nightWeight,
       nightParams: analysis.nightParams,
@@ -4270,7 +4411,7 @@
       isDraft ? 'd' : 'p',
       effCrop, fxKey,
       state.filmId, state.intensity,
-      state.autoActive ? 1 : 0, state.autoWbMode,
+      state.autoActive ? 1 : 0, state.autoWbMode, state.autoSceneOverride,
       state.exposure, state.highlights, state.shadows,
       state.temp, state.tint, state.vibrance, state.saturation, state.clarity, state.vignette,
       state.grain, state.mist,
@@ -4396,12 +4537,16 @@
       return;
     }
 
-    // 1. 預計算 CAT16 不完全色適應 3x3 矩陣＋線性曝光增益
+    // 1. 預計算 CAT16 不完全色適應 3x3 矩陣＋氛圍/白優先傾向＋線性曝光增益
     const mA = buildCat16AdaptMatrix(synergy.illuminant, synergy.dEff);
+    const wbB = synergy.wbBias || [1, 1, 1];
     const expGain = Math.pow(2, synergy.expEV);
-    const m0 = mA[0] * expGain, m1 = mA[1] * expGain, m2 = mA[2] * expGain;
-    const m3 = mA[3] * expGain, m4 = mA[4] * expGain, m5 = mA[5] * expGain;
-    const m6 = mA[6] * expGain, m7 = mA[7] * expGain, m8 = mA[8] * expGain;
+    const rScale = expGain * wbB[0];
+    const gScale = expGain * wbB[1];
+    const bScale = expGain * wbB[2];
+    const m0 = mA[0] * rScale, m1 = mA[1] * rScale, m2 = mA[2] * rScale;
+    const m3 = mA[3] * gScale, m4 = mA[4] * gScale, m5 = mA[5] * gScale;
+    const m6 = mA[6] * bScale, m7 = mA[7] * bScale, m8 = mA[8] * bScale;
 
     // 2. 掃描並準備 Fast WGIF 所需之線性亮度緩衝（單一 Float32Array，低記憶體）
     const yArr = new Float32Array(total);
@@ -4432,7 +4577,9 @@
     const sh = wgif ? wgif.sh : 1;
     const baseComp = synergy.baseComp;
     const clarity = synergy.clarity;
-    const logRef = synergy.logMean;
+    // 修正：將 WGIF 基準對數亮度同步平移 expEV * ln(2)，避免 WGIF 抵消自動曝光提亮
+    const logRef = synergy.logMean + synergy.expEV * Math.LN2;
+    const contrastPivot = clamp(Math.exp(logRef), 0.12, 0.28);
     const contrast = synergy.contrast;
     const hiSoftRoll = synergy.hiSoftRoll;
     const sStart = 0.78;
@@ -4478,17 +4625,17 @@
           // toeGuard 保護極暗夜空（Y < 0.008）不發灰
           const toeGuard = smoothstep(0.002, 0.018, Y);
           const compDelta = (logRef - logBase) * baseComp * toeGuard;
-          const detailDelta = logDetail * clarity * 0.55 * toeGuard;
-          const newLog = logL + clamp(compDelta, -0.55, 1.25) + clamp(detailDelta, -0.35, 0.35);
+          const detailDelta = logDetail * clarity * 0.72 * toeGuard;
+          const newLog = logL + clamp(compDelta, -0.55, 1.25) + clamp(detailDelta, -0.40, 0.40);
           const newY = Math.max(0, Math.exp(newLog) - 1e-4);
           const ratio = clamp(newY / Math.max(Y, 1e-5), 0.35, 3.5);
           rl *= ratio; gl *= ratio; bl *= ratio;
           Y = 0.2126 * rl + 0.7152 * gl + 0.0722 * bl;
         }
 
-        // 4B. 線性 18.45% 中灰支點明度守恆對比
+        // 4B. 自適應幾何中灰支點明度守恆對比（確保提對比不壓暗整張圖）
         if (Math.abs(contrast - 1) > 0.002 && Y > 1e-5) {
-          const yCont = 0.1845 * Math.pow(Y / 0.1845, contrast);
+          const yCont = contrastPivot * Math.pow(Y / contrastPivot, contrast);
           const cRatio = yCont / Y;
           rl *= cRatio; gl *= cRatio; bl *= cRatio;
         }
@@ -4598,8 +4745,11 @@
     const intensity = film.isNatural ? 0 : (state.intensity / 100);
 
     // 階段 0：v5.0 智慧場景一級光學管線（或手動 OKLCH 自然飽和度）
-    const synergy = (state.autoActive && slotAnalysis)
-      ? computeFilmSynergy(film, intensity, slotAnalysis)
+    const effAnalysis = (state.autoActive && slotAnalysis)
+      ? resolveEffectiveAnalysis(slotAnalysis)
+      : null;
+    const synergy = effAnalysis
+      ? computeFilmSynergy(film, intensity, effAnalysis)
       : null;
     const userVib = state.vibrance / 100;
     if (synergy || Math.abs(userVib) > 0.005) {

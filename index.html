@@ -55,7 +55,7 @@
     <!-- 富士綠機身飾條 -->
     <div class="fuji-stripe" aria-hidden="true">
       <span class="stripe-brand">SIMPLE DARKROOM 400</span>
-      <span class="stripe-spec">45 FILMS · SMART AUTO · OFFLINE</span>
+      <span class="stripe-spec">45 FILMS · SMART AUTO v5.1 · OFFLINE</span>
     </div>
 
     <!-- 中央取景／相紙台 -->
@@ -86,7 +86,10 @@
         </div>
 
         <div id="compareBadge" class="compare-badge hidden">ORIGINAL</div>
-        <button id="autoSceneBadge" class="auto-scene-badge hidden" type="button" title="點擊切換氛圍優先／白優先">AUTO · NATURAL</button>
+        <div id="autoHudGroup" class="auto-hud-group hidden">
+          <button id="autoSceneBadge" class="auto-scene-badge" type="button" title="檢視場景分析數據或手動切換測試">AUTO · NATURAL</button>
+          <button id="autoWbBadge" class="auto-wb-badge" type="button" title="切換氛圍優先／白優先">AMB</button>
+        </div>
         <div class="stage-tools">
           <button id="recenterCropBtn" class="stage-pill hidden" type="button" title="裁切焦點歸中">置中</button>
           <button id="holdCompareBtn" class="stage-pill" type="button" title="按住對照原圖">按住看原圖</button>
@@ -774,6 +777,43 @@
           <button class="scene-tab" data-scene="portrait" type="button">人物與大景</button>
         </div>
         <ul id="sceneTipsList" class="tips-list compact"></ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 智慧場景檢視與手動測試抽屜 -->
+  <aside id="autoInspectSheet" class="tips-sheet hidden" aria-hidden="true">
+    <div class="tips-backdrop" id="autoInspectBackdrop"></div>
+    <div class="tips-card dark-sheet">
+      <div class="tips-head">
+        <div>
+          <span class="tips-kicker light-kicker">SMART AUTO / 智慧場景檢視</span>
+          <h2 id="autoInspectTitle">標準自然</h2>
+        </div>
+        <button id="autoInspectCloseBtn" class="hw-btn small" type="button">收起</button>
+      </div>
+
+      <div id="autoTelemetryGrid" class="auto-telemetry-grid"></div>
+      <div id="autoProbBars" class="auto-prob-bars"></div>
+
+      <div class="auto-override-block">
+        <div class="auto-override-head">
+          <span class="extra-label">場景模式檢驗</span>
+          <div class="seg-mini" role="group" aria-label="白平衡傾向">
+            <button class="seg-btn active" data-awb="ambience" type="button">氛圍優先</button>
+            <button class="seg-btn" data-awb="white" type="button">白優先</button>
+          </div>
+        </div>
+        <div class="auto-scene-grid" id="autoOverrideGrid" role="group" aria-label="場景指定測試">
+          <button class="seg-btn active" data-ascene="auto" type="button">自動偵測</button>
+          <button class="seg-btn" data-ascene="landscape" type="button">晴朗風景</button>
+          <button class="seg-btn" data-ascene="overcast" type="button">陰天街景</button>
+          <button class="seg-btn" data-ascene="sunset" type="button">夕陽黃金</button>
+          <button class="seg-btn" data-ascene="night" type="button">夜景霓虹</button>
+          <button class="seg-btn" data-ascene="food" type="button">餐桌美食</button>
+          <button class="seg-btn" data-ascene="portrait" type="button">逆光人像</button>
+          <button class="seg-btn" data-ascene="snow" type="button">高調雪景</button>
+        </div>
       </div>
     </div>
   </aside>

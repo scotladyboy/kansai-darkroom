@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kansai-darkroom-v5.0.0';
+const CACHE_NAME = 'kansai-darkroom-v5.1.0';
 const FONT_CACHE = 'kansai-darkroom-fonts-v1';
 const CORE_ASSETS = [
   './',
@@ -34,7 +34,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
 
-  // Google Fonts CSS 與 woff2 子集快取（首次選字下載極小分塊，之後完全離線可用）
+  // Google Fonts：快取優先（已下載字型秒載離線可用）
   if (
     reqUrl.origin === 'https://fonts.googleapis.com' ||
     reqUrl.origin === 'https://fonts.gstatic.com'
@@ -59,18 +59,16 @@ self.addEventListener('fetch', (event) => {
 
   if (reqUrl.origin !== self.location.origin) return;
 
+  // 核心檔案改採「連線優先、離線回退快取」，更新覆蓋後重整一次立即生效
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
