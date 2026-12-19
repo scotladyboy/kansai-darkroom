@@ -2,10 +2,36 @@
   'use strict';
 
   // =========================================================
-  // 四十四捲底片：5 日常 + 8 富士模擬 + 4 食物專用 + 4 漏光過曝 + 3 孔版疊印 + 5 夜景強化 + 5 地區感性 + 10 攝影師藝術
+  // 四十五捲底片：6 日常（含零濾鏡原色直出） + 8 富士模擬 + 4 食物專用 + 4 漏光過曝 + 3 孔版疊印 + 5 夜景強化 + 5 地區感性 + 10 攝影師藝術
   // =========================================================
   const FILMS = [
     // --- 日常底片 (daily) ---
+    {
+      id: 'natural',
+      category: 'daily',
+      code: 'NATURAL',
+      label: 'NATURAL / 原色直出',
+      name: '零濾鏡・原色直出',
+      accent: '#6f8f7f',
+      isNatural: true,
+      defaultGrain: 0,
+      halation: 0,
+      pastelBloom: 0,
+      coarseGrain: false,
+      vignette: 0,
+      grade: {
+        lift: 0, contrast: 1, sat: 1,
+        rGain: 1, gGain: 1, bGain: 1,
+        shR: 0, shG: 0, shB: 0,
+        hiR: 0, hiG: 0, hiB: 0,
+        mono: false
+      },
+      tips: [
+        '零濾鏡純淨直出模式：不疊加底片偏色、暗角或顆粒，最適合搭配「自動」智慧場景校正直接出片。',
+        '開啟「自動」後，會依七大旅拍場景（風景、陰天、夕陽、夜景、美食、逆光人像、雪景）自動平衡光影、色適應與護膚自然飽和度。',
+        '點左上角場景銘牌可即時切換「氛圍優先（保留暖光）」或「白優先（淨化色偏）」。'
+      ]
+    },
     {
       id: 'quicksnap400',
       category: 'daily',
@@ -1370,6 +1396,7 @@
     activeCollageSlot: 0,
     autoValues: null,
     autoActive: false,
+    autoWbMode: 'ambience',          // 'ambience' (氛圍優先) | 'white' (白優先)
     nightRescueActive: false,
     filmCategory: 'all',
     filmId: 'quicksnap400',
@@ -1380,6 +1407,7 @@
     shadows: 0,
     temp: 0,
     tint: 0,
+    vibrance: 0,
     saturation: 0,
     clarity: 0,
     vignette: 0,
@@ -1496,6 +1524,7 @@
   const elFocusReticle = $('focusReticle');
   const elTiltGuide = $('tiltGuide');
   const elCompareBadge = $('compareBadge');
+  const elAutoSceneBadge = $('autoSceneBadge');
   const elRecenterCropBtn = $('recenterCropBtn');
   const elHoldCompareBtn = $('holdCompareBtn');
   const elStageHint = $('stageHint');
@@ -1630,6 +1659,7 @@
     ['slShadows', 'valShadows', 'shadows', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slTemp', 'valTemp', 'temp', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slTint', 'valTint', 'tint', (v) => `${v > 0 ? '+' : ''}${v}`],
+    ['slVibrance', 'valVibrance', 'vibrance', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slSaturation', 'valSaturation', 'saturation', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slClarity', 'valClarity', 'clarity', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slVignette', 'valVignette', 'vignette', (v) => `${v > 0 ? '+' : ''}${v}`],
@@ -1770,7 +1800,7 @@
     toastTimer = setTimeout(() => elToast.classList.add('hidden'), 2200);
   }
 
-  async function extractExifDate(file) {
+  async function extractExifMeta(file) {
     try {
       const slice = file.slice(0, 65536);
       const buf = await slice.arrayBuffer();
@@ -1780,23 +1810,28 @@
         const c = bytes[i];
         text += (c >= 32 && c <= 126) ? String.fromCharCode(c) : ' ';
       }
-      const match = text.match(/(20\d{2}|19\d{2}):(0[1-9]|1[0-2]):(0[1-9]|[12]\d|3[01])\s+\d{2}:\d{2}:\d{2}/);
+      const match = text.match(/(20\d{2}|19\d{2}):(0[1-9]|1[0-2]):(0[1-9]|[12]\d|3[01])\s+(\d{2}):(\d{2}):\d{2}/);
       if (match) {
-        return `'${match[1].slice(-2)} ${match[2]} ${match[3]}`;
+        const hh = clamp(parseInt(match[4], 10) || 0, 0, 23);
+        const mm = clamp(parseInt(match[5], 10) || 0, 0, 59);
+        return {
+          dateText: `'${match[1].slice(-2)} ${match[2]} ${match[3]}`,
+          exifHour: hh + mm / 60
+        };
       }
     } catch (_) {}
     if (file && file.lastModified) {
-      return formatQuartzDate(new Date(file.lastModified));
+      return { dateText: formatQuartzDate(new Date(file.lastModified)), exifHour: null };
     }
-    return formatQuartzDate(new Date());
+    return { dateText: formatQuartzDate(new Date()), exifHour: null };
   }
 
   // =========================================================
   // 本機記憶上次設定 & 4 組個人配方
   // =========================================================
   const PERSIST_KEYS = [
-    'filmId', 'intensity', 'exposure', 'highlights', 'shadows', 'temp', 'tint',
-    'saturation', 'clarity', 'vignette', 'grain', 'mist',
+    'filmId', 'intensity', 'autoActive', 'autoWbMode', 'exposure', 'highlights', 'shadows', 'temp', 'tint',
+    'vibrance', 'saturation', 'clarity', 'vignette', 'grain', 'mist',
     'nightLift', 'highlightRoll', 'chromaDenoise', 'sodiumFix',
     'straighten', 'crop',
     'focusMode', 'focusAperture', 'focusSize', 'focusCrisp', 'focusAngle',
@@ -1945,6 +1980,7 @@
     PERSIST_KEYS.forEach((k) => {
       if (k in snap) state[k] = snap[k];
     });
+    if (state.autoActive && state.slots[0]) ensureSlotAutoAnalysis(state.slots[0]);
     syncAllUIFromState();
     schedulePersistLast();
     scheduleRender(false);
@@ -2047,6 +2083,8 @@
     if (state.frame !== 'none') ensureFontReady(state.fontStyle, false);
     if (state.frame === 'ticket' || state.frame === 'cinema' || state.frame === 'bluenote') ensureFontReady('mono', false);
     if (state.frame === 'postcard') setHandPadOrientation(state.pcDir);
+    elAutoBtn.classList.toggle('active', !!state.autoActive);
+    updateAutoSceneBadge();
     syncFrameControlVisibility();
     renderCollageSlotButtons();
     updateStageHintAndRecenter();
@@ -2169,27 +2207,55 @@
     });
     elIntensitySlider.addEventListener('change', () => scheduleRender(false));
 
-    // 一鍵自動校正
+    // 智慧場景一鍵校正（點擊開關；長按或在取景器銘牌點擊可切換 氛圍優先／白優先）
+    let autoLongTimer = null;
+    let autoDidLong = false;
+    elAutoBtn.addEventListener('pointerdown', () => {
+      autoDidLong = false;
+      clearTimeout(autoLongTimer);
+      autoLongTimer = setTimeout(() => {
+        if (!state.slots[0]) return;
+        autoDidLong = true;
+        haptic(14);
+        toggleAutoWbPriority();
+      }, 480);
+    });
+    const cancelAutoLong = () => clearTimeout(autoLongTimer);
+    elAutoBtn.addEventListener('pointerup', cancelAutoLong);
+    elAutoBtn.addEventListener('pointerleave', cancelAutoLong);
+    elAutoBtn.addEventListener('pointercancel', cancelAutoLong);
+
     elAutoBtn.addEventListener('click', () => {
+      if (autoDidLong) {
+        autoDidLong = false;
+        return;
+      }
       if (!state.slots[0]) {
         showToast('請先裝入照片');
         return;
       }
       haptic(10);
       if (!state.autoActive) {
-        if (!state.autoValues) state.autoValues = analyzeAutoEnhance(state.slots[0].preview);
-        applyAdjustValues(state.autoValues);
         state.autoActive = true;
         elAutoBtn.classList.add('active');
-        showToast('已套用一鍵自動校正');
+        const analysis = ensureSlotAutoAnalysis(state.slots[0]);
+        updateAutoSceneBadge();
+        showToast(formatAutoSceneToast(analysis));
       } else {
-        applyAdjustValues({ exposure: 0, highlights: 0, shadows: 0, temp: 0, tint: 0, clarity: 0 });
         state.autoActive = false;
         elAutoBtn.classList.remove('active');
-        showToast('已還原自動校正');
+        updateAutoSceneBadge();
+        showToast('已關閉智慧場景校正');
       }
       schedulePersistLast();
       scheduleRender(false);
+    });
+
+    elAutoSceneBadge.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!state.slots[0] || !state.autoActive) return;
+      haptic(8);
+      toggleAutoWbPriority();
     });
 
     // 夜景一鍵救片（同時判斷極暗或死白燈光）
@@ -2252,7 +2318,7 @@
       const nd = film.nightDefaults || { nightLift: 0, highlightRoll: 0, chromaDenoise: 0, sodiumFix: 0 };
       applyAdjustValues({
         exposure: 0, highlights: 0, shadows: 0,
-        temp: 0, tint: 0, saturation: 0, clarity: 0, vignette: 0,
+        temp: 0, tint: 0, vibrance: 0, saturation: 0, clarity: 0, vignette: 0,
         grain: film.defaultGrain, mist: 0, straighten: 0,
         nightLift: nd.nightLift, highlightRoll: nd.highlightRoll,
         chromaDenoise: nd.chromaDenoise, sodiumFix: nd.sodiumFix
@@ -2691,12 +2757,7 @@
         showToast('已恢復自動留白定位');
         return;
       }
-      if (state.frame === 'poster') {
-      elStageHint.textContent = '點擊或拖曳畫面即可微調海報落字位置';
-      elRecenterCropBtn.classList.toggle('hidden', state.posterX === null);
-      return;
-    }
-    if (state.frame === 'collage') {
+      if (state.frame === 'collage') {
         const sl = state.slots[state.activeCollageSlot];
         if (sl) { sl.fx = 0.5; sl.fy = 0.5; }
       } else {
@@ -2714,12 +2775,14 @@
       e.stopPropagation();
       state.comparing = true;
       elCompareBadge.classList.remove('hidden');
+      elAutoSceneBadge.classList.add('hidden');
       renderPreview(false);
     };
     const endHoldCompare = () => {
       if (!state.comparing) return;
       state.comparing = false;
       elCompareBadge.classList.add('hidden');
+      updateAutoSceneBadge();
       renderPreview(false);
     };
     elHoldCompareBtn.addEventListener('pointerdown', startHoldCompare);
@@ -2979,6 +3042,11 @@
       elRecenterCropBtn.classList.add('hidden');
       return;
     }
+    if (state.frame === 'poster') {
+      elStageHint.textContent = '點擊或拖曳畫面即可微調海報落字位置';
+      elRecenterCropBtn.classList.toggle('hidden', state.posterX === null);
+      return;
+    }
     if (state.frame === 'collage') {
       elStageHint.textContent = `拖曳任一格微調構圖（目前選中 格0${state.activeCollageSlot + 1}）`;
       const sl = state.slots[state.activeCollageSlot];
@@ -3131,7 +3199,7 @@
       btn.className = 'film-chip' + (film.id === state.filmId ? ' active' : '');
       btn.dataset.filmId = film.id;
       btn.style.setProperty('--chip-accent', film.accent);
-      let tagHtml = '<span class="fc-tag">FILM</span>';
+      let tagHtml = film.isNatural ? '<span class="fc-tag nat">RAW</span>' : '<span class="fc-tag">FILM</span>';
       if (film.category === 'artist') tagHtml = '<span class="fc-tag art">ART</span>';
       else if (film.category === 'regional') tagHtml = '<span class="fc-tag loc">LOC</span>';
       else if (film.category === 'night') tagHtml = '<span class="fc-tag ngt">NIGHT</span>';
@@ -3235,13 +3303,15 @@
     });
   }
 
-  function makeSlotEntry(imgObj, isMain) {
+  function makeSlotEntry(imgObj, isMain, exifHour) {
     return {
       source: imgObj,
       preview: createResizedCanvas(imgObj, isMain ? 1080 : 720),
       scrub: createResizedCanvas(imgObj, isMain ? 460 : 340),
       fx: 0.5,
       fy: 0.5,
+      exifHour: exifHour !== undefined ? exifHour : null,
+      autoAnalysis: null,
       isClone: false
     };
   }
@@ -3259,16 +3329,16 @@
 
   async function loadPhotoFile(file) {
     try {
-      const detectedDate = await extractExifDate(file);
-      state.dateText = detectedDate;
-      elDateStampInput.value = detectedDate;
+      const exifMeta = await extractExifMeta(file);
+      state.dateText = exifMeta.dateText;
+      elDateStampInput.value = exifMeta.dateText;
 
       const imgObj = await decodeImageFile(file);
       const oldMain = state.slots[0];
       if (oldMain && !oldMain.isClone && oldMain.source && oldMain.source.close) {
         try { oldMain.source.close(); } catch (_) {}
       }
-      state.slots[0] = makeSlotEntry(imgObj, true);
+      state.slots[0] = makeSlotEntry(imgObj, true, exifMeta.exifHour);
       // 清除舊的 clone 副格（保留使用者自己裝的副圖）
       for (let i = 1; i < 4; i++) {
         if (state.slots[i] && state.slots[i].isClone) state.slots[i] = null;
@@ -3276,12 +3346,22 @@
 
       state.mainFx = 0.5;
       state.mainFy = 0.5;
+      state.posterX = null;
+      state.posterY = null;
+      state.posterAutoCache = null;
       state.photoVersion++;
       state.autoValues = null;
-      state.autoActive = false;
       state.nightRescueActive = false;
-      elAutoBtn.classList.remove('active');
       elNightRescueBtn.classList.remove('active');
+
+      // 若已開啟自動模式，裝入新相片立即以新照片獨立分析場景（不殘留舊照片參數）
+      let loadToast = '底片已裝妥';
+      if (state.autoActive) {
+        const analysis = ensureSlotAutoAnalysis(state.slots[0]);
+        loadToast = formatAutoSceneToast(analysis);
+      }
+      elAutoBtn.classList.toggle('active', !!state.autoActive);
+      updateAutoSceneBadge();
 
       elEmptyState.classList.add('hidden');
       elCanvasWrap.classList.remove('hidden');
@@ -3290,7 +3370,7 @@
       renderCollageSlotButtons();
       updateStageHintAndRecenter();
       renderPreview(false);
-      showToast('底片已裝妥');
+      showToast(loadToast);
     } catch (err) {
       console.error(err);
       showToast('讀取相片失敗，請換一張再試');
@@ -3303,8 +3383,9 @@
       if (state.slots[0]) clearExtraSlots();
       let startSlot = state.slots[0] ? 1 : 0;
       for (let i = 0; i < slice.length && startSlot + i < 4; i++) {
+        const meta = await extractExifMeta(slice[i]);
         const imgObj = await decodeImageFile(slice[i]);
-        state.slots[startSlot + i] = makeSlotEntry(imgObj, startSlot + i === 0);
+        state.slots[startSlot + i] = makeSlotEntry(imgObj, startSlot + i === 0, meta.exifHour);
       }
       state.photoVersion++;
       if (state.slots[0]) {
@@ -3324,16 +3405,17 @@
 
   async function replaceSingleSlotFile(slotIdx, file) {
     try {
+      const meta = await extractExifMeta(file);
       const imgObj = await decodeImageFile(file);
       const old = state.slots[slotIdx];
       if (old && !old.isClone && old.source && old.source.close) {
         try { old.source.close(); } catch (_) {}
       }
-      state.slots[slotIdx] = makeSlotEntry(imgObj, slotIdx === 0);
+      state.slots[slotIdx] = makeSlotEntry(imgObj, slotIdx === 0, meta.exifHour);
       if (slotIdx === 0) {
         state.autoValues = null;
-        state.autoActive = false;
-        elAutoBtn.classList.remove('active');
+        if (state.autoActive) ensureSlotAutoAnalysis(state.slots[0]);
+        updateAutoSceneBadge();
       }
       state.photoVersion++;
       renderCollageSlotButtons();
@@ -3393,43 +3475,736 @@
   }
 
   // =========================================================
-  // 智慧分析：一鍵自動校正 & 夜景一鍵救片
+  // v5.0 智慧場景一鍵校正核心引擎
+  // 線性 LUT ＋ CAT16 不完全色適應 ＋ 顯著灰像素/加權灰邊緣 ＋ Softmax 七大場景
+  // ＋ Fast WGIF 保邊局部對比 ＋ 零偏移混合 SDR-PBR ＋ OKLCH 護膚自然飽和度
   // =========================================================
-  function analyzeAutoEnhance(baseCanvas) {
-    const sample = createResizedCanvas(baseCanvas, 180);
-    const ctx = sample.getContext('2d', { willReadFrequently: true });
-    const data = ctx.getImageData(0, 0, sample.width, sample.height).data;
-    const total = sample.width * sample.height;
-    const hist = new Uint32Array(256);
-    let sumR = 0, sumG = 0, sumB = 0, sumL = 0;
+  const SRGB_TO_LIN_LUT = new Float32Array(256);
+  for (let i = 0; i < 256; i++) {
+    const s = i / 255;
+    SRGB_TO_LIN_LUT[i] = s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  }
 
-    for (let i = 0; i < data.length; i += 4) {
-      const r = data[i], g = data[i + 1], b = data[i + 2];
-      const l = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
-      hist[l]++;
-      sumR += r; sumG += g; sumB += b; sumL += l;
+  const LIN_TO_SRGB_LUT = new Uint8Array(4096);
+  for (let i = 0; i < 4096; i++) {
+    const l = i / 4095;
+    const s = l <= 0.0031308 ? 12.92 * l : 1.055 * Math.pow(l, 1 / 2.4) - 0.055;
+    LIN_TO_SRGB_LUT[i] = clamp(Math.round(s * 255), 0, 255);
+  }
+
+  function linToSrgb8(v) {
+    if (v <= 0) return 0;
+    if (v >= 1) return 255;
+    return LIN_TO_SRGB_LUT[(v * 4095 + 0.5) | 0];
+  }
+
+  // 預乘融合之線性 sRGB <-> CAT16 LMS 3x3 矩陣（精度 < 1e-6）
+  const M_SRGB_TO_CAT16 = [
+    0.302793, 0.602330, 0.070430,
+    0.153808, 0.777315, 0.085346,
+    0.027981, 0.147870, 0.908918
+  ];
+  const M_CAT16_TO_SRGB = [
+    5.446162, -4.215165, -0.026213,
+    -1.078494, 2.144599, -0.117805,
+    0.007798, -0.219137, 1.120181
+  ];
+  const D65_LMS = [0.975553, 1.016469, 1.084769];
+
+  // 計算單一 3x3 CAT16 不完全色適應矩陣（每張圖只算一次，純黑嚴格保持 0）
+  function buildCat16AdaptMatrix(illuminant, D) {
+    const eR = clamp(illuminant[0], 0.55, 1.75);
+    const eG = clamp(illuminant[1], 0.55, 1.75);
+    const eB = clamp(illuminant[2], 0.55, 1.75);
+
+    const lmsSrc0 = M_SRGB_TO_CAT16[0] * eR + M_SRGB_TO_CAT16[1] * eG + M_SRGB_TO_CAT16[2] * eB;
+    const lmsSrc1 = M_SRGB_TO_CAT16[3] * eR + M_SRGB_TO_CAT16[4] * eG + M_SRGB_TO_CAT16[5] * eB;
+    const lmsSrc2 = M_SRGB_TO_CAT16[6] * eR + M_SRGB_TO_CAT16[7] * eG + M_SRGB_TO_CAT16[8] * eB;
+
+    const ySrc = 0.2126729 * eR + 0.7151522 * eG + 0.0721750 * eB;
+    const dClamped = clamp(D, 0, 0.95);
+    const g0 = dClamped * (ySrc * D65_LMS[0] / Math.max(1e-5, lmsSrc0)) + (1 - dClamped);
+    const g1 = dClamped * (ySrc * D65_LMS[1] / Math.max(1e-5, lmsSrc1)) + (1 - dClamped);
+    const g2 = dClamped * (ySrc * D65_LMS[2] / Math.max(1e-5, lmsSrc2)) + (1 - dClamped);
+
+    // M_adapt = M_inv * diag(g0, g1, g2) * M_fwd
+    const out = new Float32Array(9);
+    for (let r = 0; r < 3; r++) {
+      const i0 = M_CAT16_TO_SRGB[r * 3] * g0;
+      const i1 = M_CAT16_TO_SRGB[r * 3 + 1] * g1;
+      const i2 = M_CAT16_TO_SRGB[r * 3 + 2] * g2;
+      for (let c = 0; c < 3; c++) {
+        out[r * 3 + c] =
+          i0 * M_SRGB_TO_CAT16[c] +
+          i1 * M_SRGB_TO_CAT16[3 + c] +
+          i2 * M_SRGB_TO_CAT16[6 + c];
+      }
+    }
+    return out;
+  }
+
+  // 線性 sRGB <-> OKLab（Björn Ottosson 2020）
+  function linRgbToOklab(r, g, b, out) {
+    const l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b;
+    const m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b;
+    const s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b;
+    const l_ = Math.cbrt(l > 0 ? l : 0);
+    const m_ = Math.cbrt(m > 0 ? m : 0);
+    const s_ = Math.cbrt(s > 0 ? s : 0);
+    out[0] = 0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_;
+    out[1] = 1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_;
+    out[2] = 0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_;
+  }
+
+  // OKLab -> 線性 sRGB（帶鎖色相二分法色域柔收，杜絕斷階）
+  function oklabToLinRgbGamutClip(L, a, b, out) {
+    const evalLab = (ca, cb) => {
+      const l_ = L + 0.3963377774 * ca + 0.2158037573 * cb;
+      const m_ = L - 0.1055613458 * ca - 0.0638541728 * cb;
+      const s_ = L - 0.0894841775 * ca - 1.2914855480 * cb;
+      const l = l_ * l_ * l_;
+      const m = m_ * m_ * m_;
+      const s = s_ * s_ * s_;
+      out[0] = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+      out[1] = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+      out[2] = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+    };
+    evalLab(a, b);
+    if (out[0] >= 0 && out[1] >= 0 && out[2] >= 0 && out[0] <= 1 && out[1] <= 1 && out[2] <= 1) {
+      return;
+    }
+    let lo = 0, hi = 1;
+    for (let iter = 0; iter < 5; iter++) {
+      const mid = (lo + hi) * 0.5;
+      evalLab(a * mid, b * mid);
+      if (out[0] >= 0 && out[1] >= 0 && out[2] >= 0 && out[0] <= 1 && out[1] <= 1 && out[2] <= 1) {
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    evalLab(a * lo, b * lo);
+    out[0] = clamp(out[0], 0, 1);
+    out[1] = clamp(out[1], 0, 1);
+    out[2] = clamp(out[2], 0, 1);
+  }
+
+  function smoothstep(edge0, edge1, x) {
+    const t = clamp((x - edge0) / (edge1 - edge0 || 1e-5), 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+
+  function angleDiffDeg(a, b) {
+    let d = (a - b + 540) % 360 - 180;
+    return d < -180 ? d + 360 : d;
+  }
+
+  // O(1) 可分離滑動視窗盒狀均值（無整圖浮點配置爆炸）
+  function boxMeanSeparable(src, w, h, r, tmpBuf, dstBuf) {
+    const tmp = tmpBuf || new Float32Array(w * h);
+    const dst = dstBuf || new Float32Array(w * h);
+    const rad = Math.max(1, r | 0);
+
+    // 水平方向
+    for (let y = 0; y < h; y++) {
+      const row = y * w;
+      let sum = 0;
+      let cnt = 0;
+      const initEnd = Math.min(w - 1, rad);
+      for (let x = 0; x <= initEnd; x++) {
+        sum += src[row + x];
+        cnt++;
+      }
+      for (let x = 0; x < w; x++) {
+        tmp[row + x] = sum / cnt;
+        const addX = x + rad + 1;
+        const remX = x - rad;
+        if (addX < w) { sum += src[row + addX]; cnt++; }
+        if (remX >= 0) { sum -= src[row + remX]; cnt--; }
+      }
     }
 
-    const pLow = findPercentile(hist, total, 0.02);
-    const pHigh = findPercentile(hist, total, 0.98);
-    const avgL = sumL / total;
-    const avgR = sumR / total;
-    const avgG = sumG / total;
-    const avgB = sumB / total;
+    // 垂直方向
+    for (let x = 0; x < w; x++) {
+      let sum = 0;
+      let cnt = 0;
+      const initEnd = Math.min(h - 1, rad);
+      for (let y = 0; y <= initEnd; y++) {
+        sum += tmp[y * w + x];
+        cnt++;
+      }
+      for (let y = 0; y < h; y++) {
+        dst[y * w + x] = sum / cnt;
+        const addY = y + rad + 1;
+        const remY = y - rad;
+        if (addY < h) { sum += tmp[addY * w + x]; cnt++; }
+        if (remY >= 0) { sum -= tmp[remY * w + x]; cnt--; }
+      }
+    }
+    return dst;
+  }
 
-    const exposure = Math.round(clamp((126 - avgL) * 0.42, -22, 26));
-    const highlights = pHigh > 240 ? Math.round(clamp(-(pHigh - 232) * 1.4, -35, 0)) : 0;
-    const shadows = pLow < 16 ? Math.round(clamp((22 - pLow) * 1.2, 0, 28)) : 0;
-    const spread = pHigh - pLow;
-    const clarity = spread < 185 ? Math.round(clamp((195 - spread) * 0.25, 0, 24)) : 6;
+  // 七大旅拍場景原型＋中性錨點設計表
+  const SCENE_PROFILES = {
+    neutral:   { tag: 'NATURAL',   zh: '標準自然', hint: '平衡光影與色階',   targetL: 126, wbD: 0.72, contrast: 1.06, baseComp: 0.10, clarity: 0.10, vibrance: 0.16, sky: 0.08, foliage: 0.05, food: 0.00, deYellow: 0.04, night: 0.00 },
+    landscape: { tag: 'LANDSCAPE', zh: '晴朗風景', hint: '通透藍天與植栽',   targetL: 128, wbD: 0.78, contrast: 1.09, baseComp: 0.18, clarity: 0.16, vibrance: 0.26, sky: 0.28, foliage: 0.20, food: 0.00, deYellow: 0.06, night: 0.00 },
+    overcast:  { tag: 'OVERCAST',  zh: '陰天街景', hint: '去灰濁提立體感',   targetL: 130, wbD: 0.80, contrast: 1.12, baseComp: 0.12, clarity: 0.20, vibrance: 0.22, sky: 0.00, foliage: 0.14, food: 0.00, deYellow: 0.22, night: 0.00 },
+    sunset:    { tag: 'SUNSET',    zh: '夕陽黃金', hint: '保留晚霞暖光氛圍', targetL: 114, wbD: 0.22, contrast: 1.08, baseComp: 0.22, clarity: 0.12, vibrance: 0.24, sky: 0.00, foliage: 0.00, food: 0.00, deYellow: 0.00, night: 0.00 },
+    night:     { tag: 'NIGHT',     zh: '夜景霓虹', hint: '鎖黑提暗與抑光',   targetL: 74,  wbD: 0.52, contrast: 1.08, baseComp: 0.26, clarity: 0.12, vibrance: 0.18, sky: 0.00, foliage: 0.00, food: 0.00, deYellow: 0.10, night: 0.85 },
+    food:      { tag: 'FOOD',      zh: '餐桌美食', hint: '暖亮食慾去綠偏',   targetL: 134, wbD: 0.62, contrast: 1.06, baseComp: 0.12, clarity: 0.16, vibrance: 0.24, sky: 0.00, foliage: 0.18, food: 0.30, deYellow: 0.10, night: 0.00 },
+    portrait:  { tag: 'PORTRAIT',  zh: '逆光人像', hint: '護膚提亮不假白',   targetL: 132, wbD: 0.75, contrast: 1.03, baseComp: 0.30, clarity: 0.04, vibrance: 0.14, sky: 0.00, foliage: 0.00, food: 0.00, deYellow: 0.00, night: 0.00 },
+    snow:      { tag: 'SNOW',      zh: '高調雪景', hint: '潔白防灰去黃濁',   targetL: 168, wbD: 0.82, contrast: 1.06, baseComp: 0.14, clarity: 0.14, vibrance: 0.14, sky: 0.18, foliage: 0.00, food: 0.00, deYellow: 0.34, night: 0.00 }
+  };
 
-    const gray = (avgR + avgG + avgB) / 3 || 1;
-    const rbDiff = (avgB - avgR) / gray;
-    const gDiff = (gray - avgG) / gray;
-    const temp = Math.round(clamp(rbDiff * 38, -18, 18));
-    const tint = Math.round(clamp(gDiff * 34, -14, 14));
+  function ensureSlotAutoAnalysis(slot) {
+    if (!slot || !slot.preview) return null;
+    if (!slot.autoAnalysis) {
+      slot.autoAnalysis = analyzeSceneSmart(slot.preview, slot.exifHour);
+    }
+    return slot.autoAnalysis;
+  }
 
-    return { exposure, highlights, shadows, temp, tint, clarity };
+  function formatAutoSceneToast(analysis) {
+    if (!analysis) return '已套用智慧場景校正';
+    const prof = SCENE_PROFILES[analysis.sceneKey] || SCENE_PROFILES.neutral;
+    const wbTag = state.autoWbMode === 'white' ? '白優先' : '氛圍優先';
+    return `智慧校正：${prof.zh}（${prof.hint}・${wbTag}）`;
+  }
+
+  function updateAutoSceneBadge() {
+    if (!elAutoSceneBadge) return;
+    const show = !!(state.slots[0] && state.autoActive && !state.comparing);
+    if (!show) {
+      elAutoSceneBadge.classList.add('hidden');
+      return;
+    }
+    const analysis = ensureSlotAutoAnalysis(state.slots[0]);
+    const tag = analysis ? analysis.sceneLabel : 'NATURAL';
+    const modeTag = state.autoWbMode === 'white' ? 'WHT' : 'AMB';
+    elAutoSceneBadge.textContent = `AUTO · ${tag} · ${modeTag}`;
+    elAutoSceneBadge.classList.toggle('is-white-prio', state.autoWbMode === 'white');
+    elAutoSceneBadge.classList.remove('hidden');
+  }
+
+  function toggleAutoWbPriority() {
+    state.autoWbMode = state.autoWbMode === 'white' ? 'ambience' : 'white';
+    if (!state.autoActive) {
+      state.autoActive = true;
+      elAutoBtn.classList.add('active');
+      if (state.slots[0]) ensureSlotAutoAnalysis(state.slots[0]);
+    }
+    updateAutoSceneBadge();
+    schedulePersistLast();
+    scheduleRender(false);
+    showToast(state.autoWbMode === 'white' ? '白平衡切換：白優先（淨化色偏）' : '白平衡切換：氛圍優先（保留現場光色）');
+  }
+
+  // 180px 多維空間—色彩—EXIF 特徵萃取 ＋ 顯著灰像素/灰邊緣混合光源估計 ＋ Softmax 軟混合
+  function analyzeSceneSmart(baseCanvas, exifHour) {
+    const sample = createResizedCanvas(baseCanvas, 180);
+    const w = sample.width;
+    const h = sample.height;
+    const total = w * h;
+    const data = sample.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+
+    const rLin = new Float32Array(total);
+    const gLin = new Float32Array(total);
+    const bLin = new Float32Array(total);
+    const yLin = new Float32Array(total);
+    const logR = new Float32Array(total);
+    const logB = new Float32Array(total);
+    const okL = new Float32Array(total);
+    const okC = new Float32Array(total);
+    const okH = new Float32Array(total);
+    const l8Arr = new Uint8Array(total);
+
+    const hist = new Uint32Array(256);
+    const labTmp = new Float32Array(3);
+
+    let sumL8 = 0, sumLogY = 0, sumChroma = 0;
+    let darkCnt = 0, brightCnt = 0, blownCnt = 0, warmCastCnt = 0;
+
+    for (let i = 0; i < total; i++) {
+      const p4 = i * 4;
+      const r8 = data[p4], g8 = data[p4 + 1], b8 = data[p4 + 2];
+      const l8 = Math.round(0.299 * r8 + 0.587 * g8 + 0.114 * b8);
+      l8Arr[i] = l8;
+      hist[l8]++;
+      sumL8 += l8;
+      if (l8 < 55) darkCnt++;
+      if (l8 > 215) brightCnt++;
+      if (l8 > 235) blownCnt++;
+      if (r8 > b8 + 22 && g8 > b8 + 12) warmCastCnt++;
+
+      const rl = SRGB_TO_LIN_LUT[r8];
+      const gl = SRGB_TO_LIN_LUT[g8];
+      const bl = SRGB_TO_LIN_LUT[b8];
+      rLin[i] = rl; gLin[i] = gl; bLin[i] = bl;
+      const yl = 0.2126 * rl + 0.7152 * gl + 0.0722 * bl;
+      yLin[i] = yl;
+      sumLogY += Math.log(yl + 1e-4);
+
+      const sumI = rl + gl + bl + 1e-4;
+      logR[i] = Math.log(rl + 1e-4) - Math.log(sumI);
+      logB[i] = Math.log(bl + 1e-4) - Math.log(sumI);
+
+      linRgbToOklab(rl, gl, bl, labTmp);
+      okL[i] = labTmp[0];
+      const c = Math.hypot(labTmp[1], labTmp[2]);
+      okC[i] = c;
+      sumChroma += c;
+      let hd = Math.atan2(labTmp[2], labTmp[1]) * (180 / Math.PI);
+      if (hd < 0) hd += 360;
+      okH[i] = hd;
+    }
+
+    const meanL = sumL8 / total;
+    const meanChroma = sumChroma / total;
+    const p01 = findPercentile(hist, total, 0.01);
+    const p02 = findPercentile(hist, total, 0.02);
+    const p98 = findPercentile(hist, total, 0.98);
+    const p99 = findPercentile(hist, total, 0.99);
+    const darkRatio = darkCnt / total;
+    const brightRatio = brightCnt / total;
+    const blownRatio = blownCnt / total;
+    const warmCastRatio = warmCastCnt / total;
+
+    const logMean = sumLogY / total;
+    const logL01 = Math.log(SRGB_TO_LIN_LUT[Math.max(1, p01)] + 1e-4);
+    const logL99 = Math.log(SRGB_TO_LIN_LUT[Math.min(255, Math.max(p99, p01 + 2))] + 1e-4);
+    const reinhardKey = clamp((logL99 - logMean) / Math.max(0.15, logL99 - logL01), 0, 1);
+
+    // 空間與紋理特徵掃描
+    let skyCnt = 0, topSkyTotal = 0;
+    let topWarmCnt = 0, topWarmTotal = 0;
+    let topGrayBrightCnt = 0;
+    let skinScoreSum = 0, skinWeightTotal = 0;
+    let centerDarkCnt = 0, centerTotal = 0;
+    let borderBrightCnt = 0, borderTotal = 0;
+    let snowCnt = 0;
+    let foodEnergySum = 0, foodCenterTotal = 0;
+    let warmDomCnt = 0;
+
+    // 加權灰邊緣（Minkowski p=6）累積器
+    let geR = 0, geG = 0, geB = 0;
+
+    for (let y = 1; y < h - 1; y++) {
+      const ny = y / h;
+      const row = y * w;
+      for (let x = 1; x < w - 1; x++) {
+        const nx = x / w;
+        const idx = row + x;
+        const p4 = idx * 4;
+        const r8 = data[p4], g8 = data[p4 + 1], b8 = data[p4 + 2];
+        const l8 = l8Arr[idx];
+        const L = okL[idx], C = okC[idx], H = okH[idx];
+
+        const gxY = Math.abs(yLin[idx + 1] - yLin[idx - 1]);
+        const gyY = Math.abs(yLin[idx + w] - yLin[idx - w]);
+        const grad = (gxY + gyY) * 0.5;
+
+        // 1階灰邊緣（排除飽和過曝點）
+        const maxC = Math.max(rLin[idx], gLin[idx], bLin[idx]);
+        if (maxC < 0.96 && yLin[idx] > 0.01) {
+          const dr = Math.abs(rLin[idx + 1] - rLin[idx - 1]) + Math.abs(rLin[idx + w] - rLin[idx - w]);
+          const dg = Math.abs(gLin[idx + 1] - gLin[idx - 1]) + Math.abs(gLin[idx + w] - gLin[idx - w]);
+          const db = Math.abs(bLin[idx + 1] - bLin[idx - 1]) + Math.abs(bLin[idx + w] - bLin[idx - w]);
+          const dr2 = dr * dr, dg2 = dg * dg, db2 = db * db;
+          geR += dr2 * dr2 * dr2;
+          geG += dg2 * dg2 * dg2;
+          geB += db2 * db2 * db2;
+        }
+
+        if (H >= 18 && H <= 75 && C > 0.07) warmDomCnt++;
+
+        // 上緣天空與夕陽梯度偵測
+        if (ny < 0.35) {
+          topSkyTotal++;
+          if (H >= 215 && H <= 275 && L > 0.48 && C > 0.035 && grad < 0.05) skyCnt++;
+          if (l8 > 180 && C < 0.045) topGrayBrightCnt++;
+        }
+        if (ny < 0.42) {
+          topWarmTotal++;
+          if (H >= 20 && H <= 76 && C > 0.08 && L > 0.35 && grad < 0.065) topWarmCnt++;
+        }
+
+        // 高調低彩雪地
+        if (l8 > 185 && C < 0.045) snowCnt++;
+
+        // 中心與邊界逆光雙峰
+        const inCenter50 = (nx >= 0.25 && nx <= 0.75 && ny >= 0.25 && ny <= 0.75);
+        if (inCenter50) {
+          centerTotal++;
+          if (l8 < 75) centerDarkCnt++;
+        } else if (ny < 0.42 || nx < 0.2 || nx > 0.8) {
+          borderTotal++;
+          if (l8 > 195) borderBrightCnt++;
+        }
+
+        // 中心加權雙空間膚色（Chai & Ngan YCbCr + Kovac RGB + OKLCH 護膚帶）
+        const cb = 128 - 0.168736 * r8 - 0.331264 * g8 + 0.5 * b8;
+        const cr = 128 + 0.5 * r8 - 0.418688 * g8 - 0.081312 * b8;
+        const inYcbcr = cb >= 77 && cb <= 127 && cr >= 133 && cr <= 173;
+        const inKovac = r8 > 95 && g8 > 40 && b8 > 20 &&
+          (Math.max(r8, g8, b8) - Math.min(r8, g8, b8)) > 15 &&
+          Math.abs(r8 - g8) > 15 && r8 > g8 && r8 > b8;
+        const inOkSkin = H >= 25 && H <= 68 && C >= 0.025 && C <= 0.135 && L >= 0.32 && L <= 0.88;
+        const isSkin = ((inYcbcr && inKovac) || (inYcbcr && inOkSkin)) && grad < 0.075;
+        const inCenter60 = (nx >= 0.20 && nx <= 0.80 && ny >= 0.15 && ny <= 0.85);
+        const sw = inCenter60 ? 2.0 : 0.7;
+        skinWeightTotal += sw;
+        if (isSkin) skinScoreSum += sw;
+
+        // 餐桌美食高頻紋理能量（排除膚色與天空）
+        if (nx >= 0.15 && nx <= 0.85 && ny >= 0.20 && ny <= 0.88) {
+          foodCenterTotal++;
+          if (!isSkin && ((H >= 18 && H <= 85 && C > 0.072) || (H >= 115 && H <= 155 && C > 0.06))) {
+            const texW = clamp(grad * 14, 0.25, 1.45);
+            foodEnergySum += texW;
+          }
+        }
+      }
+    }
+
+    const skyRatio = topSkyTotal ? skyCnt / topSkyTotal : 0;
+    const topWarmGrad = topWarmTotal ? topWarmCnt / topWarmTotal : 0;
+    const topGrayBright = topSkyTotal ? topGrayBrightCnt / topSkyTotal : 0;
+    const skinRatio = skinWeightTotal ? skinScoreSum / skinWeightTotal : 0;
+    const centerDarkRatio = centerTotal ? centerDarkCnt / centerTotal : 0;
+    const borderBrightRatio = borderTotal ? borderBrightCnt / borderTotal : 0;
+    const snowRatio = snowCnt / total;
+    const centerWarmFood = foodCenterTotal ? foodEnergySum / foodCenterTotal : 0;
+    const warmDom = warmDomCnt / total;
+    const dynSpan = p98 - p02;
+
+    // 顯著灰像素指數（GI）光源估計（5x5 局部對比）
+    const tmpBox = new Float32Array(total);
+    const meanLogR = boxMeanSeparable(logR, w, h, 2, tmpBox, new Float32Array(total));
+    const meanLogB = boxMeanSeparable(logB, w, h, 2, tmpBox, new Float32Array(total));
+    const meanY = boxMeanSeparable(yLin, w, h, 2, tmpBox, new Float32Array(total));
+
+    const giPairs = [];
+    for (let y = 2; y < h - 2; y++) {
+      const row = y * w;
+      for (let x = 2; x < w - 2; x++) {
+        const idx = row + x;
+        const yl = yLin[idx];
+        const maxC = Math.max(rLin[idx], gLin[idx], bLin[idx]);
+        if (yl < 0.015 || maxC > 0.96) continue;
+        // 排除無紋理純色塊（需具局部明度對比）
+        const cY = Math.abs(yl - meanY[idx]);
+        if (cY < 0.008) continue;
+        const cR = logR[idx] - meanLogR[idx];
+        const cB = logB[idx] - meanLogB[idx];
+        const gi = Math.hypot(cR, cB);
+        giPairs.push({ gi, idx });
+      }
+    }
+
+    // 計算 1階灰邊緣估計 e_GE
+    const geRv = Math.pow(geR + 1e-12, 1 / 6);
+    const geGv = Math.pow(geG + 1e-12, 1 / 6);
+    const geBv = Math.pow(geB + 1e-12, 1 / 6);
+    const geNorm = geGv || 1;
+    const eGE = [geRv / geNorm, 1.0, geBv / geNorm];
+
+    // 選取分數最低前 2.0% 顯著灰像素，計算色度中位數與離散度
+    let eEst = [eGE[0], eGE[1], eGE[2]];
+    let wConf = 0.55;
+    if (giPairs.length >= 30) {
+      giPairs.sort((a, b) => a.gi - b.gi);
+      const takeN = clamp(Math.round(total * 0.02), 30, Math.min(720, giPairs.length));
+      const rList = new Float32Array(takeN);
+      const gList = new Float32Array(takeN);
+      const bList = new Float32Array(takeN);
+      let sRn = 0, sBn = 0, sRn2 = 0, sBn2 = 0;
+
+      for (let k = 0; k < takeN; k++) {
+        const idx = giPairs[k].idx;
+        const sumI = rLin[idx] + gLin[idx] + bLin[idx] + 1e-5;
+        const rn = rLin[idx] / sumI;
+        const gn = gLin[idx] / sumI;
+        const bn = bLin[idx] / sumI;
+        rList[k] = rn; gList[k] = gn; bList[k] = bn;
+        sRn += rn; sBn += bn;
+        sRn2 += rn * rn; sBn2 += bn * bn;
+      }
+      rList.sort(); gList.sort(); bList.sort();
+      const mid = takeN >> 1;
+      const medG = Math.max(1e-4, gList[mid]);
+      const eGI = [rList[mid] / medG, 1.0, bList[mid] / medG];
+
+      const varR = Math.max(0, sRn2 / takeN - (sRn / takeN) * (sRn / takeN));
+      const varB = Math.max(0, sBn2 / takeN - (sBn / takeN) * (sBn / takeN));
+      const sigmaChroma = Math.sqrt(varR + varB);
+
+      const giW = clamp(0.75 * (1 - sigmaChroma / 0.14), 0.18, 0.75);
+      eEst = [
+        giW * eGI[0] + (1 - giW) * eGE[0],
+        1.0,
+        giW * eGI[2] + (1 - giW) * eGE[2]
+      ];
+      wConf = clamp(0.45 + 0.55 * (1 - sigmaChroma / 0.16), 0.35, 1.0);
+    }
+    eEst[0] = clamp(eEst[0], 0.65, 1.55);
+    eEst[2] = clamp(eEst[2], 0.65, 1.55);
+
+    // 七大旅拍場景信心分數計算＋中性錨點（0.28）
+    const isGoldenHour = exifHour !== null && ((exifHour >= 5.0 && exifHour <= 7.5) || (exifHour >= 16.0 && exifHour <= 19.2));
+    const isNightHour = exifHour !== null && (exifHour >= 19.5 || exifHour < 5.0);
+
+    const sLandscape =
+      0.75 * smoothstep(0.08, 0.38, skyRatio) +
+      0.30 * smoothstep(0.05, 0.13, meanChroma) * (1 - smoothstep(0.18, 0.45, skinRatio)) -
+      0.35 * smoothstep(0.40, 0.72, darkRatio);
+
+    const overcastFlat =
+      smoothstep(72, 105, meanL) * (1 - smoothstep(165, 198, meanL)) *
+      (1 - smoothstep(0.05, 0.18, skyRatio)) *
+      (0.55 * (1 - smoothstep(130, 195, dynSpan)) + 0.45 * smoothstep(0.18, 0.55, topGrayBright)) *
+      (1 - smoothstep(0.12, 0.32, topWarmGrad));
+    const sOvercast = 0.92 * overcastFlat;
+
+    const sSunset =
+      0.85 * smoothstep(0.09, 0.36, topWarmGrad) +
+      0.28 * smoothstep(0.14, 0.42, warmDom) * (1 - smoothstep(0.25, 0.55, skinRatio)) +
+      (isGoldenHour ? 0.18 : 0);
+
+    const sNight =
+      0.88 * smoothstep(0.32, 0.66, darkRatio) * (1 - smoothstep(82, 118, meanL)) +
+      0.32 * smoothstep(0.008, 0.05, blownRatio) * smoothstep(0.25, 0.55, darkRatio) +
+      (isNightHour ? 0.14 : 0);
+
+    const sFood =
+      0.88 * smoothstep(0.18, 0.48, centerWarmFood) *
+      (1 - smoothstep(0.06, 0.20, skyRatio)) *
+      (1 - smoothstep(0.16, 0.38, topWarmGrad)) *
+      (1 - smoothstep(0.20, 0.45, skinRatio));
+
+    const backlitSig = smoothstep(0.16, 0.48, centerDarkRatio) * smoothstep(0.14, 0.44, borderBrightRatio);
+    const sPortrait =
+      0.72 * smoothstep(0.10, 0.30, skinRatio) +
+      0.52 * backlitSig;
+
+    const sSnow =
+      0.98 * smoothstep(0.26, 0.62, snowRatio) *
+      smoothstep(145, 182, meanL) *
+      (1 - smoothstep(0.065, 0.12, meanChroma)) *
+      (1 - smoothstep(0.15, 0.35, skinRatio));
+
+    const rawScores = {
+      neutral: 0.28,
+      landscape: Math.max(0, sLandscape),
+      overcast: Math.max(0, sOvercast),
+      sunset: Math.max(0, sSunset),
+      night: Math.max(0, sNight),
+      food: Math.max(0, sFood),
+      portrait: Math.max(0, sPortrait),
+      snow: Math.max(0, sSnow)
+    };
+
+    // Softmax（T = 0.22）平滑混合權重
+    const tempT = 0.22;
+    let maxS = -Infinity;
+    const keys = Object.keys(rawScores);
+    keys.forEach((k) => { if (rawScores[k] > maxS) maxS = rawScores[k]; });
+    const weights = {};
+    let sumExp = 0;
+    keys.forEach((k) => {
+      const ev = Math.exp((rawScores[k] - maxS) / tempT);
+      weights[k] = ev;
+      sumExp += ev;
+    });
+    let domKey = 'neutral', domW = -1;
+    keys.forEach((k) => {
+      weights[k] /= sumExp;
+      if (weights[k] > domW) { domW = weights[k]; domKey = k; }
+    });
+
+    // 線性加權插值全場景控制參數
+    const blended = {
+      targetL: 0, wbD: 0, contrast: 0, baseComp: 0, clarity: 0,
+      vibrance: 0, sky: 0, foliage: 0, food: 0, deYellow: 0, night: 0
+    };
+    keys.forEach((k) => {
+      const wK = weights[k];
+      const p = SCENE_PROFILES[k];
+      blended.targetL += wK * p.targetL;
+      blended.wbD += wK * p.wbD;
+      blended.contrast += wK * p.contrast;
+      blended.baseComp += wK * p.baseComp;
+      blended.clarity += wK * p.clarity;
+      blended.vibrance += wK * p.vibrance;
+      blended.sky += wK * p.sky;
+      blended.foliage += wK * p.foliage;
+      blended.food += wK * p.food;
+      blended.deYellow += wK * p.deYellow;
+      blended.night += wK * p.night;
+    });
+
+    // 原圖良好死區防呆（曝光準確、無截斷、黑階健康時平順收斂至零）
+    const lDiff = blended.targetL - meanL;
+    const isHealthyPhoto = Math.abs(lDiff) <= 8 && p99 < 248 && p01 >= 6 && p01 <= 22;
+    const deadzoneScale = isHealthyPhoto
+      ? smoothstep(2, 8, Math.abs(lDiff)) * 0.45
+      : 1.0;
+
+    // 場景自適應線性曝光（Reinhard Key 防過度拉扯，上限 ±1.15 EV）
+    const rawEV = clamp((lDiff / 86) * deadzoneScale, -1.10, 1.15);
+    // 夜景不硬拉白、雪景不硬壓灰
+    const expEV = domKey === 'night'
+      ? clamp(rawEV, -0.35, 0.55)
+      : domKey === 'snow'
+        ? clamp(rawEV, -0.25, 0.85)
+        : rawEV;
+
+    // 暗部動態壓縮按實際逆光與暗度微調
+    const dynBaseComp = clamp(blended.baseComp * (0.72 + 0.55 * backlitSig + 0.35 * smoothstep(0.18, 0.55, darkRatio)), 0.04, 0.36);
+
+    // 若夜景權重顯著（> 0.20），聯動計算夜景四項自動參數（與底片 defaults 採 Math.max 合併）
+    const nightScale = smoothstep(0.18, 0.65, blended.night);
+    const nightParams = {
+      nightLift: Math.round(nightScale * (darkRatio > 0.35 ? clamp(darkRatio * 52, 14, 44) : 12)),
+      highlightRoll: Math.round(nightScale * (blownRatio > 0.01 ? clamp(22 + blownRatio * 260, 22, 62) : 18)),
+      chromaDenoise: Math.round(nightScale * (darkRatio > 0.28 ? clamp(22 + darkRatio * 48, 22, 56) : 16)),
+      sodiumFix: Math.round(nightScale * (warmCastRatio > 0.20 ? clamp(warmCastRatio * 75, 14, 46) : 10))
+    };
+
+    return {
+      sceneKey: domKey,
+      sceneLabel: SCENE_PROFILES[domKey].tag,
+      weights,
+      illuminant: eEst,
+      wConf,
+      expEV,
+      wbD: blended.wbD,
+      contrast: blended.contrast,
+      baseComp: dynBaseComp,
+      clarity: blended.clarity,
+      vibrance: blended.vibrance,
+      skyBoost: blended.sky,
+      foliageBoost: blended.foliage,
+      foodBoost: blended.food,
+      deYellow: blended.deYellow,
+      nightWeight: blended.night,
+      nightParams,
+      logMean,
+      reinhardKey,
+      p01,
+      p99,
+      deadzone: isHealthyPhoto
+    };
+  }
+
+  // 快速加權引導濾波（Fast WGIF：子採樣 O(N/s^2) ＋ 調和平均邊緣權重，消除逆光白邊光暈）
+  function computeFastWGIF(yLinArr, w, h, sFactor) {
+    const s = Math.max(1, sFactor | 0);
+    const sw = Math.max(16, Math.round(w / s));
+    const sh = Math.max(16, Math.round(h / s));
+    const n = sw * sh;
+    const subLog = new Float32Array(n);
+
+    // 子採樣對數亮度
+    for (let y = 0; y < sh; y++) {
+      const sy = Math.min(h - 1, Math.floor((y + 0.5) * h / sh));
+      const sRow = sy * w;
+      const dRow = y * sw;
+      for (let x = 0; x < sw; x++) {
+        const sx = Math.min(w - 1, Math.floor((x + 0.5) * w / sw));
+        subLog[dRow + x] = Math.log(yLinArr[sRow + sx] + 1e-4);
+      }
+    }
+
+    const tmp = new Float32Array(n);
+    const subSq = new Float32Array(n);
+    for (let i = 0; i < n; i++) subSq[i] = subLog[i] * subLog[i];
+
+    // 1. 小窗口（r=1）局部變異數計算調和平均邊緣權重 Gamma_G
+    const m1 = boxMeanSeparable(subLog, sw, sh, 1, tmp, new Float32Array(n));
+    const m1Sq = boxMeanSeparable(subSq, sw, sh, 1, tmp, new Float32Array(n));
+    const var1 = new Float32Array(n);
+    const tau = 0.0025;
+    let sumInv = 0;
+    for (let i = 0; i < n; i++) {
+      const v = Math.max(0, m1Sq[i] - m1[i] * m1[i]) + tau;
+      var1[i] = v;
+      sumInv += 1 / v;
+    }
+    const meanInv = sumInv / n;
+
+    // 2. 大窗口（r=6）引導濾波係數（a, b）
+    const rad = Math.max(3, Math.round(Math.min(sw, sh) * 0.045));
+    const meanI = boxMeanSeparable(subLog, sw, sh, rad, tmp, new Float32Array(n));
+    const meanISq = boxMeanSeparable(subSq, sw, sh, rad, tmp, new Float32Array(n));
+    const eps = 0.14;
+    const aArr = new Float32Array(n);
+    const bArr = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const varI = Math.max(0, meanISq[i] - meanI[i] * meanI[i]);
+      const gamma = Math.max(0.25, var1[i] * meanInv);
+      const a = varI / (varI + eps / gamma);
+      aArr[i] = a;
+      bArr[i] = meanI[i] - a * meanI[i];
+    }
+
+    const meanA = boxMeanSeparable(aArr, sw, sh, rad, tmp, new Float32Array(n));
+    const meanB = boxMeanSeparable(bArr, sw, sh, rad, tmp, new Float32Array(n));
+    return { meanA, meanB, sw, sh };
+  }
+
+  // 底片協同阻尼矩陣（一級光學校正與 44 捲風格底片解耦避讓）
+  function computeFilmSynergy(film, intensity, analysis) {
+    if (!analysis) return null;
+    const effInt = film.isNatural ? 0 : intensity;
+    const isMono = !!(film.grade && film.grade.mono);
+    const isHighContrastMono = isMono && film.grade.contrast >= 1.4;
+    const isHighKeyFilm = (film.overexpose > 0) || (film.pastelBloom >= 0.30);
+    const isRiso = !!film.riso;
+
+    let contrastMult = 1.0;
+    let hiSoftRoll = 1.0;
+    let vibMult = 1.0;
+    let memMult = 1.0;
+
+    if (effInt > 0) {
+      if (isMono) {
+        vibMult = 0;
+        memMult = 0;
+        if (isHighContrastMono) contrastMult = 0;
+        else contrastMult = 1 - 0.5 * effInt;
+      } else if (isHighKeyFilm) {
+        contrastMult = 1 - 0.7 * effInt;
+        hiSoftRoll = 1 - 0.7 * effInt;
+        vibMult = 1 - 0.55 * effInt;
+        memMult = 1 - 0.55 * effInt;
+      } else {
+        vibMult = 1 - 0.55 * effInt;
+        memMult = isRiso ? 0 : (1 - 0.55 * effInt);
+        contrastMult = 1 - 0.35 * effInt;
+      }
+    }
+
+    const wbBoost = state.autoWbMode === 'white' ? 1.28 : 1.0;
+    const dEff = clamp(analysis.wbD * analysis.wConf * wbBoost, 0, state.autoWbMode === 'white' ? 0.92 : 0.86);
+
+    return {
+      illuminant: analysis.illuminant,
+      dEff,
+      expEV: analysis.expEV,
+      contrast: 1 + (analysis.contrast - 1) * contrastMult,
+      hiSoftRoll,
+      baseComp: analysis.baseComp * (isHighKeyFilm ? (1 - 0.55 * effInt) : 1.0),
+      clarity: analysis.clarity * (isHighKeyFilm ? (1 - 0.65 * effInt) : 1.0),
+      vibrance: analysis.vibrance * vibMult,
+      skyBoost: analysis.skyBoost * memMult,
+      foliageBoost: analysis.foliageBoost * memMult,
+      foodBoost: analysis.foodBoost * memMult,
+      deYellow: analysis.deYellow * memMult,
+      logMean: analysis.logMean,
+      nightWeight: analysis.nightWeight,
+      nightParams: analysis.nightParams,
+      bypassColor: isMono
+    };
   }
 
   function analyzeNightRescue(baseCanvas) {
@@ -3495,8 +4270,9 @@
       isDraft ? 'd' : 'p',
       effCrop, fxKey,
       state.filmId, state.intensity,
+      state.autoActive ? 1 : 0, state.autoWbMode,
       state.exposure, state.highlights, state.shadows,
-      state.temp, state.tint, state.saturation, state.clarity, state.vignette,
+      state.temp, state.tint, state.vibrance, state.saturation, state.clarity, state.vignette,
       state.grain, state.mist,
       state.nightLift, state.highlightRoll, state.chromaDenoise, state.sodiumFix,
       state.straighten,
@@ -3540,15 +4316,17 @@
     const srcProp = state.isDraft ? 'scrub' : 'preview';
     const effCrop = state.frame === 'collage' ? 'orig' : state.crop;
 
+    const mainAuto = state.autoActive ? ensureSlotAutoAnalysis(state.slots[0]) : null;
     if (needRegrade) {
       gradedCache.key = gradeKey;
-      gradedCache.main = gradeSingleCanvas(state.slots[0][srcProp], effCrop, state.mainFx, state.mainFy, true);
+      gradedCache.main = gradeSingleCanvas(state.slots[0][srcProp], effCrop, state.mainFx, state.mainFy, true, mainAuto);
       gradedCache.slots = [gradedCache.main, null, null, null];
       if (state.frame === 'collage') {
         for (let i = 1; i < 4; i++) {
           const sl = state.slots[i];
           if (sl && !sl.isClone) {
-            gradedCache.slots[i] = gradeSingleCanvas(sl[srcProp], 'orig', 0.5, 0.5, false);
+            const slAuto = state.autoActive ? ensureSlotAutoAnalysis(sl) : null;
+            gradedCache.slots[i] = gradeSingleCanvas(sl[srcProp], 'orig', 0.5, 0.5, false, slAuto);
           }
         }
       }
@@ -3557,7 +4335,8 @@
       for (let i = 1; i < 4; i++) {
         const sl = state.slots[i];
         if (sl && !sl.isClone && !gradedCache.slots[i]) {
-          gradedCache.slots[i] = gradeSingleCanvas(sl[srcProp], 'orig', 0.5, 0.5, false);
+          const slAuto = state.autoActive ? ensureSlotAutoAnalysis(sl) : null;
+          gradedCache.slots[i] = gradeSingleCanvas(sl[srcProp], 'orig', 0.5, 0.5, false, slAuto);
         }
       }
     }
@@ -3574,7 +4353,240 @@
   // =========================================================
   // 單張底片管線（含夜景救援引擎 ＋ 光學對焦景深系統；日期章延後至排版後繪製）
   // =========================================================
-  function gradeSingleCanvas(sourceCanvas, cropOverride, fx, fy, applyFocus) {
+  // v5.0 一級光學管線：線性 CAT16 色適應 → Fast WGIF 保邊局部對比 → 零偏移混合 SDR-PBR 軟肩 → OKLCH 護膚自然飽和度與記憶色
+  function applySmartOpticalPass(data, w, h, synergy, userVib, isDraft) {
+    const total = w * h;
+    const hasAuto = !!synergy;
+    const effVib = (hasAuto ? synergy.vibrance : 0) + userVib;
+    const hasMem = hasAuto && !isDraft && !synergy.bypassColor &&
+      (synergy.skyBoost > 0.01 || synergy.foliageBoost > 0.01 || synergy.foodBoost > 0.01 || synergy.deYellow > 0.01);
+    const needOklch = !(hasAuto && synergy.bypassColor) && (Math.abs(effVib) > 0.005 || hasMem);
+
+    if (!hasAuto && !needOklch) return;
+
+    const labBuf = new Float32Array(3);
+    const rgbBuf = new Float32Array(3);
+
+    // 若僅有手動自然飽和度（未開自動校正），直接執行超快 OKLCH 護膚自然飽和度通道
+    if (!hasAuto) {
+      for (let i = 0; i < total; i++) {
+        const idx = i * 4;
+        const rl = SRGB_TO_LIN_LUT[data[idx]];
+        const gl = SRGB_TO_LIN_LUT[data[idx + 1]];
+        const bl = SRGB_TO_LIN_LUT[data[idx + 2]];
+        linRgbToOklab(rl, gl, bl, labBuf);
+        const L = labBuf[0], a0 = labBuf[1], b0 = labBuf[2];
+        const C = Math.hypot(a0, b0);
+        if (C > 1e-4) {
+          let hDeg = Math.atan2(b0, a0) * (180 / Math.PI);
+          if (hDeg < 0) hDeg += 360;
+          const dhSkin = angleDiffDeg(hDeg, 48);
+          const wSkin = Math.exp(-(dhSkin * dhSkin) / (2 * 22 * 22)) *
+            clamp(1 - Math.max(0, C - 0.10) / 0.06, 0, 1);
+          const cNorm = clamp(C / 0.28, 0, 1);
+          const gain = 1 + effVib * (1 - 0.72 * wSkin) * (1 - Math.pow(cNorm, 1.2));
+          const cNew = Math.max(0, C * gain);
+          const ratio = cNew / C;
+          oklabToLinRgbGamutClip(L, a0 * ratio, b0 * ratio, rgbBuf);
+          data[idx] = linToSrgb8(rgbBuf[0]);
+          data[idx + 1] = linToSrgb8(rgbBuf[1]);
+          data[idx + 2] = linToSrgb8(rgbBuf[2]);
+        }
+      }
+      return;
+    }
+
+    // 1. 預計算 CAT16 不完全色適應 3x3 矩陣＋線性曝光增益
+    const mA = buildCat16AdaptMatrix(synergy.illuminant, synergy.dEff);
+    const expGain = Math.pow(2, synergy.expEV);
+    const m0 = mA[0] * expGain, m1 = mA[1] * expGain, m2 = mA[2] * expGain;
+    const m3 = mA[3] * expGain, m4 = mA[4] * expGain, m5 = mA[5] * expGain;
+    const m6 = mA[6] * expGain, m7 = mA[7] * expGain, m8 = mA[8] * expGain;
+
+    // 2. 掃描並準備 Fast WGIF 所需之線性亮度緩衝（單一 Float32Array，低記憶體）
+    const yArr = new Float32Array(total);
+    const rArr = new Float32Array(total);
+    const gArr = new Float32Array(total);
+    const bArr = new Float32Array(total);
+    for (let i = 0; i < total; i++) {
+      const idx = i * 4;
+      const r0 = SRGB_TO_LIN_LUT[data[idx]];
+      const g0 = SRGB_TO_LIN_LUT[data[idx + 1]];
+      const b0 = SRGB_TO_LIN_LUT[data[idx + 2]];
+      const rl = Math.max(0, m0 * r0 + m1 * g0 + m2 * b0);
+      const gl = Math.max(0, m3 * r0 + m4 * g0 + m5 * b0);
+      const bl = Math.max(0, m6 * r0 + m7 * g0 + m8 * b0);
+      rArr[i] = rl; gArr[i] = gl; bArr[i] = bl;
+      yArr[i] = 0.2126 * rl + 0.7152 * gl + 0.0722 * bl;
+    }
+
+    // 3. Fast WGIF 保邊基底／細節層係數（1080px s=4, 2400px s=8）
+    const sFactor = Math.max(w, h) > 1200 ? 8 : 4;
+    const wgif = (synergy.baseComp > 0.01 || synergy.clarity > 0.01)
+      ? computeFastWGIF(yArr, w, h, sFactor)
+      : null;
+
+    const meanA = wgif ? wgif.meanA : null;
+    const meanB = wgif ? wgif.meanB : null;
+    const sw = wgif ? wgif.sw : 1;
+    const sh = wgif ? wgif.sh : 1;
+    const baseComp = synergy.baseComp;
+    const clarity = synergy.clarity;
+    const logRef = synergy.logMean;
+    const contrast = synergy.contrast;
+    const hiSoftRoll = synergy.hiSoftRoll;
+    const sStart = 0.78;
+    const dSpan = 1 - sStart;
+    const alphaPbr = 0.15;
+
+    const skyBoost = synergy.skyBoost;
+    const foliageBoost = synergy.foliageBoost;
+    const foodBoost = synergy.foodBoost;
+    const deYellow = synergy.deYellow;
+
+    // 4. 串流主像素迴圈：WGIF 雙線性取樣 → 混合 SDR-PBR → OKLCH 護膚潤色與防綠偏鎖
+    for (let y = 0; y < h; y++) {
+      const ny = y / h;
+      const fy = wgif ? clamp(((y + 0.5) * sh / h) - 0.5, 0, sh - 1) : 0;
+      const y0 = fy | 0;
+      const y1 = Math.min(sh - 1, y0 + 1);
+      const wy = fy - y0;
+      const r0Off = y0 * sw;
+      const r1Off = y1 * sw;
+
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x;
+        const idx = i * 4;
+        let rl = rArr[i], gl = gArr[i], bl = bArr[i];
+        let Y = yArr[i];
+
+        // 4A. Fast WGIF 保邊動態壓縮與細節微對比（純黑 toeGuard ＋ 3.5x 上限護欄）
+        if (wgif && Y > 1e-5) {
+          const fx = clamp(((x + 0.5) * sw / w) - 0.5, 0, sw - 1);
+          const x0 = fx | 0;
+          const x1 = Math.min(sw - 1, x0 + 1);
+          const wx = fx - x0;
+          const w00 = (1 - wx) * (1 - wy), w10 = wx * (1 - wy);
+          const w01 = (1 - wx) * wy, w11 = wx * wy;
+          const aCoef = w00 * meanA[r0Off + x0] + w10 * meanA[r0Off + x1] + w01 * meanA[r1Off + x0] + w11 * meanA[r1Off + x1];
+          const bCoef = w00 * meanB[r0Off + x0] + w10 * meanB[r0Off + x1] + w01 * meanB[r1Off + x0] + w11 * meanB[r1Off + x1];
+
+          const logL = Math.log(Y + 1e-4);
+          const logBase = aCoef * logL + bCoef;
+          const logDetail = logL - logBase;
+
+          // toeGuard 保護極暗夜空（Y < 0.008）不發灰
+          const toeGuard = smoothstep(0.002, 0.018, Y);
+          const compDelta = (logRef - logBase) * baseComp * toeGuard;
+          const detailDelta = logDetail * clarity * 0.55 * toeGuard;
+          const newLog = logL + clamp(compDelta, -0.55, 1.25) + clamp(detailDelta, -0.35, 0.35);
+          const newY = Math.max(0, Math.exp(newLog) - 1e-4);
+          const ratio = clamp(newY / Math.max(Y, 1e-5), 0.35, 3.5);
+          rl *= ratio; gl *= ratio; bl *= ratio;
+          Y = 0.2126 * rl + 0.7152 * gl + 0.0722 * bl;
+        }
+
+        // 4B. 線性 18.45% 中灰支點明度守恆對比
+        if (Math.abs(contrast - 1) > 0.002 && Y > 1e-5) {
+          const yCont = 0.1845 * Math.pow(Y / 0.1845, contrast);
+          const cRatio = yCont / Y;
+          rl *= cRatio; gl *= cRatio; bl *= cRatio;
+        }
+
+        // 4C. 零偏移混合 Khronos PBR Neutral 高光軟肩（0.78 以下 1:1 恆等，防 Notorious Six 色偏）
+        const peak = Math.max(rl, gl, bl);
+        if (peak > sStart && hiSoftRoll > 0.01) {
+          const pSoft = 1 - (dSpan * dSpan) / (peak + dSpan - sStart);
+          const pNew = peak + (pSoft - peak) * hiSoftRoll;
+          const gDesat = (1 - 1 / (alphaPbr * Math.max(0, peak - pNew) + 1)) * hiSoftRoll;
+          const scaleP = pNew / peak;
+          rl = (1 - gDesat) * (rl * scaleP) + gDesat * pNew;
+          gl = (1 - gDesat) * (gl * scaleP) + gDesat * pNew;
+          bl = (1 - gDesat) * (bl * scaleP) + gDesat * pNew;
+        }
+        rl = clamp(rl, 0, 1); gl = clamp(gl, 0, 1); bl = clamp(bl, 0, 1);
+
+        // 4D. OKLCH 護膚自然飽和度 ＋ 記憶色微調 ＋ 單向去綠偏膚色護欄
+        if (needOklch) {
+          linRgbToOklab(rl, gl, bl, labBuf);
+          let L = labBuf[0], a0 = labBuf[1], b0 = labBuf[2];
+          let C = Math.hypot(a0, b0);
+          if (C > 1e-4) {
+            let hDeg = Math.atan2(b0, a0) * (180 / Math.PI);
+            if (hDeg < 0) hDeg += 360;
+
+            const dhSkin = angleDiffDeg(hDeg, 48);
+            const wSkin = Math.exp(-(dhSkin * dhSkin) / (2 * 22 * 22)) *
+              clamp(1 - Math.max(0, C - 0.10) / 0.06, 0, 1);
+
+            // 護膚自然飽和度
+            if (Math.abs(effVib) > 0.005) {
+              const cNorm = clamp(C / 0.28, 0, 1);
+              const vGain = 1 + effVib * (1 - 0.72 * wSkin) * (1 - Math.pow(cNorm, 1.2));
+              C = Math.max(0, C * vGain);
+            }
+
+            // 克制型記憶色微調（寬平滑高斯窗，杜絕階躍斷層）
+            if (hasMem) {
+              // 晴空藍（限畫面偏上半部、中高明度、h 225–265°）
+              if (skyBoost > 0.01 && ny < 0.55 && L > 0.42) {
+                const dhSky = angleDiffDeg(hDeg, 248);
+                if (Math.abs(dhSky) < 28) {
+                  const wSky = Math.cos((dhSky / 28) * Math.PI * 0.5) * (1 - smoothstep(0.32, 0.55, ny));
+                  C *= (1 + skyBoost * 0.65 * wSky);
+                  L -= skyBoost * 0.08 * wSky;
+                }
+              }
+              // 植栽草木（h 110–145°，寬餘弦窗防綠階不連續）
+              if (foliageBoost > 0.01) {
+                const dhFol = angleDiffDeg(hDeg, 128);
+                if (Math.abs(dhFol) < 26) {
+                  const wFol = Math.cos((dhFol / 26) * Math.PI * 0.5);
+                  C *= (1 + foliageBoost * 0.55 * wFol);
+                  if (hDeg < 134) hDeg += foliageBoost * 16 * wFol;
+                }
+              }
+              // 餐桌美食暖金紅（排除膚色區）
+              if (foodBoost > 0.01 && wSkin < 0.35) {
+                const dhFood = angleDiffDeg(hDeg, 48);
+                if (Math.abs(dhFood) < 28 && C > 0.065) {
+                  const wFd = Math.cos((dhFood / 28) * Math.PI * 0.5) * (1 - wSkin);
+                  C *= (1 + foodBoost * 0.52 * wFd);
+                }
+              }
+              // 白雪與陰天高明度低彩去黃濁（L > 0.72, C < 0.065, h 75–115°）
+              if (deYellow > 0.01 && L > 0.68 && C < 0.07) {
+                const dhYel = angleDiffDeg(hDeg, 95);
+                if (Math.abs(dhYel) < 28) {
+                  const wYel = Math.cos((dhYel / 28) * Math.PI * 0.5) *
+                    smoothstep(0.68, 0.80, L) * (1 - smoothstep(0.045, 0.07, C));
+                  C *= (1 - deYellow * 0.85 * wYel);
+                }
+              }
+            }
+
+            const hRad = hDeg * (Math.PI / 180);
+            let aNew = C * Math.cos(hRad);
+            let bNew = C * Math.sin(hRad);
+
+            // 異常護欄：單向防膚色轉綠鎖（僅在膚色往負 a 方向漂移時鎖回，不反推洋紅）
+            if (wSkin > 0.25 && aNew < a0 - 0.004) {
+              aNew = a0 - 0.004;
+            }
+
+            oklabToLinRgbGamutClip(clamp(L, 0, 1), aNew, bNew, rgbBuf);
+            rl = rgbBuf[0]; gl = rgbBuf[1]; bl = rgbBuf[2];
+          }
+        }
+
+        data[idx] = linToSrgb8(rl);
+        data[idx + 1] = linToSrgb8(gl);
+        data[idx + 2] = linToSrgb8(bl);
+      }
+    }
+  }
+
+  function gradeSingleCanvas(sourceCanvas, cropOverride, fx, fy, applyFocus, slotAnalysis) {
     const geoCanvas = applyGeometry(sourceCanvas, cropOverride, state.straighten / 10, fx, fy);
     const w = geoCanvas.width;
     const h = geoCanvas.height;
@@ -3583,9 +4595,28 @@
     const data = imgData.data;
 
     const film = getActiveFilm();
-    const intensity = state.intensity / 100;
+    const intensity = film.isNatural ? 0 : (state.intensity / 100);
+
+    // 階段 0：v5.0 智慧場景一級光學管線（或手動 OKLCH 自然飽和度）
+    const synergy = (state.autoActive && slotAnalysis)
+      ? computeFilmSynergy(film, intensity, slotAnalysis)
+      : null;
+    const userVib = state.vibrance / 100;
+    if (synergy || Math.abs(userVib) > 0.005) {
+      applySmartOpticalPass(data, w, h, synergy, userVib, state.isDraft);
+      // 寫回畫布以利後續夜景暗部降噪／清晰度模糊與光暈讀取正確的一級光學結果
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    // 夜景參數採 Math.max 合併（防智慧夜景與夜景底片雙重疊加）
+    const autoNp = (synergy && synergy.nightWeight > 0.20) ? synergy.nightParams : null;
+    const effNightLift = autoNp ? Math.max(state.nightLift, autoNp.nightLift) : state.nightLift;
+    const effHighlightRoll = autoNp ? Math.max(state.highlightRoll, autoNp.highlightRoll) : state.highlightRoll;
+    const effChromaDenoise = autoNp ? Math.max(state.chromaDenoise, autoNp.chromaDenoise) : state.chromaDenoise;
+    const effSodiumFix = autoNp ? Math.max(state.sodiumFix, autoNp.sodiumFix) : state.sodiumFix;
+
     const needClarity = Math.abs(state.clarity) > 0;
-    const needChromaDn = state.chromaDenoise > 0;
+    const needChromaDn = effChromaDenoise > 0;
 
     let blurData = null;
     if (needClarity || needChromaDn) {
@@ -3600,10 +4631,10 @@
     const tintAdj = state.tint / 100;
     const userSatMul = 1 + state.saturation / 100;
     const clarityAmt = state.clarity / 100;
-    const nightLiftAmt = state.nightLift / 100;
-    const hiRollAmt = state.highlightRoll / 100;
-    const chromaDnAmt = state.chromaDenoise / 100;
-    const sodiumAmt = state.sodiumFix / 100;
+    const nightLiftAmt = effNightLift / 100;
+    const hiRollAmt = effHighlightRoll / 100;
+    const chromaDnAmt = effChromaDenoise / 100;
+    const sodiumAmt = effSodiumFix / 100;
 
     const grainAmt = (state.grain / 100) * (film.coarseGrain ? 48 : 34);
     const vigAmt = clamp(film.vignette * intensity + (state.vignette / 100) * 0.42, 0, 0.72);
@@ -6793,16 +7824,20 @@
       try {
         const isCollage = state.frame === 'collage';
         const effCrop = isCollage ? 'orig' : state.crop;
+        const hiMainAuto = state.autoActive ? ensureSlotAutoAnalysis(state.slots[0]) : null;
         const hiMainBase = createResizedCanvas(state.slots[0].source, isCollage ? 1500 : 2400);
-        const hiGradedMain = gradeSingleCanvas(hiMainBase, effCrop, state.mainFx, state.mainFy, true);
+        const hiGradedMain = gradeSingleCanvas(hiMainBase, effCrop, state.mainFx, state.mainFy, true, hiMainAuto);
+        hiMainBase.width = 1; hiMainBase.height = 1;
 
         const hiGradedSlots = [hiGradedMain, null, null, null];
         if (isCollage) {
           for (let i = 1; i < 4; i++) {
             const sl = state.slots[i];
             if (sl && !sl.isClone) {
+              const slAuto = state.autoActive ? ensureSlotAutoAnalysis(sl) : null;
               const b = createResizedCanvas(sl.source, 1300);
-              hiGradedSlots[i] = gradeSingleCanvas(b, 'orig', 0.5, 0.5, false);
+              hiGradedSlots[i] = gradeSingleCanvas(b, 'orig', 0.5, 0.5, false, slAuto);
+              b.width = 1; b.height = 1;
             }
           }
         }
@@ -6811,6 +7846,12 @@
         state.isDraft = false;
         const result = composeWithFrame(hiGradedMain, hiGradedSlots, true);
         state.isDraft = prevDraft;
+        for (let i = 0; i < hiGradedSlots.length; i++) {
+          if (hiGradedSlots[i] && hiGradedSlots[i] !== result.canvas) {
+            hiGradedSlots[i].width = 1;
+            hiGradedSlots[i].height = 1;
+          }
+        }
 
         result.canvas.toBlob((blob) => {
           elExportBtn.disabled = false;

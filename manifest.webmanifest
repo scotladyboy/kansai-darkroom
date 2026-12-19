@@ -1,7 +1,7 @@
 {
   "name": "旅拍輕暗房｜QuickSnap Darkroom",
   "short_name": "輕暗房",
-  "description": "離線口袋底片暗房：44捲底片與孔版疊印、海報留白相紙、Blue Note 封套、關西五站紀念章與手寫明信片。",
+  "description": "離線口袋底片暗房：智慧場景一鍵校正、零濾鏡原色直出、45捲底片與孔版疊印、海報留白與關西紀念章。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

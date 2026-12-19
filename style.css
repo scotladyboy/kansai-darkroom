@@ -1669,3 +1669,37 @@ input[type="range"]::-webkit-slider-thumb {
   padding: 0 7px;
   font-size: 10.5px;
 }
+
+/* v5.0 新增：原色直出標籤與取景器場景感知銘牌 */
+.fc-tag.nat {
+  background: rgba(111, 168, 146, 0.26);
+  color: #b7ebd6;
+}
+
+.auto-scene-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  height: 24px;
+  padding: 0 8px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(14, 24, 20, 0.84);
+  color: #8ee0c1;
+  border: 1px solid rgba(94, 214, 162, 0.45);
+  border-radius: 3px;
+  cursor: pointer;
+  z-index: 9;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.auto-scene-badge.is-white-prio {
+  color: #e9eff5;
+  border-color: rgba(214, 226, 240, 0.55);
+}
+
+.auto-scene-badge:active {
+  background: rgba(11, 93, 68, 0.9);
+}

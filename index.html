@@ -55,7 +55,7 @@
     <!-- 富士綠機身飾條 -->
     <div class="fuji-stripe" aria-hidden="true">
       <span class="stripe-brand">SIMPLE DARKROOM 400</span>
-      <span class="stripe-spec">44 FILMS · POSTER · RISO · OFFLINE</span>
+      <span class="stripe-spec">45 FILMS · SMART AUTO · OFFLINE</span>
     </div>
 
     <!-- 中央取景／相紙台 -->
@@ -86,6 +86,7 @@
         </div>
 
         <div id="compareBadge" class="compare-badge hidden">ORIGINAL</div>
+        <button id="autoSceneBadge" class="auto-scene-badge hidden" type="button" title="點擊切換氛圍優先／白優先">AUTO · NATURAL</button>
         <div class="stage-tools">
           <button id="recenterCropBtn" class="stage-pill hidden" type="button" title="裁切焦點歸中">置中</button>
           <button id="holdCompareBtn" class="stage-pill" type="button" title="按住對照原圖">按住看原圖</button>
@@ -173,6 +174,11 @@
               <label for="slTint">色調</label>
               <input id="slTint" type="range" min="-100" max="100" value="0" />
               <span id="valTint" class="mono-val">0</span>
+            </div>
+            <div class="slider-row">
+              <label for="slVibrance">自然飽和</label>
+              <input id="slVibrance" type="range" min="-50" max="100" value="0" />
+              <span id="valVibrance" class="mono-val">0</span>
             </div>
             <div class="slider-row">
               <label for="slSaturation">飽和度</label>
