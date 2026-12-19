@@ -55,7 +55,7 @@
     <!-- 富士綠機身飾條 -->
     <div class="fuji-stripe" aria-hidden="true">
       <span class="stripe-brand">SIMPLE DARKROOM 400</span>
-      <span class="stripe-spec">41 FILMS · CINEMA · OFFLINE</span>
+      <span class="stripe-spec">44 FILMS · POSTER · RISO · OFFLINE</span>
     </div>
 
     <!-- 中央取景／相紙台 -->
@@ -111,6 +111,7 @@
             <button class="cat-pill" data-cat="fuji" type="button">富士</button>
             <button class="cat-pill" data-cat="food" type="button">食物</button>
             <button class="cat-pill" data-cat="fx" type="button">漏光過曝</button>
+            <button class="cat-pill" data-cat="riso" type="button">孔版</button>
             <button class="cat-pill" data-cat="daily" type="button">日常</button>
             <button class="cat-pill" data-cat="night" type="button">夜景</button>
             <button class="cat-pill" data-cat="regional" type="button">地區</button>
@@ -308,6 +309,8 @@
             <button class="frame-opt" data-frame="collage" type="button">拼貼印樣</button>
             <button class="frame-opt" data-frame="ticket" type="button">登機證票根</button>
             <button class="frame-opt" data-frame="cinema" type="button">電影票根</button>
+            <button class="frame-opt" data-frame="poster" type="button">海報留白</button>
+            <button class="frame-opt" data-frame="bluenote" type="button">Blue Note</button>
           </div>
         </div>
 
@@ -315,7 +318,7 @@
           <div class="subtab-group" role="tablist" aria-label="相紙細項">
             <button id="subtabFont" class="subtab-btn active" data-sub="font" type="button">字體與樣式</button>
             <button id="subtabText" class="subtab-btn" data-sub="text" type="button">加印文字</button>
-            <button id="subtabDate" class="subtab-btn" data-sub="date" type="button">日期章</button>
+            <button id="subtabDate" class="subtab-btn" data-sub="date" type="button">日期／印章</button>
           </div>
           <button id="frameQuickResetBtn" class="text-btn" type="button">回復純圖</button>
         </div>
@@ -425,6 +428,38 @@
                     <button class="seg-btn active" data-cdir="vert" type="button">直式</button>
                     <button class="seg-btn" data-cdir="horiz" type="button">橫式</button>
                   </div>
+                </div>
+              </div>
+
+              <div id="optPosterRow" class="style-extra-col hidden">
+                <div class="style-extra-row compact-top">
+                  <span class="extra-label">字級與排向</span>
+                  <div class="seg-mini" role="group" aria-label="海報字體大小">
+                    <button class="seg-btn" data-psize="sm" type="button">小</button>
+                    <button class="seg-btn active" data-psize="md" type="button">中</button>
+                    <button class="seg-btn" data-psize="lg" type="button">大</button>
+                  </div>
+                  <div class="seg-mini" role="group" aria-label="海報文字方向">
+                    <button class="seg-btn active" data-pdir="horiz" type="button">橫排</button>
+                    <button class="seg-btn" data-pdir="vert" type="button">直排</button>
+                  </div>
+                </div>
+                <div class="slot-manager-row">
+                  <div class="seg-mini" role="group" aria-label="海報字色">
+                    <button class="seg-btn active" data-ptone="auto" type="button">自動色</button>
+                    <button class="seg-btn" data-ptone="light" type="button">淺字</button>
+                    <button class="seg-btn" data-ptone="dark" type="button">深字</button>
+                  </div>
+                  <button id="posterAutoPlaceBtn" class="mini-hw-btn" type="button">重尋留白處</button>
+                </div>
+              </div>
+
+              <div id="optBlueNoteRow" class="style-extra-row hidden">
+                <span class="extra-label">雙色封套</span>
+                <div class="seg-mini" role="group" aria-label="Blue Note 色系">
+                  <button class="seg-btn active" data-bntheme="cobalt" type="button">午夜鈷藍</button>
+                  <button class="seg-btn" data-bntheme="ochre" type="button">赭紅爵士</button>
+                  <button class="seg-btn" data-bntheme="emerald" type="button">墨綠藍調</button>
                 </div>
               </div>
 
@@ -555,19 +590,67 @@
                 <input id="cinemaTimeInput" type="text" maxlength="16" value="21:30" placeholder="21:30 / LATE SHOW" />
               </div>
             </div>
+
+            <div id="fieldsPoster" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="posterTitleInput">主標</label>
+                <input id="posterTitleInput" type="text" maxlength="26" value="" placeholder="海報大標題，輸空格留白" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+              <div class="ticket-pair">
+                <div class="input-inline compact">
+                  <label for="posterSubInput">副標</label>
+                  <input id="posterSubInput" type="text" maxlength="28" value="" placeholder="小標題或地名" />
+                </div>
+                <div class="input-inline compact">
+                  <label for="posterNoteInput">細字</label>
+                  <input id="posterNoteInput" type="text" maxlength="32" value="" placeholder="底部細字註記" />
+                </div>
+              </div>
+            </div>
+
+            <div id="fieldsBlueNote" class="fields-group hidden">
+              <div class="input-inline">
+                <label for="bnTitleInput">標題</label>
+                <input id="bnTitleInput" type="text" maxlength="26" value="" placeholder="封面主標，輸空格留白" />
+                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              </div>
+              <div class="ticket-pair">
+                <div class="input-inline compact">
+                  <label for="bnArtistInput">署名</label>
+                  <input id="bnArtistInput" type="text" maxlength="22" value="" placeholder="演出者或副標" />
+                </div>
+                <div class="input-inline compact">
+                  <label for="bnCatInput">編號</label>
+                  <input id="bnCatInput" type="text" maxlength="14" value="BLP 4018" placeholder="BLP 4018" />
+                </div>
+              </div>
+            </div>
           </div>
 
-          <!-- 子頁 C：90s 石英日期章 -->
+          <!-- 子頁 C：90s 石英日期章與關西五站紀念章 -->
           <div id="subpanel-date" class="subpanel">
             <div class="date-row-wrap">
-              <label class="toggle-line">
-                <input id="dateStampToggle" type="checkbox" checked />
-                <span>開啟 90s 石英日期章</span>
-              </label>
-              <div class="input-inline">
-                <label for="dateStampInput">日期</label>
-                <input id="dateStampInput" type="text" maxlength="12" value="'26 12 18" placeholder="'26 12 18" />
-                <button class="done-kbd-btn" type="button" data-blur>完成</button>
+              <div class="date-top-split">
+                <label class="toggle-line">
+                  <input id="dateStampToggle" type="checkbox" checked />
+                  <span>90s 石英日期章</span>
+                </label>
+                <div class="input-inline compact-date">
+                  <input id="dateStampInput" type="text" maxlength="12" value="'26 12 19" placeholder="'26 12 19" />
+                  <button class="done-kbd-btn" type="button" data-blur>完成</button>
+                </div>
+              </div>
+              <div class="style-extra-row compact-top">
+                <span class="extra-label">車站紀念章</span>
+                <div class="seg-mini seg-scroll" role="group" aria-label="關西車站紀念章">
+                  <button class="seg-btn active" data-kstamp="none" type="button">無</button>
+                  <button class="seg-btn" data-kstamp="maizuru" type="button">舞鶴</button>
+                  <button class="seg-btn" data-kstamp="ine" type="button">伊根</button>
+                  <button class="seg-btn" data-kstamp="amanohashidate" type="button">天橋立</button>
+                  <button class="seg-btn" data-kstamp="kifune" type="button">貴船</button>
+                  <button class="seg-btn" data-kstamp="kyoto" type="button">京都</button>
+                </div>
               </div>
             </div>
           </div>

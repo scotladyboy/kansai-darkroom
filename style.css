@@ -1640,3 +1640,32 @@ input[type="range"]::-webkit-slider-thumb {
   flex: 0 0 auto;
   white-space: nowrap;
 }
+
+/* v4.0 新增：孔版標籤與日期印章緊湊橫排 */
+.fc-tag.riso {
+  background: rgba(232, 72, 132, 0.28);
+  color: #ffb2cf;
+}
+
+.date-top-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.input-inline.compact-date {
+  flex: 0 1 168px;
+}
+
+.input-inline.compact-date input[type="text"] {
+  height: 26px;
+  font-size: 11.5px;
+  font-family: var(--mono);
+}
+
+.input-inline.compact-date .done-kbd-btn {
+  height: 26px;
+  padding: 0 7px;
+  font-size: 10.5px;
+}
