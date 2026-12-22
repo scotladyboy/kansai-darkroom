@@ -1587,12 +1587,17 @@
     posterSize: 'md',        // 'sm' | 'md' | 'lg'
     posterDir: 'horiz',      // 'horiz' | 'vert'
     posterTone: 'auto',      // 'auto' | 'light' | 'dark'
+    posterAlign: 'center',   // 'left' | 'center' | 'right'
+    posterDragMode: 'text',  // 'text' | 'photo'
+    posterGuides: true,      // 拖曳時顯示中線／三分線輔助線並啟用磁吸
+    posterDragging: false,
+    posterSnapState: { x: '', y: '' },
     posterX: null,           // normalized 0..1 (null = auto negative-space)
     posterY: null,
     posterTitle: '',
     posterSub: '',
     posterNote: '',
-    posterAutoCache: null,   // { key, x, y, lum }
+    posterAutoCache: null,   // { key, x, y, lum, sw, sh, lumGrid }
     // Blue Note 雙色幾何封套
     bnTheme: 'cobalt',       // 'cobalt' | 'ochre' | 'emerald'
     bnTitle: '',
@@ -1619,7 +1624,8 @@
     canvasW: 1,
     canvasH: 1,
     photoRect: { x: 0, y: 0, w: 1, h: 1 },
-    collageRects: []
+    collageRects: [],
+    posterTextRect: null
   };
 
   let pendingExport = null;
@@ -1635,6 +1641,15 @@
   const elCanvas = $('previewCanvas');
   const elFocusReticle = $('focusReticle');
   const elTiltGuide = $('tiltGuide');
+  const elPosterGuides = $('posterGuides');
+  const elPgLineVCenter = $('pgLineVCenter');
+  const elPgLineHCenter = $('pgLineHCenter');
+  const elPgLineVT1 = $('pgLineVT1');
+  const elPgLineVT2 = $('pgLineVT2');
+  const elPgLineHT1 = $('pgLineHT1');
+  const elPgLineHT2 = $('pgLineHT2');
+  const elPgTextBox = $('pgTextBox');
+  const elPgSnapPill = $('pgSnapPill');
   const elCompareBadge = $('compareBadge');
   const elAutoHudGroup = $('autoHudGroup');
   const elAutoSceneBadge = $('autoSceneBadge');
@@ -1717,6 +1732,7 @@
   const elOptCinemaRow = $('optCinemaRow');
   const elOptPosterRow = $('optPosterRow');
   const elPosterAutoPlaceBtn = $('posterAutoPlaceBtn');
+  const elPosterGuideToggleBtn = $('posterGuideToggleBtn');
   const elOptBlueNoteRow = $('optBlueNoteRow');
   const elOptSimpleHint = $('optSimpleHint');
 
@@ -1959,7 +1975,7 @@
     'lyricVertical', 'pcDir', 'pcInk', 'collageLayout', 'collageBg', 'ticketDir',
     'ticketFrom', 'ticketTo', 'ticketNo', 'ticketNote',
     'cinemaTheme', 'cinemaDir', 'cinemaHall', 'cinemaSeat', 'cinemaTime',
-    'posterSize', 'posterDir', 'posterTone', 'bnTheme', 'bnCat', 'kansaiStamp'
+    'posterSize', 'posterDir', 'posterTone', 'posterAlign', 'posterGuides', 'bnTheme', 'bnCat', 'kansaiStamp'
   ];
 
   function captureRecipeSnapshot() {
@@ -2178,6 +2194,15 @@
     document.querySelectorAll('.seg-btn[data-ptone]').forEach((b) => {
       b.classList.toggle('active', b.dataset.ptone === state.posterTone);
     });
+    document.querySelectorAll('.seg-btn[data-pdrag]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.pdrag === state.posterDragMode);
+    });
+    document.querySelectorAll('.seg-btn[data-palign]').forEach((b) => {
+      b.classList.toggle('active', b.dataset.palign === state.posterAlign);
+    });
+    if (elPosterGuideToggleBtn) {
+      elPosterGuideToggleBtn.classList.toggle('active', !!state.posterGuides);
+    }
     document.querySelectorAll('.seg-btn[data-bntheme]').forEach((b) => {
       b.classList.toggle('active', b.dataset.bntheme === state.bnTheme);
     });
@@ -2724,6 +2749,66 @@
       });
     });
 
+    document.querySelectorAll('.seg-btn[data-pdrag]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(6);
+        document.querySelectorAll('.seg-btn[data-pdrag]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.posterDragMode = btn.dataset.pdrag;
+        updateStageHintAndRecenter();
+        if (state.posterDragMode === 'text' && state.posterGuides && state.slots[0]) {
+          flashPosterGuides();
+        } else {
+          hidePosterGuides();
+        }
+        showToast(state.posterDragMode === 'text' ? '拖曳模式：自由移動海報文字' : '拖曳模式：微調裁切照片位置');
+      });
+    });
+
+    document.querySelectorAll('.seg-btn[data-palign]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(5);
+        document.querySelectorAll('.seg-btn[data-palign]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.posterAlign = btn.dataset.palign;
+        schedulePersistLast();
+        scheduleRender(false);
+      });
+    });
+
+    let posterGuideFlashTimer = null;
+    function flashPosterGuides() {
+      if (!state.slots[0] || state.frame !== 'poster' || !state.posterGuides) return;
+      updatePosterGuidesOverlay(true);
+      clearTimeout(posterGuideFlashTimer);
+      posterGuideFlashTimer = setTimeout(() => {
+        if (!state.posterDragging) hidePosterGuides();
+      }, 1400);
+    }
+
+    function hidePosterGuides() {
+      if (!elPosterGuides) return;
+      elPosterGuides.classList.remove('is-visible');
+      elPosterGuides.classList.add('hidden');
+      if (elPgSnapPill) elPgSnapPill.classList.add('hidden');
+    }
+
+    if (elPosterGuideToggleBtn) {
+      elPosterGuideToggleBtn.addEventListener('click', () => {
+        haptic(6);
+        state.posterGuides = !state.posterGuides;
+        elPosterGuideToggleBtn.classList.toggle('active', !!state.posterGuides);
+        schedulePersistLast();
+        if (state.posterGuides) {
+          flashPosterGuides();
+          showToast('已開啟對齊輔助線與中線磁吸');
+        } else {
+          hidePosterGuides();
+          showToast('已關閉對齊輔助線（純自由拖曳）');
+        }
+      });
+    }
+
     elPosterAutoPlaceBtn.addEventListener('click', () => {
       haptic(8);
       state.posterX = null;
@@ -2731,7 +2816,8 @@
       state.posterAutoCache = null;
       updateStageHintAndRecenter();
       scheduleRender(false);
-      showToast('已重新定位留白區');
+      if (state.posterGuides) setTimeout(() => flashPosterGuides(), 60);
+      showToast('已重新定位負空間留白區');
     });
 
     // Blue Note 色系
@@ -2916,7 +3002,7 @@
 
     elRecenterCropBtn.addEventListener('click', () => {
       haptic(6);
-      if (state.frame === 'poster') {
+      if (state.frame === 'poster' && state.posterDragMode === 'text') {
         state.posterX = null;
         state.posterY = null;
         updateStageHintAndRecenter();
@@ -3047,12 +3133,114 @@
     elExportBtn.addEventListener('click', exportHighRes);
   }
 
+  function updatePosterGuidesOverlay(forceShow) {
+    if (!elPosterGuides) return;
+    const shouldShow = state.slots[0] && state.frame === 'poster' && !state.comparing &&
+      (forceShow || (state.posterDragging && state.posterGuides));
+    if (!shouldShow) {
+      elPosterGuides.classList.remove('is-visible');
+      elPosterGuides.classList.add('hidden');
+      if (elPgSnapPill) elPgSnapPill.classList.add('hidden');
+      return;
+    }
+
+    const pr = lastLayoutMeta.photoRect;
+    const cw = Math.max(1, lastLayoutMeta.canvasW);
+    const ch = Math.max(1, lastLayoutMeta.canvasH);
+
+    // 精準覆蓋於相片區域（排除白邊），確保中線與三分線完全對準照片構圖
+    elPosterGuides.style.left = `${(pr.x / cw) * 100}%`;
+    elPosterGuides.style.top = `${(pr.y / ch) * 100}%`;
+    elPosterGuides.style.width = `${(pr.w / cw) * 100}%`;
+    elPosterGuides.style.height = `${(pr.h / ch) * 100}%`;
+
+    const tr = lastLayoutMeta.posterTextRect;
+    if (elPgTextBox && tr && pr.w > 0 && pr.h > 0) {
+      const padPx = Math.max(4, Math.min(pr.w, pr.h) * 0.012);
+      const bx = clamp((tr.x - padPx - pr.x) / pr.w, 0, 1) * 100;
+      const by = clamp((tr.y - padPx - pr.y) / pr.h, 0, 1) * 100;
+      const bw = clamp((tr.w + padPx * 2) / pr.w, 0.02, 1) * 100;
+      const bh = clamp((tr.h + padPx * 2) / pr.h, 0.02, 1) * 100;
+      elPgTextBox.style.left = `${bx}%`;
+      elPgTextBox.style.top = `${by}%`;
+      elPgTextBox.style.width = `${bw}%`;
+      elPgTextBox.style.height = `${bh}%`;
+      elPgTextBox.classList.remove('hidden');
+    } else if (elPgTextBox) {
+      elPgTextBox.classList.add('hidden');
+    }
+
+    const sx = state.posterSnapState.x;
+    const sy = state.posterSnapState.y;
+    if (elPgLineVCenter) elPgLineVCenter.classList.toggle('is-snapped', sx === 'center');
+    if (elPgLineVT1) elPgLineVT1.classList.toggle('is-snapped', sx === 't1');
+    if (elPgLineVT2) elPgLineVT2.classList.toggle('is-snapped', sx === 't2');
+    if (elPgLineHCenter) elPgLineHCenter.classList.toggle('is-snapped', sy === 'center');
+    if (elPgLineHT1) elPgLineHT1.classList.toggle('is-snapped', sy === 't1');
+    if (elPgLineHT2) elPgLineHT2.classList.toggle('is-snapped', sy === 't2');
+
+    if (elPgSnapPill) {
+      let label = '';
+      if (sx === 'center' && sy === 'center') label = '正中鎖定';
+      else if (sx === 'center') label = '垂直中線對齊';
+      else if (sy === 'center') label = '水平中線對齊';
+      else if (sx === 't1' || sx === 't2') label = '三分垂直線對齊';
+      else if (sy === 't1' || sy === 't2') label = '三分水平線對齊';
+
+      if (label) {
+        elPgSnapPill.textContent = label;
+        elPgSnapPill.classList.remove('hidden');
+      } else {
+        elPgSnapPill.classList.add('hidden');
+      }
+    }
+
+    elPosterGuides.classList.remove('hidden');
+    elPosterGuides.classList.add('is-visible');
+  }
+
+  function applyPosterSnap(rawX, rawY) {
+    let x = clamp(rawX, 0.04, 0.96);
+    let y = clamp(rawY, 0.04, 0.96);
+    let snapX = '';
+    let snapY = '';
+
+    if (state.posterGuides) {
+      const threshCenter = 0.028;
+      const threshThird = 0.020;
+
+      if (Math.abs(x - 0.5) <= threshCenter) { x = 0.5; snapX = 'center'; }
+      else if (Math.abs(x - 1 / 3) <= threshThird) { x = 1 / 3; snapX = 't1'; }
+      else if (Math.abs(x - 2 / 3) <= threshThird) { x = 2 / 3; snapX = 't2'; }
+
+      if (Math.abs(y - 0.5) <= threshCenter) { y = 0.5; snapY = 'center'; }
+      else if (Math.abs(y - 1 / 3) <= threshThird) { y = 1 / 3; snapY = 't1'; }
+      else if (Math.abs(y - 2 / 3) <= threshThird) { y = 2 / 3; snapY = 't2'; }
+    }
+
+    // 剛進入磁吸對齊點時給予極輕微震動回饋
+    if ((snapX && snapX !== state.posterSnapState.x) || (snapY && snapY !== state.posterSnapState.y)) {
+      haptic(5);
+    }
+    state.posterSnapState = { x: snapX, y: snapY };
+    return { x, y };
+  }
+
   function setupCanvasGestures() {
     let dragging = false;
-    let mode = 'none'; // 'focus' | 'pan-main' | 'pan-collage'
+    let mode = 'none'; // 'focus' | 'poster-pos' | 'pan-main' | 'pan-collage'
     let startX = 0, startY = 0;
     let initFx = 0.5, initFy = 0.5;
+    let posterGrabOffX = 0, posterGrabOffY = 0;
     let activeRect = null;
+
+    // 防護 Android Edge／iOS Safari 單指拖曳畫布時搶走捲動
+    elCanvas.addEventListener('touchstart', (e) => {
+      if (state.slots[0] && e.touches.length === 1) e.preventDefault();
+    }, { passive: false });
+    elCanvas.addEventListener('touchmove', (e) => {
+      if (dragging && e.touches.length === 1) e.preventDefault();
+    }, { passive: false });
 
     function clientToCanvasCoords(clientX, clientY) {
       const rect = elCanvas.getBoundingClientRect();
@@ -3075,7 +3263,7 @@
     elCanvas.addEventListener('pointerdown', (e) => {
       if (!state.slots[0]) return;
       e.preventDefault();
-      elCanvas.setPointerCapture && elCanvas.setPointerCapture(e.pointerId);
+      try { elCanvas.setPointerCapture && elCanvas.setPointerCapture(e.pointerId); } catch (_) {}
       dragging = true;
       startX = e.clientX;
       startY = e.clientY;
@@ -3097,7 +3285,6 @@
         if (hitIdx >= 0) {
           state.activeCollageSlot = hitIdx;
           renderCollageSlotButtons();
-          // 確保此格有獨立焦點物件（若是自動補圖格，暫存在 slotFocals）
           if (!state.slots[hitIdx]) {
             state.slots[hitIdx] = {
               source: state.slots[0].source,
@@ -3116,16 +3303,43 @@
         }
       }
 
-      // 2.5 海報留白模式 -> 點擊或拖曳直接移動海報落字位置
-      if (state.frame === 'poster') {
+      // 2.5 海報留白「拖文字」模式 -> 觸碰文字框無跳動相對拖曳，觸碰空白處平滑落點＋輔助線磁吸
+      if (state.frame === 'poster' && state.posterDragMode === 'text') {
         const { cx, cy } = clientToCanvasCoords(e.clientX, e.clientY);
         const pr = lastLayoutMeta.photoRect;
         if (pr && pr.w > 0 && pr.h > 0) {
           mode = 'poster-pos';
-          state.posterX = clamp((cx - pr.x) / pr.w, 0.12, 0.88);
-          state.posterY = clamp((cy - pr.y) / pr.h, 0.12, 0.88);
+          state.posterDragging = true;
+          state.posterSnapState = { x: '', y: '' };
+
+          const touchNx = (cx - pr.x) / pr.w;
+          const touchNy = (cy - pr.y) / pr.h;
+          const tr = lastLayoutMeta.posterTextRect;
+          const padHit = Math.max(24, Math.min(pr.w, pr.h) * 0.06);
+
+          if (tr &&
+              cx >= tr.x - padHit && cx <= tr.x + tr.w + padHit &&
+              cy >= tr.y - padHit && cy <= tr.y + tr.h + padHit) {
+            // 抓在文字框內：保留相對位移，手指按下去字完全不亂跳！
+            const curAx = state.posterX !== null ? state.posterX : tr.anchorX;
+            const curAy = state.posterY !== null ? state.posterY : tr.anchorY;
+            posterGrabOffX = curAx - touchNx;
+            posterGrabOffY = curAy - touchNy;
+            state.posterX = clamp(curAx, 0.04, 0.96);
+            state.posterY = clamp(curAy, 0.04, 0.96);
+          } else {
+            // 點在遠處空白：直接將文字中心移到指尖並接著平滑拖動
+            posterGrabOffX = 0;
+            posterGrabOffY = 0;
+            const snapped = applyPosterSnap(touchNx, touchNy);
+            state.posterX = snapped.x;
+            state.posterY = snapped.y;
+          }
+
+          haptic(6);
           updateStageHintAndRecenter();
-          scheduleRender(false);
+          renderPreview(false);
+          updatePosterGuidesOverlay(false);
           return;
         }
       }
@@ -3151,8 +3365,11 @@
         const { cx, cy } = clientToCanvasCoords(e.clientX, e.clientY);
         const pr = lastLayoutMeta.photoRect;
         if (pr && pr.w > 0 && pr.h > 0) {
-          state.posterX = clamp((cx - pr.x) / pr.w, 0.12, 0.88);
-          state.posterY = clamp((cy - pr.y) / pr.h, 0.12, 0.88);
+          const rawNx = (cx - pr.x) / pr.w + posterGrabOffX;
+          const rawNy = (cy - pr.y) / pr.h + posterGrabOffY;
+          const snapped = applyPosterSnap(rawNx, rawNy);
+          state.posterX = snapped.x;
+          state.posterY = snapped.y;
           updateStageHintAndRecenter();
           scheduleRender(false);
         }
@@ -3164,7 +3381,6 @@
         state.mainFx = clamp(initFx - dx * 1.15, 0, 1);
         state.mainFy = clamp(initFy - dy * 1.15, 0, 1);
         updateStageHintAndRecenter();
-        // 若是 album/ticket horiz 走快取零延遲；若是 crop!=orig 拖動時走 draft
         scheduleRender(state.crop !== 'orig');
         return;
       }
@@ -3176,13 +3392,19 @@
         sl.fx = clamp(initFx - dx * 0.9, 0, 1);
         sl.fy = clamp(initFy - dy * 0.9, 0, 1);
         updateStageHintAndRecenter();
-        scheduleRender(false); // 拼貼平移完全走調色快取，極速清晰！
+        scheduleRender(false);
       }
     });
 
-    const endDrag = () => {
+    const endDrag = (e) => {
       if (!dragging) return;
       dragging = false;
+      try { e && elCanvas.releasePointerCapture && elCanvas.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (mode === 'poster-pos') {
+        state.posterDragging = false;
+        state.posterSnapState = { x: '', y: '' };
+        updatePosterGuidesOverlay(false);
+      }
       if (mode === 'focus' || (mode === 'pan-main' && state.crop !== 'orig')) {
         scheduleRender(false);
       }
@@ -3210,8 +3432,18 @@
       return;
     }
     if (state.frame === 'poster') {
-      elStageHint.textContent = '點擊或拖曳畫面即可微調海報落字位置';
-      elRecenterCropBtn.classList.toggle('hidden', state.posterX === null);
+      if (state.posterDragMode === 'text') {
+        elStageHint.textContent = state.posterGuides
+          ? '單指拖曳海報文字（中線與三分線自動磁吸對齊）'
+          : '單指自由拖曳海報文字至任意位置';
+        elRecenterCropBtn.classList.toggle('hidden', state.posterX === null);
+      } else {
+        elStageHint.textContent = state.crop !== 'orig'
+          ? '拖曳照片微調裁切構圖（可切回「拖文字」移字）'
+          : '原圖比例無須移動照片（切「裁切水平」或切回「拖文字」）';
+        const offCenter = Math.abs(state.mainFx - 0.5) > 0.02 || Math.abs(state.mainFy - 0.5) > 0.02;
+        elRecenterCropBtn.classList.toggle('hidden', !(state.crop !== 'orig' && offCenter));
+      }
       return;
     }
     if (state.frame === 'collage') {
@@ -3280,6 +3512,10 @@
     if (frameId !== 'none') ensureFontReady(state.fontStyle, false);
     if (frameId === 'ticket' || frameId === 'cinema' || frameId === 'bluenote') ensureFontReady('mono', false);
     if (frameId === 'postcard') setHandPadOrientation(state.pcDir);
+    if (frameId !== 'poster' && elPosterGuides) {
+      elPosterGuides.classList.remove('is-visible');
+      elPosterGuides.classList.add('hidden');
+    }
     syncFrameControlVisibility();
     renderCollageSlotButtons();
     updateStageHintAndRecenter();
@@ -4602,12 +4838,17 @@
     }
 
     const composed = composeWithFrame(gradedCache.main, gradedCache.slots, false);
-    elCanvas.width = composed.canvas.width;
-    elCanvas.height = composed.canvas.height;
+    if (elCanvas.width !== composed.canvas.width || elCanvas.height !== composed.canvas.height) {
+      elCanvas.width = composed.canvas.width;
+      elCanvas.height = composed.canvas.height;
+    }
     elCanvas.getContext('2d').drawImage(composed.canvas, 0, 0);
 
     lastLayoutMeta = composed.meta;
     updateFocusOverlayVisual();
+    if (state.posterDragging) {
+      updatePosterGuidesOverlay(false);
+    }
   }
 
   // =========================================================
@@ -5880,20 +6121,33 @@
   // =========================================================
   // 共通紙紋、焦點裁切與排版工具
   // =========================================================
+  const paperTileCache = new Map();
   function fillPaperTexture(ctx, w, h, hexColor, strength) {
-    ctx.fillStyle = hexColor;
-    ctx.fillRect(0, 0, w, h);
-    const pData = ctx.getImageData(0, 0, w, h);
-    const d = pData.data;
-    let s = 4242;
-    for (let i = 0; i < d.length; i += 4) {
-      s = (s * 1664525 + 1013904223) | 0;
-      const n = (((s >>> 24) & 0xff) / 255 - 0.5) * strength;
-      d[i] = clamp(d[i] + n, 0, 255);
-      d[i + 1] = clamp(d[i + 1] + n, 0, 255);
-      d[i + 2] = clamp(d[i + 2] + n, 0, 255);
+    const key = `${hexColor}|${strength}`;
+    let tile = paperTileCache.get(key);
+    if (!tile) {
+      tile = document.createElement('canvas');
+      tile.width = 128;
+      tile.height = 128;
+      const tctx = tile.getContext('2d', { willReadFrequently: true });
+      tctx.fillStyle = hexColor;
+      tctx.fillRect(0, 0, 128, 128);
+      const pData = tctx.getImageData(0, 0, 128, 128);
+      const d = pData.data;
+      let s = 4242;
+      for (let i = 0; i < d.length; i += 4) {
+        s = (s * 1664525 + 1013904223) | 0;
+        const n = (((s >>> 24) & 0xff) / 255 - 0.5) * strength;
+        d[i] = clamp(d[i] + n, 0, 255);
+        d[i + 1] = clamp(d[i + 1] + n, 0, 255);
+        d[i + 2] = clamp(d[i + 2] + n, 0, 255);
+      }
+      tctx.putImageData(pData, 0, 0);
+      paperTileCache.set(key, tile);
     }
-    ctx.putImageData(pData, 0, 0);
+    const pat = ctx.createPattern(tile, 'repeat');
+    ctx.fillStyle = pat || hexColor;
+    ctx.fillRect(0, 0, w, h);
   }
 
   function drawCoverRect(ctx, src, dx, dy, dw, dh, fx, fy, zoom) {
@@ -7584,7 +7838,7 @@
 
 
   // =========================================================
-  // 8. 海報風留白相紙（自動負空間偵測＋分級字體大小＋橫／直排＋拖曳微調）
+  // 8. 海報風留白相紙（自動負空間偵測＋無跳動自由拖曳＋輔助線磁吸＋快取零卡頓）
   // =========================================================
   function analyzeNegativeSpace(photoCanvas) {
     const sw = 120;
@@ -7596,28 +7850,28 @@
     tctx.drawImage(photoCanvas, 0, 0, sw, sh);
     const d = tctx.getImageData(0, 0, sw, sh).data;
 
-    // 計算單通道亮度陣列
     const lum = new Float32Array(sw * sh);
     for (let i = 0; i < sw * sh; i++) {
       lum[i] = 0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2];
     }
+    tmp.width = 0;
+    tmp.height = 0;
 
-    // 評分 3×3 九宮格候選區域（偏向四邊與上／下留白，避開正中央主體）
     const anchors = [
-      { x: 0.22, y: 0.18, prior: 0.85 },
-      { x: 0.50, y: 0.17, prior: 0.82 },
-      { x: 0.78, y: 0.18, prior: 0.85 },
-      { x: 0.20, y: 0.50, prior: 1.05 },
-      { x: 0.80, y: 0.50, prior: 1.05 },
-      { x: 0.22, y: 0.82, prior: 0.90 },
-      { x: 0.50, y: 0.83, prior: 0.92 },
-      { x: 0.78, y: 0.82, prior: 0.95 }
+      { x: 0.24, y: 0.18, prior: 0.85, align: 'left' },
+      { x: 0.50, y: 0.17, prior: 0.82, align: 'center' },
+      { x: 0.76, y: 0.18, prior: 0.85, align: 'right' },
+      { x: 0.22, y: 0.50, prior: 1.05, align: 'left' },
+      { x: 0.78, y: 0.50, prior: 1.05, align: 'right' },
+      { x: 0.24, y: 0.82, prior: 0.90, align: 'left' },
+      { x: 0.50, y: 0.83, prior: 0.92, align: 'center' },
+      { x: 0.76, y: 0.82, prior: 0.95, align: 'right' }
     ];
 
     const halfW = Math.max(8, Math.round(sw * 0.16));
     const halfH = Math.max(6, Math.round(sh * 0.13));
 
-    let best = { x: 0.22, y: 0.18, lum: 220, score: Infinity };
+    let best = { x: 0.24, y: 0.18, lum: 220, score: Infinity, align: 'left', sw, sh, lumGrid: lum };
 
     anchors.forEach((a) => {
       const cx = Math.round(a.x * sw);
@@ -7645,34 +7899,48 @@
       const variance = Math.max(0, sumSq / cnt - mean * mean);
       const std = Math.sqrt(variance);
       const edgeMean = edgeSum / cnt;
-      // 越均勻、邊緣越少的區塊分數越低（最乾淨的留白負空間）
       const score = (std * 0.65 + edgeMean * 1.45) * a.prior;
       if (score < best.score) {
-        best = { x: a.x, y: a.y, lum: mean, score };
+        best = { x: a.x, y: a.y, lum: mean, score, align: a.align, sw, sh, lumGrid: lum };
       }
     });
 
     return best;
   }
 
-  function sampleLocalLuminance(photoCanvas, nx, ny) {
-    const w = photoCanvas.width;
-    const h = photoCanvas.height;
-    const cx = Math.round(clamp(nx, 0.05, 0.95) * w);
-    const cy = Math.round(clamp(ny, 0.05, 0.95) * h);
-    const r = Math.max(12, Math.round(Math.min(w, h) * 0.08));
-    const x0 = clamp(cx - r, 0, Math.max(0, w - 1));
-    const y0 = clamp(cy - r, 0, Math.max(0, h - 1));
-    const rw = clamp(r * 2, 1, w - x0);
-    const rh = clamp(r * 2, 1, h - y0);
-    const d = photoCanvas.getContext('2d', { willReadFrequently: true }).getImageData(x0, y0, rw, rh).data;
+  // 直接從快取的 120px 亮度表取樣，零 getImageData 延遲、舊機拖曳滿幀順滑
+  function sampleLocalLuminanceFast(cache, nx, ny) {
+    if (!cache || !cache.lumGrid) return 128;
+    const sw = cache.sw;
+    const sh = cache.sh;
+    const grid = cache.lumGrid;
+    const cx = Math.round(clamp(nx, 0.04, 0.96) * (sw - 1));
+    const cy = Math.round(clamp(ny, 0.04, 0.96) * (sh - 1));
+    const rx = Math.max(4, Math.round(sw * 0.08));
+    const ry = Math.max(4, Math.round(sh * 0.08));
+    const x0 = clamp(cx - rx, 0, sw - 1);
+    const x1 = clamp(cx + rx, x0, sw - 1);
+    const y0 = clamp(cy - ry, 0, sh - 1);
+    const y1 = clamp(cy + ry, y0, sh - 1);
     let sum = 0, cnt = 0;
-    const step = Math.max(4, Math.floor((rw * rh) / 200) * 4);
-    for (let i = 0; i < d.length; i += step) {
-      sum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-      cnt++;
+    for (let y = y0; y <= y1; y += 2) {
+      const off = y * sw;
+      for (let x = x0; x <= x1; x += 2) {
+        sum += grid[off + x];
+        cnt++;
+      }
     }
     return cnt ? sum / cnt : 128;
+  }
+
+  function measureSpacedTextWidth(ctx, str, spacing, maxWidth) {
+    if (!str) return 0;
+    const chars = Array.from(str);
+    const widths = chars.map((c) => ctx.measureText(c).width);
+    const sp = spacing || 0;
+    let total = widths.reduce((a, b) => a + b, 0) + sp * Math.max(0, chars.length - 1);
+    if (maxWidth && total > maxWidth) total = maxWidth;
+    return total;
   }
 
   function wrapPosterNegativeSpace(photoCanvas, film) {
@@ -7681,7 +7949,6 @@
     const base = Math.min(pw, ph);
     const fMeta = getActiveFont();
 
-    // 細緻海報外框（極窄暖白海報邊緣，讓構圖保持大器呼吸感）
     const border = Math.round(base * 0.032);
     const out = document.createElement('canvas');
     out.width = pw + border * 2;
@@ -7696,17 +7963,32 @@
     ctx.lineWidth = Math.max(1, base * 0.0012);
     ctx.strokeRect(border, border, pw, ph);
 
-    // 決定落字座標（若未手動拖曳，使用自動負空間偵測並快取）
     const autoKey = `${state.photoVersion}|${state.crop}|${state.straighten}`;
     if (!state.posterAutoCache || state.posterAutoCache.key !== autoKey) {
       const det = analyzeNegativeSpace(photoCanvas);
-      state.posterAutoCache = { key: autoKey, x: det.x, y: det.y, lum: det.lum };
+      state.posterAutoCache = {
+        key: autoKey,
+        x: det.x,
+        y: det.y,
+        lum: det.lum,
+        align: det.align,
+        sw: det.sw,
+        sh: det.sh,
+        lumGrid: det.lumGrid
+      };
+      // 若尚未手動指定座標，順勢同步推薦對齊方向
+      if (state.posterX === null && det.align) {
+        state.posterAlign = det.align;
+        document.querySelectorAll('.seg-btn[data-palign]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.palign === state.posterAlign);
+        });
+      }
     }
+
     const anchorX = state.posterX !== null ? state.posterX : state.posterAutoCache.x;
     const anchorY = state.posterY !== null ? state.posterY : state.posterAutoCache.y;
 
-    // 判定深淺字色（依落字處真實底色亮度自動反轉對比）
-    const localLum = sampleLocalLuminance(photoCanvas, anchorX, anchorY);
+    const localLum = sampleLocalLuminanceFast(state.posterAutoCache, anchorX, anchorY);
     const useDarkInk = state.posterTone === 'dark'
       ? true
       : state.posterTone === 'light'
@@ -7718,7 +8000,6 @@
     const inkFine = useDarkInk ? 'rgba(54, 56, 54, 0.68)' : 'rgba(236, 232, 222, 0.72)';
     const shadowCol = useDarkInk ? 'rgba(255, 255, 255, 0.32)' : 'rgba(10, 12, 14, 0.42)';
 
-    // 分級字體大小倍率（小 / 中 / 大）
     const scaleMult = state.posterSize === 'lg' ? 1.32 : state.posterSize === 'sm' ? 0.78 : 1.0;
     const titleSize = Math.max(18, Math.round(base * 0.056 * scaleMult));
     const subSize = Math.max(11, Math.round(base * 0.025 * scaleMult));
@@ -7728,11 +8009,11 @@
     const subTxt = resolveTextField(state.posterSub, film.label);
     const noteTxt = resolveTextField(state.posterNote, formatPaperDate(state.dateText));
 
-    const px = border + pw * anchorX;
-    const py = border + ph * anchorY;
+    const safePadX = Math.round(pw * 0.055);
+    const safePadY = Math.round(ph * 0.055);
+    let posterTextRect = null;
 
     ctx.save();
-    // 嚴格裁切於相片範圍內，絕不溢出白邊
     ctx.beginPath();
     ctx.rect(border, border, pw, ph);
     ctx.clip();
@@ -7743,90 +8024,143 @@
     ctx.shadowOffsetY = Math.max(1, base * 0.002);
 
     if (state.posterDir === 'vert') {
-      // 日系海報直排分層落字（由右往左：主標大字 → 副標中字 → 細字註記）
-      const maxColH = ph * 0.76;
-      const topStart = clamp(py - maxColH * 0.28, border + ph * 0.08, border + ph * 0.56);
-      const availH = Math.max(titleSize * 2, border + ph * 0.92 - topStart);
-
+      // 直排海報：精準量測整體直排欄寬與高度，以真實視覺中心自由拖曳（全畫面零死區）
+      const maxColH = ph * 0.84;
       const cols = [];
       if (titleTxt) cols.push({ txt: titleTxt, size: titleSize, weight: fMeta.weightTitle, color: inkMain, mono: false, step: 1.18 });
       if (subTxt) cols.push({ txt: subTxt, size: subSize, weight: fMeta.weightSub, color: inkSub, mono: false, step: 1.24 });
       if (noteTxt) cols.push({ txt: noteTxt, size: noteSize, weight: 500, color: inkFine, mono: isMostlyLatin(noteTxt), step: 1.26 });
 
-      let totalSpan = 0;
-      cols.forEach((c, idx) => { totalSpan += c.size * (idx === 0 ? 1.25 : 1.45); });
-      let curX = clamp(px + totalSpan * 0.42, border + totalSpan + pw * 0.04, border + pw * 0.92);
+      if (cols.length > 0) {
+        let blockW = 0;
+        let blockH = 0;
+        cols.forEach((col, idx) => {
+          ctx.font = makeFontStr(col.weight, col.size, col.mono);
+          const colH = isMostlyLatin(col.txt)
+            ? measureSpacedTextWidth(ctx, col.txt, col.size * 0.12, maxColH)
+            : Math.min(maxColH, Array.from(col.txt).length * col.size * col.step);
+          col.measuredH = Math.max(col.size, colH);
+          if (col.measuredH > blockH) blockH = col.measuredH;
+          blockW += col.size * (idx < cols.length - 1 ? 1.42 : 1.0);
+        });
 
-      cols.forEach((col) => {
-        ctx.fillStyle = col.color;
-        ctx.font = makeFontStr(col.weight, col.size, col.mono);
-        if (isMostlyLatin(col.txt)) {
-          ctx.save();
-          ctx.translate(curX, topStart);
-          ctx.rotate(Math.PI / 2);
-          ctx.textAlign = 'left';
-          ctx.textBaseline = 'middle';
-          drawSpacedText(ctx, col.txt, 0, 0, col.size * 0.12, availH);
-          ctx.restore();
-        } else {
-          drawVerticalTextColumn(ctx, col.txt, curX, topStart + col.size * 0.5, col.size * col.step, availH);
-        }
-        curX -= col.size * 1.42;
-      });
+        const minBoxX = border + safePadX;
+        const maxBoxX = Math.max(minBoxX, border + pw - safePadX - blockW);
+        const minBoxY = border + safePadY;
+        const maxBoxY = Math.max(minBoxY, border + ph - safePadY - blockH);
+
+        const boxX = clamp(border + pw * anchorX - blockW / 2, minBoxX, maxBoxX);
+        const boxY = clamp(border + ph * anchorY - blockH / 2, minBoxY, maxBoxY);
+
+        let curX = boxX + blockW - cols[0].size * 0.5;
+        cols.forEach((col) => {
+          ctx.fillStyle = col.color;
+          ctx.font = makeFontStr(col.weight, col.size, col.mono);
+          if (isMostlyLatin(col.txt)) {
+            ctx.save();
+            ctx.translate(curX, boxY);
+            ctx.rotate(Math.PI / 2);
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            drawSpacedText(ctx, col.txt, 0, 0, col.size * 0.12, maxColH);
+            ctx.restore();
+          } else {
+            drawVerticalTextColumn(ctx, col.txt, curX, boxY + col.size * 0.5, col.size * col.step, maxColH);
+          }
+          curX -= col.size * 1.42;
+        });
+
+        posterTextRect = {
+          x: boxX,
+          y: boxY,
+          w: blockW,
+          h: blockH,
+          anchorX: clamp((boxX + blockW / 2 - border) / pw, 0.04, 0.96),
+          anchorY: clamp((boxY + blockH / 2 - border) / ph, 0.04, 0.96)
+        };
+      }
     } else {
-      // 橫排海報分層排版（依落字偏左／中／右自動對齊，自然貼合留白區）
-      const align = anchorX < 0.38 ? 'left' : anchorX > 0.62 ? 'right' : 'center';
-      const drawX = align === 'left'
-        ? clamp(px - pw * 0.12, border + pw * 0.055, border + pw * 0.68)
-        : align === 'right'
-          ? clamp(px + pw * 0.12, border + pw * 0.32, border + pw * 0.945)
-          : px;
-      const maxW = align === 'center'
-        ? pw * 0.84
-        : align === 'left'
-          ? (border + pw * 0.94 - drawX)
-          : (drawX - (border + pw * 0.06));
-
-      ctx.textAlign = align;
-      ctx.textBaseline = 'middle';
-
+      // 橫排海報：量測實際文字寬高並以「視覺中心點」定位，徹底消除跳躍與邊界裁切
+      const maxRowW = pw - safePadX * 2;
       const rows = [];
       if (titleTxt) rows.push({ txt: titleTxt, size: titleSize, weight: fMeta.weightTitle, color: inkMain, track: fMeta.trackTitle, mono: false, gap: titleSize * 0.86 });
       if (subTxt) rows.push({ txt: subTxt, size: subSize, weight: fMeta.weightSub, color: inkSub, track: fMeta.trackSub, mono: false, gap: subSize * 1.15 });
       if (noteTxt) rows.push({ txt: noteTxt, size: noteSize, weight: 500, color: inkFine, track: 0.14, mono: isMostlyLatin(noteTxt), gap: noteSize * 1.1 });
 
-      let blockH = 0;
-      rows.forEach((r, i) => { blockH += r.size + (i < rows.length - 1 ? r.gap * 0.48 : 0); });
-      let curY = clamp(py - blockH * 0.45, border + ph * 0.09 + titleSize * 0.35, border + ph * 0.91 - blockH);
+      if (rows.length > 0) {
+        let blockW = 0;
+        let blockH = 0;
+        rows.forEach((row, i) => {
+          ctx.font = makeFontStr(row.weight, row.size, row.mono);
+          const rw = measureSpacedTextWidth(ctx, row.txt, row.size * row.track, maxRowW);
+          row.measuredW = rw;
+          if (rw > blockW) blockW = rw;
+          blockH += row.size + (i < rows.length - 1 ? row.gap * 0.55 : 0);
+        });
+        blockW = clamp(blockW, base * 0.12, maxRowW);
 
-      rows.forEach((row, i) => {
-        ctx.fillStyle = row.color;
-        ctx.font = makeFontStr(row.weight, row.size, row.mono);
-        drawSpacedText(ctx, row.txt, drawX, curY + row.size * 0.5, row.size * row.track, Math.max(pw * 0.32, maxW));
-        // 主標下加一道極克制海報細分割短線
-        if (i === 0 && rows.length > 1) {
-          const lineW = Math.min(maxW * 0.32, base * 0.12);
-          const lx0 = align === 'left' ? drawX : align === 'right' ? drawX - lineW : drawX - lineW / 2;
-          const ly = curY + row.size + row.gap * 0.24;
-          ctx.save();
-          ctx.shadowBlur = 0;
-          ctx.strokeStyle = inkFine;
-          ctx.lineWidth = Math.max(1, base * 0.0018);
-          ctx.beginPath();
-          ctx.moveTo(lx0, ly);
-          ctx.lineTo(lx0 + lineW, ly);
-          ctx.stroke();
-          ctx.restore();
-        }
-        curY += row.size + row.gap * 0.55;
-      });
+        const minBoxX = border + safePadX;
+        const maxBoxX = Math.max(minBoxX, border + pw - safePadX - blockW);
+        const minBoxY = border + safePadY;
+        const maxBoxY = Math.max(minBoxY, border + ph - safePadY - blockH);
+
+        const boxX = clamp(border + pw * anchorX - blockW / 2, minBoxX, maxBoxX);
+        const boxY = clamp(border + ph * anchorY - blockH / 2, minBoxY, maxBoxY);
+
+        const align = state.posterAlign || 'center';
+        const drawX = align === 'left'
+          ? boxX
+          : align === 'right'
+            ? boxX + blockW
+            : boxX + blockW / 2;
+
+        ctx.textAlign = align;
+        ctx.textBaseline = 'middle';
+
+        let curY = boxY;
+        rows.forEach((row, i) => {
+          ctx.fillStyle = row.color;
+          ctx.font = makeFontStr(row.weight, row.size, row.mono);
+          drawSpacedText(ctx, row.txt, drawX, curY + row.size * 0.5, row.size * row.track, maxRowW);
+          if (i === 0 && rows.length > 1) {
+            const lineW = Math.min(blockW * 0.42, base * 0.12);
+            const lx0 = align === 'left' ? drawX : align === 'right' ? drawX - lineW : drawX - lineW / 2;
+            const ly = curY + row.size + row.gap * 0.24;
+            ctx.save();
+            ctx.shadowBlur = 0;
+            ctx.strokeStyle = inkFine;
+            ctx.lineWidth = Math.max(1, base * 0.0018);
+            ctx.beginPath();
+            ctx.moveTo(lx0, ly);
+            ctx.lineTo(lx0 + lineW, ly);
+            ctx.stroke();
+            ctx.restore();
+          }
+          curY += row.size + row.gap * 0.55;
+        });
+
+        posterTextRect = {
+          x: boxX,
+          y: boxY,
+          w: blockW,
+          h: blockH,
+          anchorX: clamp((boxX + blockW / 2 - border) / pw, 0.04, 0.96),
+          anchorY: clamp((boxY + blockH / 2 - border) / ph, 0.04, 0.96)
+        };
+      }
     }
 
     ctx.restore();
 
     return {
       canvas: out,
-      meta: { canvasW: out.width, canvasH: out.height, photoRect: { x: border, y: border, w: pw, h: ph }, collageRects: [] }
+      meta: {
+        canvasW: out.width,
+        canvasH: out.height,
+        photoRect: { x: border, y: border, w: pw, h: ph },
+        collageRects: [],
+        posterTextRect
+      }
     };
   }
 

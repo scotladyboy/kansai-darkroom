@@ -55,7 +55,7 @@
     <!-- 富士綠機身飾條 -->
     <div class="fuji-stripe" aria-hidden="true">
       <span class="stripe-brand">SIMPLE DARKROOM 400</span>
-      <span class="stripe-spec">49 FILMS · SMART AUTO v5.2 · OFFLINE</span>
+      <span class="stripe-spec">49 FILMS · POSTER DRAG v5.3 · OFFLINE</span>
     </div>
 
     <!-- 中央取景／相紙台 -->
@@ -83,6 +83,18 @@
             <span class="fr-dot"></span>
           </div>
           <div id="tiltGuide" class="tilt-guide hidden" aria-hidden="true"></div>
+          <!-- 海報留白對齊輔助線（僅預覽疊加，絕不印進成品） -->
+          <div id="posterGuides" class="poster-guides hidden" aria-hidden="true">
+            <div class="pg-safe-box"></div>
+            <div id="pgLineVCenter" class="pg-line pg-v pg-v-center"></div>
+            <div id="pgLineHCenter" class="pg-line pg-h pg-h-center"></div>
+            <div id="pgLineVT1" class="pg-line pg-v pg-third pg-v-t1"></div>
+            <div id="pgLineVT2" class="pg-line pg-v pg-third pg-v-t2"></div>
+            <div id="pgLineHT1" class="pg-line pg-h pg-third pg-h-t1"></div>
+            <div id="pgLineHT2" class="pg-line pg-h pg-third pg-h-t2"></div>
+            <div id="pgTextBox" class="pg-text-box"></div>
+            <div id="pgSnapPill" class="pg-snap-pill hidden">中線對齊</div>
+          </div>
         </div>
 
         <div id="compareBadge" class="compare-badge hidden">ORIGINAL</div>
@@ -455,12 +467,26 @@
                   </div>
                 </div>
                 <div class="slot-manager-row">
+                  <div class="seg-mini" role="group" aria-label="海報拖曳對象">
+                    <button class="seg-btn active" data-pdrag="text" type="button">拖文字</button>
+                    <button class="seg-btn" data-pdrag="photo" type="button">拖照片</button>
+                  </div>
+                  <div class="slot-actions">
+                    <button id="posterGuideToggleBtn" class="seg-btn active" type="button" title="開關對齊輔助線與中線磁吸">輔助線</button>
+                    <button id="posterAutoPlaceBtn" class="mini-hw-btn" type="button">重算留白</button>
+                  </div>
+                </div>
+                <div class="slot-manager-row">
                   <div class="seg-mini" role="group" aria-label="海報字色">
                     <button class="seg-btn active" data-ptone="auto" type="button">自動色</button>
                     <button class="seg-btn" data-ptone="light" type="button">淺字</button>
                     <button class="seg-btn" data-ptone="dark" type="button">深字</button>
                   </div>
-                  <button id="posterAutoPlaceBtn" class="mini-hw-btn" type="button">重尋留白處</button>
+                  <div class="seg-mini" role="group" aria-label="海報字組對齊">
+                    <button class="seg-btn" data-palign="left" type="button">左</button>
+                    <button class="seg-btn active" data-palign="center" type="button">中</button>
+                    <button class="seg-btn" data-palign="right" type="button">右</button>
+                  </div>
                 </div>
               </div>
 
