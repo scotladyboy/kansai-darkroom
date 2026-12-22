@@ -2,7 +2,7 @@
   'use strict';
 
   // =========================================================
-  // 四十五捲底片：6 日常（含零濾鏡原色直出） + 8 富士模擬 + 4 食物專用 + 4 漏光過曝 + 3 孔版疊印 + 5 夜景強化 + 5 地區感性 + 10 攝影師藝術
+  // 四十九捲底片：6 日常（含零濾鏡原色直出） + 4 韓系奶霜 + 8 富士模擬 + 4 食物專用 + 4 漏光過曝 + 3 孔版疊印 + 5 夜景強化 + 5 地區感性 + 10 攝影師藝術
   // =========================================================
   const FILMS = [
     // --- 日常底片 (daily) ---
@@ -160,6 +160,117 @@
       ]
     },
 
+
+    // --- 韓系奶霜底片 (korean) ---
+    {
+      id: 'kr_milk',
+      category: 'korean',
+      code: 'KR MILK',
+      label: 'SEOUL MILK / 韓系奶霜',
+      name: '首爾奶霜・通透微暖',
+      accent: '#d4a373',
+      defaultGrain: 10,
+      halation: 0,
+      pastelBloom: 0,
+      softMist: 0.14,
+      coarseGrain: false,
+      vignette: 0.04,
+      grade: {
+        lift: 14, contrast: 0.92, sat: 0.94,
+        rGain: 1.03, gGain: 1.01, bGain: 0.98,
+        shR: 4, shG: 3, shB: 2,
+        hiR: 6, hiG: 4, hiB: -2,
+        skinProtect: 0.22,
+        mono: false
+      },
+      tips: [
+        '低反差暗部奶霜灰階搭配自然膚色明度保護，特別適合咖啡廳、甜點與室內弱光人像。',
+        '內建 1/8 降採樣 Soft Mist 奶油柔霧，不靠磨皮也能讓膚質與桌面光線呈現自然通透感。',
+        '如果環境本身很亮，將濾鏡濃度收在 75–85% 層次最乾淨。'
+      ]
+    },
+    {
+      id: 'kr_mint',
+      category: 'korean',
+      code: 'KR MINT',
+      label: 'DIGI MINT / 陰雨薄荷',
+      name: '陰雨薄荷・清冷空氣',
+      accent: '#6fa89b',
+      defaultGrain: 13,
+      halation: 0,
+      pastelBloom: 0,
+      softMist: 0.09,
+      coarseGrain: false,
+      vignette: 0.05,
+      grade: {
+        lift: 10, contrast: 0.96, sat: 0.90,
+        rGain: 0.97, gGain: 1.03, bGain: 1.03,
+        shR: -7, shG: 7, shB: 8,
+        hiR: 1, hiG: 4, hiB: 5,
+        skinProtect: 0.15,
+        deYellow: 0.14,
+        mono: false
+      },
+      tips: [
+        '專為舞鶴、伊根等冬日陰雨海港與清冷街景調校，中灰與暗部透出輕盈薄荷青綠。',
+        '能溫和淨化陰天白牆與水面反光的灰黃濁氣，同時保住人物氣色不發青。',
+        '陰天拍攝時曝光可微拉 +0.3 EV，清冷數位膠片感會更明顯。'
+      ]
+    },
+    {
+      id: 'kr_hush',
+      category: 'korean',
+      code: 'KR HUSH',
+      label: 'HUSH BLUSH / 低飽靜謐',
+      name: '低飽靜謐・莫蘭迪灰',
+      accent: '#9c8b90',
+      defaultGrain: 16,
+      halation: 0,
+      pastelBloom: 0,
+      softMist: 0.07,
+      coarseGrain: false,
+      vignette: 0.08,
+      grade: {
+        lift: 12, contrast: 0.95, sat: 0.78,
+        rGain: 1.01, gGain: 0.99, bGain: 1.01,
+        shR: 3, shG: -2, shB: 5,
+        hiR: 4, hiG: 2, hiB: 3,
+        skinProtect: 0.12,
+        mono: false
+      },
+      tips: [
+        '收斂環境雜色、帶入極微莫蘭迪粉灰調，拍木造寺院、老街巷弄與日常紀實很耐看。',
+        '適合搭配「海報留白」或「沖印相紙」，畫面沉靜不搶戲。',
+        '若想再多一點空氣感，可在暗房微調曝光 +6 至 +12。'
+      ]
+    },
+    {
+      id: 'kr_se_blur',
+      category: 'korean',
+      code: 'KR SE',
+      label: 'SE BLUR / 舊機奶油霧',
+      name: '舊機奶油霧・朦朧柔焦',
+      accent: '#c79f79',
+      defaultGrain: 20,
+      halation: 0.10,
+      pastelBloom: 0,
+      softMist: 0.24,
+      coarseGrain: false,
+      vignette: 0.10,
+      grade: {
+        lift: 16, contrast: 0.88, sat: 0.95,
+        rGain: 1.02, gGain: 1.01, bGain: 0.98,
+        shR: 5, shG: 4, shB: 3,
+        hiR: 7, hiG: 5, hiB: 0,
+        skinProtect: 0.18,
+        mono: false
+      },
+      tips: [
+        '模擬舊手機鏡頭特有的奶油朦朧柔焦與輕微高光擴散，拍夜景燈籠、窗光與海面反光特別有氛圍。',
+        '採 1/8 雙段降採樣柔霧並在算完後即時釋放暫存畫布，舊款手機出片也流暢不閃退。',
+        '想收斂柔焦強度時，直接拉低「濾鏡濃度」即可同步等比縮放奶油霧氣。'
+      ]
+    },
 
     // --- 富士軟片模擬與效果底片 (fuji) ---
     {
@@ -1839,7 +1950,7 @@
   // 本機記憶上次設定 & 4 組個人配方
   // =========================================================
   const PERSIST_KEYS = [
-    'filmId', 'intensity', 'autoActive', 'autoWbMode', 'exposure', 'highlights', 'shadows', 'temp', 'tint',
+    'filmCategory', 'filmId', 'intensity', 'autoActive', 'autoWbMode', 'exposure', 'highlights', 'shadows', 'temp', 'tint',
     'vibrance', 'saturation', 'clarity', 'vignette', 'grain', 'mist',
     'nightLift', 'highlightRoll', 'chromaDenoise', 'sodiumFix',
     'straighten', 'crop',
@@ -2003,7 +2114,10 @@
       $(valId).textContent = fmt(state[key]);
     });
 
-    // Film wheel selection
+    // Film category & wheel selection
+    document.querySelectorAll('.cat-pill').forEach((b) => {
+      b.classList.toggle('active', b.dataset.cat === state.filmCategory);
+    });
     buildFilmWheel();
     updateFilmHeaderAndTips();
 
@@ -2127,6 +2241,7 @@
         document.querySelectorAll('.cat-pill').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         state.filmCategory = btn.dataset.cat;
+        schedulePersistLast();
         buildFilmWheel();
       });
     });
@@ -3259,6 +3374,7 @@
       else if (film.category === 'food') tagHtml = '<span class="fc-tag food">FOOD</span>';
       else if (film.category === 'fx') tagHtml = '<span class="fc-tag fx">FX</span>';
       else if (film.category === 'riso') tagHtml = '<span class="fc-tag riso">RISO</span>';
+      else if (film.category === 'korean') tagHtml = '<span class="fc-tag kr">KR</span>';
       btn.innerHTML = `<div class="fc-top"><span class="fc-code">${film.code}</span>${tagHtml}</div><span class="fc-name">${film.name}</span>`;
       btn.addEventListener('click', () => selectFilm(film.id));
       elFilmWheel.appendChild(btn);
@@ -3326,6 +3442,9 @@
     } else if (film.category === 'riso') {
       elTipsKicker.textContent = 'RISOGRAPH / 孔版雙色疊印小抄';
       elTipsFilmHeading.textContent = '這組雙色孔版怎麼拍最出片';
+    } else if (film.category === 'korean') {
+      elTipsKicker.textContent = 'KOREAN FILM / 韓系奶霜小抄';
+      elTipsFilmHeading.textContent = '這捲韓系通透底片怎麼拍最對味';
     } else {
       elTipsKicker.textContent = 'FILM BOX BACK / 底片盒拍攝小抄';
       elTipsFilmHeading.textContent = '目前底片建議拍法';
@@ -5014,6 +5133,14 @@
               }
             }
 
+            if (g.skinProtect && r > 85 && r > gr && gr > b && (r - b) > 15) {
+              // 韓系自然膚色明度保護：輕提暖膚色通透度、不蠟黃、不靠磨皮
+              const skinW = clamp((r - b) / 80, 0, 1) * g.skinProtect;
+              fr += 9 * skinW;
+              fg += 7 * skinW;
+              fb += 6 * skinW;
+            }
+
             if (g.sCurveColor) {
               const sc = g.sCurveColor;
               const applyS = (v) => {
@@ -5111,6 +5238,10 @@
     const totalMist = clamp((state.mist / 100) * 0.42 + (film.pastelBloom || 0) * intensity * 0.55, 0, 0.62);
     if (totalMist > 0.01) {
       applyOpticalBloom(geoCanvas, totalMist, film.pastelBloom > 0.3 ? 148 : 165, null);
+    }
+
+    if (film.softMist > 0 && intensity > 0) {
+      applySoftMist(geoCanvas, film.softMist * intensity);
     }
 
     if (film.halation > 0 && intensity > 0) {
@@ -5504,6 +5635,43 @@
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(soft, 0, 0, w, h);
     ctx.restore();
+  }
+
+  // v5.2 輕量 Soft Mist 奶油柔霧引擎（1/8 雙段降採樣 + Screen 疊加，算完顯式釋放舊機畫布記憶體）
+  function applySoftMist(targetCanvas, mistStrength) {
+    if (!mistStrength || mistStrength <= 0.005) return;
+    const w = targetCanvas.width;
+    const h = targetCanvas.height;
+    const sw = Math.max(16, Math.round(w * 0.125));
+    const sh = Math.max(16, Math.round(h * 0.125));
+
+    const off = document.createElement('canvas');
+    off.width = sw;
+    off.height = sh;
+    const octx = off.getContext('2d');
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = 'high';
+    octx.drawImage(targetCanvas, 0, 0, sw, sh);
+
+    const off2 = document.createElement('canvas');
+    off2.width = Math.max(12, Math.round(sw * 0.65));
+    off2.height = Math.max(12, Math.round(sh * 0.65));
+    const octx2 = off2.getContext('2d');
+    octx2.imageSmoothingEnabled = true;
+    octx2.imageSmoothingQuality = 'high';
+    octx2.drawImage(off, 0, 0, off2.width, off2.height);
+
+    const ctx = targetCanvas.getContext('2d');
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = clamp(mistStrength, 0, 0.45);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(off2, 0, 0, w, h);
+    ctx.restore();
+
+    off.width = 0; off.height = 0;
+    off2.width = 0; off2.height = 0;
   }
 
   // 多款式光學漏光／炫光引擎

@@ -1808,3 +1808,9 @@ input[type="range"]::-webkit-slider-thumb {
   height: 28px;
   font-size: 11px;
 }
+
+/* v5.2 新增：韓系奶霜底片標籤 */
+.fc-tag.kr {
+  background: rgba(232, 184, 138, 0.24);
+  color: #f4d3b0;
+}
