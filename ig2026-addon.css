@@ -1,0 +1,106 @@
+/* 旅拍輕暗房 v5.4 - 2026 IG 3:4 個人頁安全線與無縫輪播切片外掛樣式 */
+.ig-safe-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  overflow: hidden;
+}
+.ig-safe-overlay.hidden { display: none !important; }
+
+/* 3:4 個人頁安全裁切預覽（對應 4:5 左右各約 3.15% 裁切區） */
+.ig-safe-mask-l, .ig-safe-mask-r {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3.15%;
+  background: rgba(239, 68, 68, 0.28);
+  border-color: rgba(251, 146, 60, 0.9);
+  border-style: dashed;
+  border-width: 0;
+}
+.ig-safe-mask-l { left: 0; border-right-width: 1.5px; }
+.ig-safe-mask-r { right: 0; border-left-width: 1.5px; }
+
+.ig-safe-badge {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 38, 0.82);
+  color: #FDE68A;
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ig-cut-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 2px dashed rgba(253, 224, 71, 0.9);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.65);
+}
+
+.ig-guide-row { margin-top: 6px; }
+
+.ig-export-block {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.ig-export-head {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FDE68A;
+  margin-bottom: 7px;
+  letter-spacing: 0.3px;
+}
+.ig-bgm-row { margin-bottom: 8px; }
+.ig-bgm-row input {
+  width: 100%;
+  background: rgba(10, 14, 22, 0.85);
+  color: #F8FAFC;
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 12px;
+  outline: none;
+  box-sizing: border-box;
+}
+.ig-bgm-row input:focus { border-color: #38BDF8; }
+
+.ig-export-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.ig-exp-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 9px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(30, 41, 59, 0.9);
+  color: #F8FAFC;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ig-exp-btn small {
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.78;
+}
+.ig-exp-btn.primary {
+  background: linear-gradient(135deg, #0b5d44, #147a5b);
+  border-color: rgba(110, 231, 183, 0.5);
+}
+.ig-exp-btn:active { transform: scale(0.98); }
