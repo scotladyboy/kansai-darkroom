@@ -1,0 +1,280 @@
+/* 旅拍輕暗房 v5.6 - 零衝突獨立樣式（IG 2026 8濾鏡 × 萊卡EXIF/135齒孔相框 × 裁切水平所見即所得） */
+
+#previewCanvas.ig-underlay-hidden {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.ig-overlay-canvas {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 318px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  touch-action: none;
+  -webkit-user-drag: none;
+  cursor: grab;
+}
+.ig-overlay-canvas:active { cursor: grabbing; }
+.ig-overlay-canvas.hidden { display: none !important; }
+
+/* IG 2026 分類鈕（外觀完全融入 .cat-pill，但 class 獨立防 app.js 誤觸） */
+.ig-cat-btn {
+  flex: 0 0 auto;
+  height: 25px;
+  padding: 0 8px;
+  border-radius: 3px;
+  border: 1px solid rgba(217, 83, 47, 0.65);
+  background: #231815;
+  color: #f6b494;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ig-cat-btn.active {
+  background: #d9532f;
+  border-color: #f07654;
+  color: #ffffff;
+}
+
+/* 8 款 IG 濾鏡橫向撥輪 + 4 支微調滑桿 */
+.ig-film-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ig-film-deck.hidden { display: none !important; }
+
+.ig-sliders-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px 10px;
+  padding: 5px 8px;
+  background: #141716;
+  border: 1px solid #2e3431;
+  border-radius: 5px;
+}
+.ig-mini-sl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink-muted, #9b988e);
+}
+.ig-mini-sl label { flex: 0 0 auto; font-weight: 600; }
+.ig-mini-sl input[type="range"] { flex: 1 1 auto; min-width: 0; accent-color: #d9532f; height: 4px; }
+.ig-mini-sl .mono-val { width: 32px; text-align: right; font-size: 10.5px; color: #f0823c; }
+
+.ig-preset-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 10px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.ig-preset-strip::-webkit-scrollbar { display: none; }
+
+.ig-preset-card {
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  width: 126px;
+  padding: 7px 9px;
+  background: #232725;
+  border: 1px solid #353b38;
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  color: #eae6dc;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ig-preset-card::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  border-radius: 3px 0 0 3px;
+  background: var(--ig-accent, #d9532f);
+}
+.ig-preset-card.active {
+  background: #2d322f;
+  border-color: #f0823c;
+  box-shadow: 0 0 0 1px rgba(240, 130, 60, 0.35);
+}
+.ig-pc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-left: 4px;
+}
+.ig-pc-code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #eae6dc;
+}
+.ig-pc-tag {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 8px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgba(217, 83, 47, 0.24);
+  color: #f6b494;
+}
+.ig-pc-name {
+  font-size: 11px;
+  color: #eae6dc;
+  padding-left: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ig-pc-sub {
+  font-size: 9.5px;
+  color: #9b988e;
+  padding-left: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 萊卡 EXIF 框 / 135 齒孔黑框按鈕（獨立 class，絕不與 app.js .frame-opt 互撞） */
+.ig-frame-btn {
+  flex: 0 0 auto;
+  height: 30px;
+  padding: 0 11px;
+  background: #231815;
+  border: 1px solid rgba(217, 83, 47, 0.58);
+  border-radius: 4px;
+  color: #f6b494;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ig-frame-btn.active {
+  background: #d9532f;
+  border-color: #f07654;
+  color: #ffffff;
+}
+
+.ig-frame-editor {
+  padding: 8px 0 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ig-frame-editor.hidden { display: none !important; }
+.ig-frame-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.ig-frame-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.ig-frame-inputs input {
+  width: 100%;
+  height: 30px;
+  background: #121413;
+  color: #eae6dc;
+  border: 1px solid #353b38;
+  border-radius: 4px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  outline: none;
+}
+.ig-frame-inputs input:focus { border-color: #d9532f; }
+.ig-span-2 { grid-column: 1 / -1; }
+
+/* 裁切水平區橫向捲動＋獨立 IG 比例按鈕 */
+.crop-group.crop-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+.crop-group.crop-scroll::-webkit-scrollbar { display: none; }
+.crop-group.crop-scroll .chip-btn { flex: 0 0 auto; white-space: nowrap; }
+
+.ig-crop-btn {
+  flex: 0 0 auto;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 3px;
+  border: 1px solid rgba(217, 83, 47, 0.58);
+  background: #231815;
+  color: #f6b494;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ig-crop-btn.active {
+  background: #d9532f;
+  border-color: #f07654;
+  color: #ffffff;
+}
+
+.ig-safe-toggle-row {
+  margin-bottom: 6px;
+}
+
+/* 3:4 首頁安全線與 2/3 格輪播切線覆蓋層（僅預覽疊加，絕不印進成品） */
+.ig-safe-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  overflow: hidden;
+}
+.ig-safe-overlay.hidden { display: none !important; }
+
+.ig-safe-mask-l, .ig-safe-mask-r {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 3.15%;
+  background: rgba(239, 68, 68, 0.30);
+  border-color: rgba(251, 146, 60, 0.92);
+  border-style: dashed;
+  border-width: 0;
+}
+.ig-safe-mask-l { left: 0; border-right-width: 1.5px; }
+.ig-safe-mask-r { right: 0; border-left-width: 1.5px; }
+
+.ig-safe-badge {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(16, 18, 17, 0.88);
+  color: #FDE68A;
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ig-cut-line {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 0;
+  border-left: 2px dashed rgba(253, 224, 71, 0.94);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.72);
+}
