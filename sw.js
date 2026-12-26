@@ -1,12 +1,12 @@
-const CACHE_NAME = 'kansai-darkroom-v5.6.0';
+const CACHE_NAME = 'kansai-darkroom-v5.7.0';
 const FONT_CACHE = 'kansai-darkroom-fonts-v1';
 const CORE_ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
-  './ig2026-v56.css',
-  './ig2026-v56.js',
+  './boot-v57.js',
+  './ig2026-v57.css',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png'

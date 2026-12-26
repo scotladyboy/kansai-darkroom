@@ -1,0 +1,93 @@
+/* 旅拍輕暗房 v5.7 - 原生併入樣式補強 */
+
+.cat-pill.ig-cat-pill {
+  border-color: rgba(217, 83, 47, 0.65);
+  color: #f6b494;
+}
+.cat-pill.ig-cat-pill.active {
+  background: #d9532f;
+  border-color: #f07654;
+  color: #ffffff;
+}
+
+.fc-tag.ig26 {
+  background: rgba(217, 83, 47, 0.25);
+  color: #f6b494;
+}
+
+.frame-opt.ig-frame-pill {
+  border-color: rgba(217, 83, 47, 0.55);
+}
+.frame-opt.ig-frame-pill.active {
+  background: #d9532f;
+  border-color: #f07654;
+  color: #ffffff;
+}
+
+/* 裁切水平區橫向捲動支援（原圖 / 3:2 / 4:5 / 3:4 IG / 1:1 / 2格輪播 / 3格輪播） */
+.crop-group.crop-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+.crop-group.crop-scroll::-webkit-scrollbar { display: none; }
+.crop-group.crop-scroll .chip-btn { flex: 0 0 auto; white-space: nowrap; }
+.chip-btn.ig-chip {
+  border-color: rgba(217, 83, 47, 0.55);
+  color: #f6b494;
+}
+.chip-btn.ig-chip.active {
+  background: #d9532f;
+  border-color: #f07654;
+  color: #ffffff;
+}
+
+.ig-safe-toggle-row {
+  margin-bottom: 6px;
+}
+
+/* 2026 IG 3:4 安全線與 2/3 格輪播切線（純預覽，絕不印進成品） */
+.ig-safe-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  overflow: hidden;
+}
+.ig-safe-overlay.hidden { display: none !important; }
+
+.ig-safe-mask-l, .ig-safe-mask-r {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 3.15%;
+  background: rgba(239, 68, 68, 0.30);
+  border-color: rgba(251, 146, 60, 0.92);
+  border-style: dashed;
+  border-width: 0;
+}
+.ig-safe-mask-l { left: 0; border-right-width: 1.5px; }
+.ig-safe-mask-r { right: 0; border-left-width: 1.5px; }
+
+.ig-safe-badge {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(16, 18, 17, 0.88);
+  color: #FDE68A;
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ig-cut-line {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 0;
+  border-left: 2px dashed rgba(253, 224, 71, 0.94);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.72);
+}
