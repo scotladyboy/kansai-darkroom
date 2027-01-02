@@ -161,6 +161,226 @@
     },
 
 
+    // --- 2026 IG 主流濾鏡 (ig2026) ---
+    {
+      id: 'ig_cream',
+      category: 'ig2026',
+      code: 'IG CREAM',
+      label: 'CREAM SOFT / 奶油日常',
+      name: '奶油日常・暖白柔光',
+      accent: '#d9b382',
+      defaultGrain: 10,
+      halation: 0,
+      pastelBloom: 0.14,
+      softMist: 0.14,
+      coarseGrain: false,
+      vignette: 0.04,
+      grade: {
+        lift: 14, contrast: 0.92, sat: 0.88,
+        rGain: 1.04, gGain: 1.02, bGain: 0.94,
+        shR: 10, shG: 6, shB: 0,
+        hiR: 12, hiG: 8, hiB: -4,
+        skinProtect: 0.20,
+        mono: false
+      },
+      tips: [
+        '2026 台韓 IG 最耐看的奶油日常調性：低反差暖白加上輕微柔光，拍咖啡廳桌景、甜點與生活碎片最順眼。',
+        '室內窗邊光線偏冷時直接套用最自然；若現場原本就是黃光，把濾鏡濃度收到 70–80% 才不會過黃。',
+        '搭配「萊卡 EXIF 框（暖白棉紙）」或「沖印相紙」並填上 Spotify 曲名，排版很像日韓咖啡誌。'
+      ]
+    },
+    {
+      id: 'ig_berry',
+      category: 'ig2026',
+      code: 'IG BERRY',
+      label: 'BERRY CLEAN / 韓系清透',
+      name: '韓系清透・高亮透氣',
+      accent: '#7db8c9',
+      defaultGrain: 8,
+      halation: 0,
+      pastelBloom: 0.12,
+      softMist: 0.10,
+      coarseGrain: false,
+      vignette: 0.03,
+      grade: {
+        lift: 17, contrast: 0.94, sat: 0.84,
+        rGain: 0.98, gGain: 1.02, bGain: 1.05,
+        shR: -2, shG: 4, shB: 12,
+        hiR: 4, hiG: 4, hiB: 8,
+        deYellow: 0.18,
+        skinProtect: 0.18,
+        mono: false
+      },
+      tips: [
+        '高亮低飽加上去黃淨白，專攻白砂廣場（平安神宮、上賀茂神社）、雪景與乾淨白牆咖啡廳。',
+        '拍照現場可以比平常多留 1/3 天空或白牆留白，曝光微拉 +0.3 EV，畫面通透感會立刻出來。',
+        '配合「對焦 → 單點景深」把前景杯子或建築邊角輕微虛化，最接近韓系小相機直出。'
+      ]
+    },
+    {
+      id: 'ig_ccd2000',
+      category: 'ig2026',
+      code: 'IG CCD',
+      label: 'DIGI CCD 2000s / 復古',
+      name: '2000s 復古 CCD・直閃感',
+      accent: '#c9a347',
+      defaultGrain: 26,
+      halation: 0.08,
+      pastelBloom: 0.18,
+      softMist: 0.06,
+      coarseGrain: false,
+      vignette: 0.14,
+      grade: {
+        lift: 8, contrast: 1.08, sat: 0.96,
+        rGain: 1.03, gGain: 1.05, bGain: 0.97,
+        shR: -6, shG: 8, shB: 10,
+        hiR: 14, hiG: 10, hiB: -8,
+        mono: false
+      },
+      tips: [
+        '重現千禧年卡片數位機（Canon IXY／Sony Cyber-shot）招牌的微青暗部配暖金亮部，帶一點老機顆粒。',
+        '傍晚藍調、霓虹街角、便利商店門口或車窗隨拍特別對味；不需要構圖太工整反而更有生活味。',
+        '開「日期／印章 → 90s 石英日期章」或切「135 穿孔底片」都有很強的千禧懷舊感。'
+      ]
+    },
+    {
+      id: 'ig_cpm35',
+      category: 'ig2026',
+      code: 'IG CPM35',
+      label: 'DAZZ CPM35 / 懷舊底片',
+      name: 'Dazz 懷舊 CPM35・溫潤日常',
+      accent: '#c76d7c',
+      defaultGrain: 24,
+      halation: 0,
+      pastelBloom: 0.10,
+      softMist: 0.08,
+      coarseGrain: false,
+      vignette: 0.12,
+      grade: {
+        lift: 11, contrast: 1.04, sat: 0.92,
+        rGain: 1.06, gGain: 1.00, bGain: 0.95,
+        shR: 8, shG: 2, shB: 10,
+        hiR: 10, hiG: 6, hiB: -6,
+        skinProtect: 0.14,
+        mono: false
+      },
+      tips: [
+        'IG 上點名率最高的日常萬用底片調：略帶溫潤洋紅與暖調高光，人像氣色跟街頭食物都很討喜。',
+        '陰天或室內暖燈下特別穩，若想再收斂一點紅調，進暗房把色調微調 -6 至 -12 即可。',
+        '很適合搭「135 穿孔底片（照片打黑孔）」或「拼貼印樣」把一整天的街拍串起來。'
+      ]
+    },
+    {
+      id: 'ig_classicneg',
+      category: 'ig2026',
+      code: 'IG C-NEG',
+      label: 'IG CLASSIC NEG / 負片',
+      name: '富士負片 Classic Neg・貴船東寺',
+      accent: '#b84a2c',
+      defaultGrain: 22,
+      halation: 0,
+      pastelBloom: 0,
+      softMist: 0,
+      coarseGrain: false,
+      vignette: 0.17,
+      grade: {
+        lift: 6, contrast: 1.18, sat: 0.90,
+        rGain: 1.07, gGain: 1.01, bGain: 0.96,
+        shR: -10, shG: 8, shB: 10,
+        hiR: 12, hiG: 2, hiB: -6,
+        redShift: 0.12,
+        greenCool: 0.16,
+        sCurveColor: 0.22,
+        mono: false
+      },
+      tips: [
+        '針對 IG 發文再微調克制版的富士負片：青綠深影配鮮明朱紅，拍貴船神社紅獻燈、平安神宮與東寺五重塔必殺。',
+        '陰天或雪天拍建築時，測光拉低 -0.3 EV，朱紅鳥居與深色木造屋簷的層次最紮實。',
+        '若同時切進「暗房 → 裁切水平 → 3:4 IG」，直接滿版呈現神社縱深且個人頁零裁切。'
+      ]
+    },
+    {
+      id: 'ig_cinestill',
+      category: 'ig2026',
+      code: 'IG 800T',
+      label: 'CINESTILL 800T / 紅光暈',
+      name: 'CineStill 800T・雪夜紅光暈',
+      accent: '#e25b36',
+      defaultGrain: 26,
+      halation: 0.68,
+      pastelBloom: 0.10,
+      softMist: 0.06,
+      coarseGrain: false,
+      vignette: 0.19,
+      nightDefaults: { nightLift: 14, highlightRoll: 28, chromaDenoise: 22, sodiumFix: 18 },
+      grade: {
+        lift: 8, contrast: 1.12, sat: 0.95,
+        rGain: 0.94, gGain: 1.02, bGain: 1.12,
+        shR: -12, shG: 8, shB: 20,
+        hiR: 16, hiG: 4, hiB: -8,
+        mono: false
+      },
+      tips: [
+        '內建高光紅橙光暈（Halation）與冷藍陰影：傍晚貴船點燈、梅田梅田巷弄鳥居、車燈與販賣機光點最有電影感。',
+        '拍照時直接點在最亮的燈籠或招牌上測光，讓光暈只在燈源邊緣暈開，避免整片天空過曝死白。',
+        '若現場路燈太黃，切進「暗房 → 夜景救援」再補一點「去黃綠燈」與「高光柔抑」就會乾淨很多。'
+      ]
+    },
+    {
+      id: 'ig_portracold',
+      category: 'ig2026',
+      code: 'IG PORTRA',
+      label: 'PORTRA COLD / 冬日港町',
+      name: '冬日港町 Portra Cold・舞鶴伊根',
+      accent: '#4d7c99',
+      defaultGrain: 20,
+      halation: 0,
+      pastelBloom: 0.08,
+      softMist: 0.06,
+      coarseGrain: false,
+      vignette: 0.11,
+      grade: {
+        lift: 12, contrast: 0.98, sat: 0.80,
+        rGain: 0.96, gGain: 1.00, bGain: 1.07,
+        shR: -6, shG: 4, shB: 16,
+        hiR: 8, hiG: 4, hiB: -2,
+        deYellow: 0.16,
+        mono: false
+      },
+      tips: [
+        '低飽和冷灰藍裡刻意留住一點暖黃室內光：專攻舞鶴吉原入江運河、伊根舟屋與冬日天橋立海景。',
+        '拍黑松號車內窗景或海灣遠景時，搭「2格輪播」或「3格輪播」橫切滑動非常有港町紀錄片氣息。',
+        '陰天水面偏灰時曝光別拉太亮，保持中暗調最能凸顯遠處漁船與木屋的靜謐感。'
+      ]
+    },
+    {
+      id: 'ig_noir',
+      category: 'ig2026',
+      code: 'IG NOIR',
+      label: 'CINEMA NOIR / 暗黑電影',
+      name: '暗黑電影 Noir・高反差冷影',
+      accent: '#4f5d73',
+      defaultGrain: 30,
+      halation: 0.12,
+      pastelBloom: 0,
+      softMist: 0,
+      coarseGrain: false,
+      vignette: 0.26,
+      grade: {
+        lift: 2, contrast: 1.24, sat: 0.52,
+        rGain: 0.96, gGain: 0.97, bGain: 1.04,
+        shR: -4, shG: -2, shB: 14,
+        hiR: 6, hiG: 4, hiB: 0,
+        sCurveColor: 0.26,
+        mono: false
+      },
+      tips: [
+        '低彩度高反差搭冷藍紫深影，保留極克制的顏色而非純黑白，適合雨夜柏油路、鐵道結構與工業感建築。',
+        '把測光對準畫面中唯一的高光面（積水反光、鐵軌、窗光），讓其餘暗部沉進去張力最強。',
+        '搭「135 穿孔底片（照片打黑孔）」或「萊卡 EXIF 框（炭黑底片）」很有獨立攝影集質感。'
+      ]
+    },
+
     // --- 韓系奶霜底片 (korean) ---
     {
       id: 'kr_milk',
@@ -1073,6 +1293,91 @@
         '配「極簡黑體」或「窄版印刷」的「沖印相紙」與「黑膠唱片」炭黑側標非常乾淨。'
       ]
     },
+    {
+      id: 'honcho400',
+      category: 'regional',
+      code: 'HONCHO 400',
+      label: 'HONCHO COOL CYAN / 本町冷青',
+      name: '本町冷青・日系街拍負片',
+      accent: '#5b8287',
+      defaultGrain: 22,
+      halation: 0,
+      pastelBloom: 0,
+      softMist: 0,
+      coarseGrain: false,
+      organicGrain: true,
+      vignette: 0.10,
+      grade: {
+        lift: 11, contrast: 1.02, sat: 0.68,
+        rGain: 0.96, gGain: 1.01, bGain: 0.98,
+        shR: -12, shG: 4, shB: 7,
+        hiR: 5, hiG: 4, hiB: -7,
+        colorMatrix: [
+          0.94, 0.05, 0.01,
+          -0.02, 0.90, 0.12,
+          -0.02, 0.16, 0.86
+        ],
+        hueShift: {
+          blueToCyan: 0.85,
+          greenToOlive: 0.32,
+          redToTerracotta: 0.68
+        },
+        highlightCeiling: {
+          knee: 162,
+          cap: 240,
+          paperWarm: 0.55
+        },
+        mono: false
+      },
+      tips: [
+        '對標富士吉田本町二丁目商店街的冷青街拍負片：低飽和灰青天空配微抬深青炭暗部，雲層與白招牌柔和封頂成淡米白。',
+        '構圖大膽納入頭頂電線、路燈剪影與商店街紅橘遮雨棚，紅橘點綴會在冷青街景裡自然浮現。',
+        '零柔焦與光暈且內建有機銀鹽細顆粒，陰晴天或逆光街景直接直出最耐看，搭「3:4 IG」或「135 穿孔底片」極具日系攝影集氣息。'
+      ]
+    },
+    {
+      id: 'tomare200',
+      category: 'regional',
+      code: 'TOMARE 200',
+      label: 'TOMARE WARM PAPER / 止まれ暖紙',
+      name: '止まれ暖紙・昭和巷弄負片',
+      accent: '#b85038',
+      defaultGrain: 24,
+      halation: 0,
+      pastelBloom: 0,
+      softMist: 0,
+      coarseGrain: false,
+      organicGrain: true,
+      vignette: 0.12,
+      grade: {
+        lift: 9, contrast: 1.04, sat: 0.76,
+        rGain: 1.04, gGain: 1.02, bGain: 0.86,
+        shR: -11, shG: 2, shB: 7,
+        hiR: 10, hiG: 9, hiB: -18,
+        colorMatrix: [
+          0.98, 0.04, -0.02,
+          0.03, 0.95, 0.02,
+          -0.04, 0.12, 0.92
+        ],
+        hueShift: {
+          blueToCyan: 0.78,
+          cyanDesat: 0.72,
+          greenToOlive: 0.85,
+          redToTerracotta: 0.92
+        },
+        highlightCeiling: {
+          knee: 148,
+          cap: 240,
+          paperWarm: 1.48
+        },
+        mono: false
+      },
+      tips: [
+        '對標昭和巷弄「止まれ」暖紙負片：濃郁暖卡其米黃相紙高光封頂、橄欖深松綠樹影與青炭暗部，絕不偏粉橘也不死白。',
+        '刻意拉高磚紅與朱橘分離度，拍止まれ交通牌、紅裙行人、神社鳥居或老店紅暖簾時主體格外立體。',
+        '午後斜陽或微陰巷弄最出片，曝光維持正常或微減 -0.3 EV，可保留柏油路白字與米紙高光的溫潤層次。'
+      ]
+    },
 
     // --- 攝影師藝術風格 (artist) ---
     {
@@ -1489,7 +1794,9 @@
     ticket: '登機證',
     cinema: '電影票根',
     poster: '海報留白',
-    bluenote: 'Blue Note'
+    bluenote: 'Blue Note',
+    sprocket: '135穿孔底片',
+    exif: '萊卡EXIF'
   };
 
   const LS_LAST = 'kd_last_settings_v33';
@@ -1603,6 +1910,20 @@
     bnTitle: '',
     bnArtist: '',
     bnCat: 'BLP 4018',
+    // 135 穿孔底片與萊卡 EXIF 框、IG 3:4 首頁安全線
+    sprocketMode: 'punch',
+    sprocketRed: 'full',
+    spDxBarcode: true,
+    spCode: '',
+    spBrand: 'FUJI',
+    spFrame: '34',
+    spTail: 'H68',
+    spBgm: '',
+    exifTone: 'warm',
+    exifLoc: 'KYOTO · MAIZURU',
+    exifLens: '50mm',
+    exifBgm: '',
+    igSafe34: false,
     // 關西五站向量紀念章
     kansaiStamp: 'none',     // 'none' | 'maizuru' | 'ine' | 'amanohashidate' | 'kifune' | 'kyoto'
     // 互動與系統設定
@@ -1781,6 +2102,20 @@
   const elBnTitleInput = $('bnTitleInput');
   const elBnArtistInput = $('bnArtistInput');
   const elBnCatInput = $('bnCatInput');
+  const elOptSprocketRow = $('optSprocketRow');
+  const elOptExifRow = $('optExifRow');
+  const elFieldsSprocket = $('fieldsSprocket');
+  const elFieldsExif = $('fieldsExif');
+  const elSpDxToggle = $('spDxToggle');
+  const elSpCodeInput = $('spCodeInput');
+  const elSpBrandInput = $('spBrandInput');
+  const elSpFrameInput = $('spFrameInput');
+  const elSpTailInput = $('spTailInput');
+  const elSpBgmInput = $('spBgmInput');
+  const elExifLocInput = $('exifLocInput');
+  const elExifLensInput = $('exifLensInput');
+  const elExifBgmInput = $('exifBgmInput');
+  const elIgSafe34Toggle = $('igSafe34Toggle');
   const elToast = $('toast');
 
   function formatFStop(val) {
@@ -1878,6 +2213,7 @@
       state.cinemaTitle, state.cinemaHall, state.cinemaSeat, state.cinemaTime,
       state.posterTitle, state.posterSub, state.posterNote,
       state.bnTitle, state.bnArtist, state.bnCat,
+      state.spBgm, state.exifLoc, state.exifBgm,
       '西舞鶴伊根舟屋天橋立貴船神社京都古都紀念',
       '極簡古典細明宋體傳承台灣粉圓霞鶩文楷芫荽硬筆細字鋼筆隨性麥克筆'
     ].filter(Boolean).join('');
@@ -1975,7 +2311,8 @@
     'lyricVertical', 'pcDir', 'pcInk', 'collageLayout', 'collageBg', 'ticketDir',
     'ticketFrom', 'ticketTo', 'ticketNo', 'ticketNote',
     'cinemaTheme', 'cinemaDir', 'cinemaHall', 'cinemaSeat', 'cinemaTime',
-    'posterSize', 'posterDir', 'posterTone', 'posterAlign', 'posterGuides', 'bnTheme', 'bnCat', 'kansaiStamp'
+    'posterSize', 'posterDir', 'posterTone', 'posterAlign', 'posterGuides', 'bnTheme', 'bnCat', 'kansaiStamp',
+    'sprocketMode', 'sprocketRed', 'spDxBarcode', 'spBrand', 'spTail', 'exifTone', 'exifLoc', 'exifLens'
   ];
 
   function captureRecipeSnapshot() {
@@ -2226,10 +2563,23 @@
     elBnTitleInput.value = state.bnTitle;
     elBnArtistInput.value = state.bnArtist;
     elBnCatInput.value = state.bnCat;
+    document.querySelectorAll('.seg-btn[data-spmode]').forEach((b) => b.classList.toggle('active', b.dataset.spmode === state.sprocketMode));
+    document.querySelectorAll('.seg-btn[data-spred]').forEach((b) => b.classList.toggle('active', b.dataset.spred === state.sprocketRed));
+    document.querySelectorAll('.seg-btn[data-exiftone]').forEach((b) => b.classList.toggle('active', b.dataset.exiftone === state.exifTone));
+    if (elSpDxToggle) elSpDxToggle.checked = !!state.spDxBarcode;
+    if (elSpCodeInput) elSpCodeInput.value = state.spCode;
+    if (elSpBrandInput) elSpBrandInput.value = state.spBrand;
+    if (elSpFrameInput) elSpFrameInput.value = state.spFrame;
+    if (elSpTailInput) elSpTailInput.value = state.spTail;
+    if (elSpBgmInput) elSpBgmInput.value = state.spBgm;
+    if (elExifLocInput) elExifLocInput.value = state.exifLoc;
+    if (elExifLensInput) elExifLensInput.value = state.exifLens;
+    if (elExifBgmInput) elExifBgmInput.value = state.exifBgm;
+    if (elIgSafe34Toggle) elIgSafe34Toggle.checked = !!state.igSafe34;
     elHapticsToggle.checked = !!state.haptics;
 
     if (state.frame !== 'none') ensureFontReady(state.fontStyle, false);
-    if (state.frame === 'ticket' || state.frame === 'cinema' || state.frame === 'bluenote') ensureFontReady('mono', false);
+    if (state.frame === 'ticket' || state.frame === 'cinema' || state.frame === 'bluenote' || state.frame === 'sprocket' || state.frame === 'exif') ensureFontReady('mono', false);
     if (state.frame === 'postcard') setHandPadOrientation(state.pcDir);
     elAutoBtn.classList.toggle('active', !!state.autoActive);
     updateAutoSceneBadge();
@@ -3103,7 +3453,11 @@
 
     elDirectDownloadBtn.addEventListener('click', () => {
       if (!pendingExport) return;
-      triggerBlobDownload(pendingExport.blob, pendingExport.fileName);
+      if (pendingExport.multiItems && pendingExport.multiItems.length) {
+        pendingExport.multiItems.forEach((it, idx) => setTimeout(() => triggerBlobDownload(it.blob, it.fileName), idx * 320));
+      } else {
+        triggerBlobDownload(pendingExport.blob, pendingExport.fileName);
+      }
       closeExportSheet();
       showToast('已下載至相簿／下載資料夾');
     });
@@ -3111,24 +3465,87 @@
     elNativeShareBtn.addEventListener('click', async () => {
       if (!pendingExport) return;
       try {
-        const file = new File([pendingExport.blob], pendingExport.fileName, { type: 'image/jpeg' });
-        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        const files = (pendingExport.multiItems && pendingExport.multiItems.length)
+          ? pendingExport.multiItems.map((it) => new File([it.blob], it.fileName, { type: 'image/jpeg' }))
+          : [new File([pendingExport.blob], pendingExport.fileName, { type: 'image/jpeg' })];
+        if (navigator.share && (!navigator.canShare || navigator.canShare({ files }))) {
           await navigator.share({
-            files: [file],
+            files,
             title: '旅拍輕暗房沖印成品'
           });
           closeExportSheet();
         } else {
-          triggerBlobDownload(pendingExport.blob, pendingExport.fileName);
+          if (pendingExport.multiItems && pendingExport.multiItems.length) {
+            pendingExport.multiItems.forEach((it, idx) => setTimeout(() => triggerBlobDownload(it.blob, it.fileName), idx * 320));
+          } else {
+            triggerBlobDownload(pendingExport.blob, pendingExport.fileName);
+          }
           closeExportSheet();
         }
       } catch (err) {
         if (err && err.name !== 'AbortError') {
-          triggerBlobDownload(pendingExport.blob, pendingExport.fileName);
+          if (pendingExport.multiItems && pendingExport.multiItems.length) {
+            pendingExport.multiItems.forEach((it, idx) => setTimeout(() => triggerBlobDownload(it.blob, it.fileName), idx * 320));
+          } else {
+            triggerBlobDownload(pendingExport.blob, pendingExport.fileName);
+          }
           closeExportSheet();
         }
       }
     });
+
+    // 135 穿孔底片、萊卡 EXIF 框與 IG 3:4 安全線事件綁定
+    document.querySelectorAll('.seg-btn[data-spmode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(5);
+        document.querySelectorAll('.seg-btn[data-spmode]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.sprocketMode = btn.dataset.spmode;
+        schedulePersistLast();
+        scheduleRender(false);
+      });
+    });
+    document.querySelectorAll('.seg-btn[data-spred]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(5);
+        document.querySelectorAll('.seg-btn[data-spred]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.sprocketRed = btn.dataset.spred;
+        schedulePersistLast();
+        scheduleRender(false);
+      });
+    });
+    if (elSpDxToggle) elSpDxToggle.addEventListener('change', () => { state.spDxBarcode = elSpDxToggle.checked; schedulePersistLast(); scheduleRender(false); });
+    document.querySelectorAll('.seg-btn[data-exiftone]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        haptic(5);
+        document.querySelectorAll('.seg-btn[data-exiftone]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.exifTone = btn.dataset.exiftone;
+        schedulePersistLast();
+        scheduleRender(false);
+      });
+    });
+    [
+      [elSpCodeInput, 'spCode', false], [elSpBrandInput, 'spBrand', true],
+      [elSpFrameInput, 'spFrame', false], [elSpTailInput, 'spTail', true],
+      [elSpBgmInput, 'spBgm', false],
+      [elExifLocInput, 'exifLoc', true], [elExifLensInput, 'exifLens', true], [elExifBgmInput, 'exifBgm', false]
+    ].forEach(([inp, key, persist]) => {
+      if (!inp) return;
+      inp.addEventListener('input', () => {
+        ensureFontReady(state.fontStyle, false);
+        state[key] = inp.value;
+        if (persist) schedulePersistLast();
+        scheduleRender(false);
+      });
+    });
+    if (elIgSafe34Toggle) {
+      elIgSafe34Toggle.addEventListener('change', () => {
+        state.igSafe34 = elIgSafe34Toggle.checked;
+        updateIgGuidesOverlay();
+      });
+    }
 
     elExportBtn.addEventListener('click', exportHighRes);
   }
@@ -3497,6 +3914,42 @@
     }
   }
 
+  // 2026 IG 3:4 首頁安全線與 2/3 格輪播預覽切線（僅預覽疊加，不印進成品）
+  function updateIgGuidesOverlay() {
+    const ov = document.getElementById('igSafeOverlay');
+    if (!ov) return;
+    ov.textContent = '';
+    if (!state.slots[0] || state.comparing) {
+      ov.classList.add('hidden');
+      return;
+    }
+    if (state.crop === 'pano2' || state.crop === 'pano3') {
+      const slides = state.crop === 'pano3' ? 3 : 2;
+      ov.classList.remove('hidden');
+      for (let i = 1; i < slides; i++) {
+        const ln = document.createElement('div');
+        ln.className = 'ig-cut-line';
+        ln.style.left = `${(i / slides) * 100}%`;
+        ov.appendChild(ln);
+      }
+      const badge = document.createElement('div');
+      badge.className = 'ig-safe-badge';
+      badge.textContent = `無縫 ${slides} 格輪播預覽（出片自動切 ${slides} 張）`;
+      ov.appendChild(badge);
+      return;
+    }
+    if (state.igSafe34) {
+      ov.classList.remove('hidden');
+      const mL = document.createElement('div'); mL.className = 'ig-safe-mask-l';
+      const mR = document.createElement('div'); mR.className = 'ig-safe-mask-r';
+      const badge = document.createElement('div'); badge.className = 'ig-safe-badge';
+      badge.textContent = 'IG 3:4 首頁安全區（紅邊於 4:5 縮圖會裁切）';
+      ov.append(mL, mR, badge);
+      return;
+    }
+    ov.classList.add('hidden');
+  }
+
   function selectFrame(frameId) {
     state.frame = frameId;
     document.querySelectorAll('.frame-opt').forEach((b) => {
@@ -3510,7 +3963,7 @@
       document.activeElement.blur();
     }
     if (frameId !== 'none') ensureFontReady(state.fontStyle, false);
-    if (frameId === 'ticket' || frameId === 'cinema' || frameId === 'bluenote') ensureFontReady('mono', false);
+    if (frameId === 'ticket' || frameId === 'cinema' || frameId === 'bluenote' || frameId === 'sprocket' || frameId === 'exif') ensureFontReady('mono', false);
     if (frameId === 'postcard') setHandPadOrientation(state.pcDir);
     if (frameId !== 'poster' && elPosterGuides) {
       elPosterGuides.classList.remove('is-visible');
@@ -3550,6 +4003,8 @@
     elOptCinemaRow.classList.toggle('hidden', f !== 'cinema');
     elOptPosterRow.classList.toggle('hidden', f !== 'poster');
     elOptBlueNoteRow.classList.toggle('hidden', f !== 'bluenote');
+    if (elOptSprocketRow) elOptSprocketRow.classList.toggle('hidden', f !== 'sprocket');
+    if (elOptExifRow) elOptExifRow.classList.toggle('hidden', f !== 'exif');
     elOptSimpleHint.classList.toggle('hidden', f !== 'film35');
 
     const noTextFields = (f === 'none' || f === 'film35');
@@ -3563,6 +4018,8 @@
     elFieldsCinema.classList.toggle('hidden', f !== 'cinema');
     elFieldsPoster.classList.toggle('hidden', f !== 'poster');
     elFieldsBlueNote.classList.toggle('hidden', f !== 'bluenote');
+    if (elFieldsSprocket) elFieldsSprocket.classList.toggle('hidden', f !== 'sprocket');
+    if (elFieldsExif) elFieldsExif.classList.toggle('hidden', f !== 'exif');
 
     const hasExtras = state.slots.slice(1).some((s) => s && !s.isClone);
     elClearCollageBtn.classList.toggle('hidden', !hasExtras);
@@ -3611,6 +4068,7 @@
       else if (film.category === 'fx') tagHtml = '<span class="fc-tag fx">FX</span>';
       else if (film.category === 'riso') tagHtml = '<span class="fc-tag riso">RISO</span>';
       else if (film.category === 'korean') tagHtml = '<span class="fc-tag kr">KR</span>';
+      else if (film.category === 'ig2026') tagHtml = '<span class="fc-tag ig26">IG26</span>';
       btn.innerHTML = `<div class="fc-top"><span class="fc-code">${film.code}</span>${tagHtml}</div><span class="fc-name">${film.name}</span>`;
       btn.addEventListener('click', () => selectFilm(film.id));
       elFilmWheel.appendChild(btn);
@@ -3678,6 +4136,9 @@
     } else if (film.category === 'riso') {
       elTipsKicker.textContent = 'RISOGRAPH / 孔版雙色疊印小抄';
       elTipsFilmHeading.textContent = '這組雙色孔版怎麼拍最出片';
+    } else if (film.category === 'ig2026') {
+      elTipsKicker.textContent = 'IG 2026 TREND / 2026 IG 主流濾鏡小抄';
+      elTipsFilmHeading.textContent = '這捲 2026 IG 濾鏡怎麼拍最出片';
     } else if (film.category === 'korean') {
       elTipsKicker.textContent = 'KOREAN FILM / 韓系奶霜小抄';
       elTipsFilmHeading.textContent = '這捲韓系通透底片怎麼拍最對味';
@@ -4804,6 +5265,7 @@
         collageRects: []
       };
       updateFocusOverlayVisual();
+      updateIgGuidesOverlay();
       return;
     }
 
@@ -4846,6 +5308,7 @@
 
     lastLayoutMeta = composed.meta;
     updateFocusOverlayVisual();
+    updateIgGuidesOverlay();
     if (state.posterDragging) {
       updatePosterGuidesOverlay(false);
     }
@@ -5093,6 +5556,57 @@
     }
   }
 
+  // 預烘烤 256×256 無縫有機銀鹽顆粒貼圖（延遲單例快取，僅於宣告 organicGrain 之濾鏡啟用）
+  let organicGrainTile = null;
+  function getOrganicGrainTile() {
+    if (organicGrainTile) return organicGrainTile;
+    const SIZE = 256;
+    const total = SIZE * SIZE;
+    const raw = new Float32Array(total);
+    let s = 2654435761 | 0;
+    for (let i = 0; i < total; i++) {
+      s = (s * 1664525 + 1013904223) | 0;
+      const u1 = ((s >>> 16) & 0xff) / 255;
+      s = (s * 1664525 + 1013904223) | 0;
+      const u2 = ((s >>> 16) & 0xff) / 255;
+      s = (s * 1664525 + 1013904223) | 0;
+      const u3 = ((s >>> 16) & 0xff) / 255;
+      raw[i] = (u1 + u2 + u3) - 1.5;
+    }
+    const tile = new Float32Array(total);
+    let sum = 0;
+    for (let y = 0; y < SIZE; y++) {
+      const ym = ((y - 1) & 255) << 8;
+      const y0 = y << 8;
+      const yp = ((y + 1) & 255) << 8;
+      for (let x = 0; x < SIZE; x++) {
+        const xm = (x - 1) & 255;
+        const xp = (x + 1) & 255;
+        // 無縫環繞 3×3 有機銀鹽群聚核心 [1,2,1; 2,5,2; 1,2,1] / 17
+        const blurred = (
+          raw[ym | xm] + 2 * raw[ym | x] + raw[ym | xp] +
+          2 * raw[y0 | xm] + 5 * raw[y0 | x] + 2 * raw[y0 | xp] +
+          raw[yp | xm] + 2 * raw[yp | x] + raw[yp | xp]
+        ) / 17;
+        const v = blurred * 0.72 + raw[y0 | x] * 0.28;
+        tile[y0 | x] = v;
+        sum += v;
+      }
+    }
+    const mean = sum / total;
+    let sqSum = 0;
+    for (let i = 0; i < total; i++) {
+      tile[i] -= mean;
+      sqSum += tile[i] * tile[i];
+    }
+    const invStd = 0.58 / Math.max(0.001, Math.sqrt(sqSum / total));
+    for (let i = 0; i < total; i++) {
+      tile[i] = clamp(tile[i] * invStd, -1.5, 1.5);
+    }
+    organicGrainTile = tile;
+    return organicGrainTile;
+  }
+
   function gradeSingleCanvas(sourceCanvas, cropOverride, fx, fy, applyFocus, slotAnalysis) {
     const geoCanvas = applyGeometry(sourceCanvas, cropOverride, state.straighten / 10, fx, fy);
     const w = geoCanvas.width;
@@ -5132,6 +5646,8 @@
     if (needClarity || needChromaDn) {
       const blurred = makeFastBlur(geoCanvas, needChromaDn ? 6 : 10);
       blurData = blurred.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+      blurred.width = 0;
+      blurred.height = 0;
     }
 
     const expMul = Math.pow(2, state.exposure / 65);
@@ -5150,6 +5666,19 @@
     const vigAmt = clamp(film.vignette * intensity + (state.vignette / 100) * 0.42, 0, 0.72);
 
     const g = film.grade;
+    const colorMatrix = g.colorMatrix || null;
+    const hueShift = g.hueShift || null;
+    const hiCeil = g.highlightCeiling || null;
+    const hcKnee = hiCeil ? hiCeil.knee : 0;
+    const hcWarm = hiCeil ? (hiCeil.paperWarm || 0) : 0;
+    const hcCapR = hiCeil ? hiCeil.cap : 255;
+    const hcCapG = hiCeil ? (hiCeil.cap - hcWarm * 2.5) : 255;
+    const hcCapB = hiCeil ? (hiCeil.cap - hcWarm * 26.0) : 255;
+    const hcHeadR = Math.max(1, hcCapR - hcKnee);
+    const hcHeadG = Math.max(1, hcCapG - hcKnee);
+    const hcHeadB = Math.max(1, hcCapB - hcKnee);
+    const organicTile = film.organicGrain ? getOrganicGrainTile() : null;
+    const isHiResGrain = w >= 1600 || h >= 1600;
     const invW = 1 / w;
     const invH = 1 / h;
 
@@ -5416,11 +5945,73 @@
               }
             }
 
+            if (colorMatrix) {
+              // 選用 3×3 底片染料交互串擾矩陣（純乘加運算，僅宣告時啟用）
+              const nr = fr * colorMatrix[0] + fg * colorMatrix[1] + fb * colorMatrix[2];
+              const ng = fr * colorMatrix[3] + fg * colorMatrix[4] + fb * colorMatrix[5];
+              const nb = fr * colorMatrix[6] + fg * colorMatrix[7] + fb * colorMatrix[8];
+              fr = nr; fg = ng; fb = nb;
+            }
+
             if (g.sat !== 1) {
               const l2 = 0.299 * fr + 0.587 * fg + 0.114 * fb;
               fr = l2 + (fr - l2) * g.sat;
               fg = l2 + (fg - l2) * g.sat;
               fb = l2 + (fb - l2) * g.sat;
+            }
+
+            if (hueShift) {
+              // 選用快速色相扇區偏移（純 RGB 扇區加減乘，零色彩空間轉換）
+              if (hueShift.blueToCyan && fb > fr && fb > fg) {
+                const bDom = clamp((fb - Math.max(fr, fg)) / 255, 0, 1) * hueShift.blueToCyan;
+                fr -= bDom * 44;
+                fg += bDom * 46;
+                fb -= bDom * 110;
+              }
+              if (hueShift.cyanDesat && fg > fr && fb > fr) {
+                // 選用亮藍／青天空柔和去飽與藍通道收斂，讓晴天藍空融入暖米紙調
+                const cLum = 0.299 * fr + 0.587 * fg + 0.114 * fb;
+                const cDom = clamp((Math.min(fg, fb) - fr) / 255, 0, 1);
+                const hiBoost = 0.55 + 0.45 * clamp(cLum / 255, 0, 1);
+                const pull = clamp(cDom * hueShift.cyanDesat * 2.2 * hiBoost, 0, 0.72);
+                fr += (cLum - fr) * pull * 0.92;
+                fg += (cLum - fg) * pull * 0.78;
+                fb += (cLum - fb) * pull * 1.18;
+              }
+              if (hueShift.greenToOlive && fg > fr && fg > fb) {
+                const gDom = clamp((fg - Math.max(fr, fb)) / 255, 0, 1) * hueShift.greenToOlive;
+                fr += gDom * 76;
+                fg -= gDom * 54;
+                fb -= gDom * 68;
+              }
+              if (hueShift.redToTerracotta && fr > fg && fr > fb) {
+                const rDom = clamp((fr - Math.max(fg, fb)) / 255, 0, 1) * hueShift.redToTerracotta;
+                fr += rDom * 62;
+                fg += rDom * 26;
+                fb -= rDom * 52;
+              }
+            }
+
+            if (hiCeil) {
+              // 選用霧面紙感高光封頂（L4 平滑軟肩封頂於 ~236–242 ＋ 等比暖米白 R≈G>B）
+              if (fr > hcKnee) {
+                const d = fr - hcKnee;
+                const s = d / hcHeadR;
+                const s2 = s * s;
+                fr = hcKnee + d / Math.sqrt(Math.sqrt(1 + s2 * s2));
+              }
+              if (fg > hcKnee) {
+                const d = fg - hcKnee;
+                const s = d / hcHeadG;
+                const s2 = s * s;
+                fg = hcKnee + d / Math.sqrt(Math.sqrt(1 + s2 * s2));
+              }
+              if (fb > hcKnee) {
+                const d = fb - hcKnee;
+                const s = d / hcHeadB;
+                const s2 = s * s;
+                fb = hcKnee + d / Math.sqrt(Math.sqrt(1 + s2 * s2));
+              }
             }
           }
 
@@ -5447,10 +6038,14 @@
           }
         }
 
-        // 11. 單色銀鹽底片顆粒
+        // 11. 單色銀鹽底片顆粒（選用 256×256 有機銀鹽貼圖或既有單像素／粗顆粒路徑）
         if (grainAmt > 0.1) {
           let rnd;
-          if (coarseRow) {
+          if (organicTile) {
+            const g1 = organicTile[((y & 255) << 8) | (x & 255)];
+            const g2 = organicTile[((((y >> 1) + 73) & 255) << 8) | (((x >> 1) + 137) & 255)];
+            rnd = isHiResGrain ? (g1 * 0.42 + g2 * 0.58) : (g1 * 0.64 + g2 * 0.36);
+          } else if (coarseRow) {
             rnd = coarseRow[x >> 1];
           } else {
             seed = (seed * 1664525 + 1013904223) | 0;
@@ -5735,6 +6330,10 @@
         return applyKansaiStampIfAny(wrapPosterNegativeSpace(gradedMain, film));
       case 'bluenote':
         return applyKansaiStampIfAny(wrapBlueNoteCover(gradedMain, film));
+      case 'sprocket':
+        return applyKansaiStampIfAny(wrapSprocket135Frame(gradedMain, film));
+      case 'exif':
+        return applyKansaiStampIfAny(wrapLeicaExifFrame(gradedMain, film));
       default: {
         // 純圖無框：複製快取底圖再蓋日期章（避免汙染快取）
         const out = document.createElement('canvas');
@@ -5762,7 +6361,7 @@
     let cw = sw, ch = sh;
 
     if (cropMode !== 'orig') {
-      const ratios = { '3:2': 3 / 2, '4:5': 4 / 5, '1:1': 1 };
+      const ratios = { '3:2': 3 / 2, '4:5': 4 / 5, '3:4': 3 / 4, '1:1': 1, 'pano2': 8 / 5, 'pano3': 12 / 5 };
       let targetRatio = ratios[cropMode] || (sw / sh);
       if (cropMode === '3:2' && sh > sw) targetRatio = 2 / 3;
       const curRatio = sw / sh;
@@ -8271,6 +8870,335 @@
   }
 
   // =========================================================
+  // 9B. 135 穿孔底片相紙（照片打黑孔／仿舊黑框）與萊卡 EXIF 相紙框
+  // =========================================================
+  function fillRoundedRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+
+  // 繪製底片邊緣真實感 DX 光學條碼（帶微弱乳白暖暈，避免生硬純白）
+  function drawFilmEdgeDxBarcode(ctx, x, y, w, h, seedVal, inkFill, glowCol) {
+    if (w < 8 || h < 4) return;
+    let s = seedVal | 0;
+    const unit = Math.max(1.5, h * 0.16);
+    let cx = x;
+    ctx.save();
+    ctx.fillStyle = inkFill;
+    ctx.shadowColor = glowCol;
+    ctx.shadowBlur = Math.max(1.5, h * 0.14);
+
+    let stepIdx = 0;
+    while (cx < x + w - unit * 1.2) {
+      s = (s * 1664525 + 1013904223) | 0;
+      const r0 = (s >>> 24) & 0xff;
+      const bw = Math.min(((r0 % 2 === 0) ? 1.55 : 0.95) * unit, x + w - cx);
+      const isTall = (stepIdx % 3 !== 1);
+      const bh = isTall ? h : h * 0.56;
+      const by = y;
+      ctx.fillRect(cx, by, bw, bh);
+      if (!isTall && (r0 & 4)) {
+        ctx.fillRect(cx, y + h * 0.68, bw, h * 0.30);
+      }
+      cx += bw + unit * (r0 & 1 ? 0.95 : 0.65);
+      stepIdx++;
+    }
+    ctx.restore();
+  }
+
+  function wrapSprocket135Frame(photoCanvas, film) {
+    const pw = photoCanvas.width;
+    const ph = photoCanvas.height;
+    const isPunch = state.sprocketMode !== 'dark';
+
+    const bandH = isPunch
+      ? Math.max(36, Math.round(Math.min(ph * 0.158, pw * 0.185)))
+      : Math.max(38, Math.round(Math.min(ph * 0.135, pw * 0.165)));
+    const sidePad = isPunch ? 0 : Math.max(10, Math.round(Math.min(pw, ph) * 0.022));
+
+    const outW = isPunch ? pw : pw + sidePad * 2;
+    const outH = isPunch ? ph : ph + bandH * 2;
+
+    const out = document.createElement('canvas');
+    out.width = outW;
+    out.height = outH;
+    const ctx = out.getContext('2d');
+
+    const photoX = sidePad;
+
+    if (isPunch) {
+      // 模式 A：照片打黑孔（穿孔全幅曝光，照片滿版延伸穿過齒孔）
+      ctx.drawImage(photoCanvas, 0, 0);
+
+      const topVig = ctx.createLinearGradient(0, 0, 0, bandH * 1.08);
+      topVig.addColorStop(0, 'rgba(20, 10, 8, 0.56)');
+      topVig.addColorStop(0.55, 'rgba(24, 12, 10, 0.24)');
+      topVig.addColorStop(1, 'rgba(24, 12, 10, 0)');
+      ctx.fillStyle = topVig;
+      ctx.fillRect(0, 0, outW, bandH * 1.08);
+
+      const botVig = ctx.createLinearGradient(0, outH, 0, outH - bandH * 1.08);
+      botVig.addColorStop(0, 'rgba(20, 10, 8, 0.58)');
+      botVig.addColorStop(0.55, 'rgba(24, 12, 10, 0.25)');
+      botVig.addColorStop(1, 'rgba(24, 12, 10, 0)');
+      ctx.fillStyle = botVig;
+      ctx.fillRect(0, outH - bandH * 1.08, outW, bandH * 1.08);
+    } else {
+      // 模式 B：仿舊黑框（真實炭黑膠捲片基＋微顆粒）
+      fillPaperTexture(ctx, outW, outH, '#12100f', 7);
+      ctx.drawImage(photoCanvas, sidePad, bandH);
+      ctx.strokeStyle = 'rgba(220, 206, 182, 0.08)';
+      ctx.lineWidth = Math.max(1, Math.min(pw, ph) * 0.0014);
+      ctx.strokeRect(sidePad, bandH, pw, ph);
+    }
+
+    const holeH = Math.max(12, Math.round(bandH * 0.43));
+    const holeW = Math.max(9, Math.round(holeH * 0.72));
+    const pitch = Math.max(holeW + 10, Math.round(holeW * 2.28));
+    const holeR = Math.max(2, Math.round(holeW * 0.24));
+
+    const topHoleY = Math.round(bandH * 0.38);
+    const botHoleY = outH - Math.round(bandH * 0.38) - holeH;
+
+    if (state.sprocketRed !== 'off') {
+      const redAlpha = state.sprocketRed === 'subtle' ? 0.30 : 0.62;
+      const drawRedStreak = (centerY) => {
+        const halfT = holeH * 0.42;
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const g = ctx.createLinearGradient(0, centerY - halfT, 0, centerY + halfT);
+        g.addColorStop(0, 'rgba(255, 24, 72, 0)');
+        g.addColorStop(0.32, `rgba(255, 32, 78, ${(redAlpha * 0.72).toFixed(3)})`);
+        g.addColorStop(0.50, `rgba(255, 42, 88, ${redAlpha.toFixed(3)})`);
+        g.addColorStop(0.68, `rgba(255, 32, 78, ${(redAlpha * 0.72).toFixed(3)})`);
+        g.addColorStop(1, 'rgba(255, 24, 72, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, centerY - halfT, outW, halfT * 2);
+        const hMod = ctx.createLinearGradient(0, 0, outW, 0);
+        hMod.addColorStop(0, 'rgba(255, 60, 90, 0.22)');
+        hMod.addColorStop(0.28, 'rgba(255, 20, 60, 0.04)');
+        hMod.addColorStop(0.52, 'rgba(255, 55, 92, 0.25)');
+        hMod.addColorStop(0.78, 'rgba(255, 20, 60, 0.05)');
+        hMod.addColorStop(1, 'rgba(255, 48, 84, 0.20)');
+        ctx.fillStyle = hMod;
+        ctx.fillRect(0, centerY - halfT * 0.55, outW, halfT * 1.1);
+        ctx.restore();
+      };
+      drawRedStreak(topHoleY + holeH * 0.5);
+      drawRedStreak(botHoleY + holeH * 0.5);
+    }
+
+    const numHoles = Math.ceil(outW / pitch) + 1;
+    const totalSpan = (numHoles - 1) * pitch + holeW;
+    const startX = Math.round((outW - totalSpan) / 2);
+
+    const drawHoleRow = (yPos) => {
+      for (let i = 0; i < numHoles; i++) {
+        const hx = startX + i * pitch;
+        if (hx + holeW < -4 || hx > outW + 4) continue;
+        ctx.save();
+        fillRoundedRectPath(ctx, hx, yPos, holeW, holeH, holeR);
+        if (isPunch) {
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+          ctx.shadowBlur = Math.max(1.5, holeW * 0.09);
+          ctx.fillStyle = '#070606';
+          ctx.fill();
+          ctx.shadowBlur = 0;
+          ctx.strokeStyle = 'rgba(25, 16, 14, 0.55)';
+          ctx.lineWidth = Math.max(0.8, holeW * 0.04);
+          ctx.stroke();
+        } else {
+          const hg = ctx.createRadialGradient(
+            hx + holeW * 0.5, yPos + holeH * 0.48, holeW * 0.08,
+            hx + holeW * 0.5, yPos + holeH * 0.5, holeH * 0.72
+          );
+          hg.addColorStop(0, '#dbd4c5');
+          hg.addColorStop(0.68, '#ccc4b4');
+          hg.addColorStop(1, '#b6ae9d');
+          ctx.fillStyle = hg;
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(28, 22, 18, 0.45)';
+          ctx.lineWidth = Math.max(1, holeW * 0.055);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    };
+    drawHoleRow(topHoleY);
+    drawHoleRow(botHoleY);
+
+    const filmCodeRaw = resolveTextField(state.spCode, '');
+    const filmCode = (filmCodeRaw || film.code.replace(/^IG\s+/i, '') || 'S-400').toUpperCase();
+    const brandTxt = resolveTextField(state.spBrand, 'FUJI').toUpperCase();
+    const frameRaw = resolveTextField(state.spFrame, '');
+    const frameNum = parseInt(frameRaw, 10) || Math.max(2, state.frameCount || 34);
+    const prevA = `${Math.max(1, frameNum - 1)}A`;
+    const curN = String(frameNum);
+    const curA = `${frameNum}A`;
+    const tailTxt = resolveTextField(state.spTail, 'H68').toUpperCase();
+    const bgmTxt = resolveTextField(state.spBgm, '');
+
+    const inkWarm = 'rgba(232, 221, 198, 0.87)';
+    const inkStrong = 'rgba(240, 232, 214, 0.92)';
+    const glowWarm = 'rgba(228, 162, 82, 0.48)';
+
+    const topTextY = Math.round(topHoleY * 0.54);
+    const fSmall = Math.max(9, Math.round(bandH * 0.195));
+    const fBig = Math.max(12, Math.round(bandH * 0.275));
+
+    ctx.save();
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = glowWarm;
+    ctx.shadowBlur = Math.max(2, bandH * 0.07);
+
+    const topItems = [
+      { x: 0.065, txt: filmCode, big: false },
+      { x: 0.225, txt: prevA, big: false },
+      { x: 0.370, txt: brandTxt, big: false },
+      { x: 0.515, txt: curN, big: true },
+      { x: 0.660, txt: filmCode, big: false },
+      { x: 0.805, txt: curA, big: false },
+      { x: 0.945, txt: tailTxt, big: false }
+    ];
+    topItems.forEach((it) => {
+      if (!it.txt) return;
+      ctx.fillStyle = it.big ? inkStrong : inkWarm;
+      ctx.font = makeFontStr(it.big ? 700 : 600, it.big ? fBig : fSmall, true);
+      ctx.textAlign = 'center';
+      drawSpacedText(ctx, it.txt, outW * it.x, topTextY, (it.big ? fBig : fSmall) * 0.08, outW * 0.15);
+    });
+    ctx.restore();
+
+    const botZoneTop = botHoleY + holeH + Math.max(2, Math.round(bandH * 0.05));
+    const botZoneH = Math.max(10, outH - botZoneTop - Math.max(2, Math.round(bandH * 0.05)));
+    const botCenterY = botZoneTop + botZoneH * 0.52;
+
+    if (state.spDxBarcode) {
+      drawFilmEdgeDxBarcode(ctx, outW * 0.015, botZoneTop, outW * 0.155, botZoneH, 1021 + frameNum, inkWarm, glowWarm);
+      drawFilmEdgeDxBarcode(ctx, outW * 0.275, botZoneTop, outW * 0.195, botZoneH, 2049 + frameNum, inkWarm, glowWarm);
+      drawFilmEdgeDxBarcode(ctx, outW * 0.555, botZoneTop, outW * 0.205, botZoneH, 3087 + frameNum, inkWarm, glowWarm);
+      drawFilmEdgeDxBarcode(ctx, outW * 0.855, botZoneTop, outW * 0.130, botZoneH, 4123 + frameNum, inkWarm, glowWarm);
+    }
+
+    ctx.save();
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.shadowColor = glowWarm;
+    ctx.shadowBlur = Math.max(2, bandH * 0.07);
+
+    ctx.fillStyle = inkWarm;
+    ctx.font = makeFontStr(600, fSmall, true);
+    drawSpacedText(ctx, `→${prevA}`, outW * 0.222, botCenterY, fSmall * 0.05, outW * 0.11);
+
+    ctx.fillStyle = inkStrong;
+    ctx.font = makeFontStr(700, fBig, true);
+    drawSpacedText(ctx, curN, outW * 0.515, botCenterY, fBig * 0.06, outW * 0.09);
+
+    ctx.fillStyle = inkWarm;
+    ctx.font = makeFontStr(600, fSmall, true);
+    drawSpacedText(ctx, `→${curA}`, outW * 0.808, botCenterY, fSmall * 0.05, outW * 0.11);
+    ctx.restore();
+
+    if (bgmTxt) {
+      const fMeta = getActiveFont();
+      const bgmSize = Math.max(10, Math.round(Math.min(outW, outH) * 0.020));
+      ctx.save();
+      ctx.font = makeFontStr(fMeta.weightSub, bgmSize, false);
+      ctx.fillStyle = 'rgba(235, 226, 206, 0.88)';
+      ctx.shadowColor = 'rgba(10, 8, 6, 0.72)';
+      ctx.shadowBlur = Math.max(3, bgmSize * 0.35);
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'bottom';
+      const bgmY = (isPunch ? botHoleY : bandH + ph) - Math.max(6, Math.round(bandH * 0.12));
+      drawSpacedText(ctx, bgmTxt, outW - Math.max(14, Math.round(outW * 0.032)), bgmY, bgmSize * 0.05, outW * 0.62);
+      ctx.restore();
+    }
+
+    const safeTop = bandH;
+    const safeH = isPunch ? Math.max(1, outH - bandH * 2) : ph;
+    maybeStampInRect(ctx, photoX, safeTop, pw, safeH);
+
+    return {
+      canvas: out,
+      meta: { canvasW: outW, canvasH: outH, photoRect: { x: photoX, y: safeTop, w: pw, h: safeH }, collageRects: [] }
+    };
+  }
+
+  function wrapLeicaExifFrame(photoCanvas, film) {
+    const pw = photoCanvas.width;
+    const ph = photoCanvas.height;
+    const base = Math.min(pw, ph);
+    const fMeta = getActiveFont();
+    const isDark = state.exifTone === 'dark';
+
+    const padSide = Math.round(base * 0.048);
+    const padTop = Math.round(base * 0.046);
+    const padBot = Math.round(base * 0.145);
+
+    const out = document.createElement('canvas');
+    out.width = pw + padSide * 2;
+    out.height = ph + padTop + padBot;
+    const ctx = out.getContext('2d');
+
+    fillPaperTexture(ctx, out.width, out.height, isDark ? '#151616' : '#f2efe7', isDark ? 5 : 6);
+    ctx.drawImage(photoCanvas, padSide, padTop);
+    maybeStampInRect(ctx, padSide, padTop, pw, ph);
+
+    ctx.strokeStyle = isDark ? 'rgba(235, 228, 214, 0.12)' : 'rgba(28, 26, 22, 0.10)';
+    ctx.lineWidth = Math.max(1, base * 0.0014);
+    ctx.strokeRect(padSide, padTop, pw, ph);
+
+    const locTxt = resolveTextField(state.exifLoc, 'KYOTO · JAPAN');
+    const lensTxt = resolveTextField(state.exifLens, '50mm');
+    const dateStr = formatPaperDate(state.dateText);
+    const subLeft = [lensTxt, film.code, dateStr].filter(Boolean).join(' · ');
+    const bgmTxt = resolveTextField(state.exifBgm, '');
+
+    const titleSz = Math.max(11, Math.round(base * 0.023));
+    const subSz = Math.max(9, Math.round(base * 0.0155));
+    const y1 = padTop + ph + padBot * 0.38;
+    const y2 = padTop + ph + padBot * 0.72;
+
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = isDark ? '#eae4d8' : '#1c1e21';
+    ctx.font = makeFontStr(fMeta.weightTitle, titleSz, false);
+    if (locTxt) drawSpacedText(ctx, locTxt, padSide, y1, titleSz * fMeta.trackTitle * 0.7, pw * 0.56);
+
+    ctx.fillStyle = isDark ? '#989388' : '#6c6a63';
+    ctx.font = makeFontStr(500, subSz, true);
+    drawSpacedText(ctx, subLeft, padSide, y2, subSz * 0.08, pw * 0.72);
+
+    if (bgmTxt) {
+      ctx.textAlign = 'right';
+      ctx.fillStyle = isDark ? '#e69467' : '#b54a28';
+      ctx.font = makeFontStr(fMeta.weightSub, Math.max(10, Math.round(base * 0.018)), false);
+      drawSpacedText(ctx, bgmTxt, out.width - padSide, y1, subSz * 0.06, pw * 0.44);
+    }
+
+    const dotR = Math.max(3, Math.round(base * 0.0052));
+    ctx.fillStyle = '#c83b23';
+    ctx.beginPath();
+    ctx.arc(out.width - padSide - dotR, y2, dotR, 0, Math.PI * 2);
+    ctx.fill();
+
+    return {
+      canvas: out,
+      meta: { canvasW: out.width, canvasH: out.height, photoRect: { x: padSide, y: padTop, w: pw, h: ph }, collageRects: [] }
+    };
+  }
+
+  // =========================================================
   // 10. 關西五站向量紀念章素材庫（舞鶴／伊根／天橋立／貴船／京都）
   // =========================================================
   const KANSAI_STAMPS = {
@@ -8466,6 +9394,26 @@
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
+  // 無縫 2/3 格輪播切片匯出（純本機 Canvas 切片並立即釋放記憶體）
+  async function exportSeamlessCarousel(fullCanvas, slides, film) {
+    const sw = Math.round(fullCanvas.width / slides);
+    const sh = fullCanvas.height;
+    const stampClean = formatPaperDate(state.dateText).replace(/\./g, '');
+    const items = [];
+    for (let i = 0; i < slides; i++) {
+      const sl = document.createElement('canvas');
+      sl.width = sw;
+      sl.height = sh;
+      sl.getContext('2d').drawImage(fullCanvas, i * sw, 0, sw, sh, 0, 0, sw, sh);
+      const blob = await new Promise((res) => sl.toBlob((b) => res(b), 'image/jpeg', 0.93));
+      sl.width = 0; sl.height = 0;
+      if (blob) {
+        items.push({ blob, fileName: `Darkroom_${film.id}_slide${i + 1}of${slides}_${stampClean}.jpg` });
+      }
+    }
+    return { items, sw, sh };
+  }
+
   function exportHighRes() {
     if (!state.slots[0]) return;
     haptic([12, 24, 18]);
@@ -8477,9 +9425,10 @@
         const isCollage = state.frame === 'collage';
         const effCrop = isCollage ? 'orig' : state.crop;
         const hiMainAuto = state.autoActive ? ensureSlotAutoAnalysis(state.slots[0]) : null;
-        const hiMainBase = createResizedCanvas(state.slots[0].source, isCollage ? 1500 : 2400);
+        const hiMaxEdge = isCollage ? 1500 : (effCrop === 'pano3' ? 3240 : effCrop === 'pano2' ? 2160 : 2400);
+        const hiMainBase = createResizedCanvas(state.slots[0].source, hiMaxEdge);
         const hiGradedMain = gradeSingleCanvas(hiMainBase, effCrop, state.mainFx, state.mainFy, true, hiMainAuto);
-        hiMainBase.width = 1; hiMainBase.height = 1;
+        hiMainBase.width = 0; hiMainBase.height = 0;
 
         const hiGradedSlots = [hiGradedMain, null, null, null];
         if (isCollage) {
@@ -8489,7 +9438,7 @@
               const slAuto = state.autoActive ? ensureSlotAutoAnalysis(sl) : null;
               const b = createResizedCanvas(sl.source, 1300);
               hiGradedSlots[i] = gradeSingleCanvas(b, 'orig', 0.5, 0.5, false, slAuto);
-              b.width = 1; b.height = 1;
+              b.width = 0; b.height = 0;
             }
           }
         }
@@ -8500,12 +9449,47 @@
         state.isDraft = prevDraft;
         for (let i = 0; i < hiGradedSlots.length; i++) {
           if (hiGradedSlots[i] && hiGradedSlots[i] !== result.canvas) {
-            hiGradedSlots[i].width = 1;
-            hiGradedSlots[i].height = 1;
+            hiGradedSlots[i].width = 0;
+            hiGradedSlots[i].height = 0;
           }
         }
 
+        if ((effCrop === 'pano2' || effCrop === 'pano3') && !isCollage) {
+          const slides = effCrop === 'pano3' ? 3 : 2;
+          const filmNow = getActiveFilm();
+          exportSeamlessCarousel(result.canvas, slides, filmNow).then(({ items, sw, sh }) => {
+            result.canvas.width = 0;
+            result.canvas.height = 0;
+            elExportBtn.disabled = false;
+            if (!items.length) { showToast('切片匯出失敗'); return; }
+            state.frameCount = state.frameCount > 1 ? state.frameCount - 1 : 27;
+            localStorage.setItem('kd_frame_counter', String(state.frameCount));
+            elFrameCounter.textContent = String(state.frameCount).padStart(2, '0');
+            pendingExport = { blob: items[0].blob, fileName: items[0].fileName, multiItems: items };
+            let canMultiShare = false;
+            try {
+              const fArr = items.map((it) => new File([it.blob], it.fileName, { type: 'image/jpeg' }));
+              canMultiShare = !!(navigator.share && (!navigator.canShare || navigator.canShare({ files: fArr })));
+            } catch (_) {}
+            if (canMultiShare) {
+              const kb = Math.round(items.reduce((a, b) => a + b.blob.size, 0) / 1024);
+              elExportMetaTitle.textContent = `無縫 ${slides} 格輪播（每格 ${sw}×${sh} · 共 ${kb} KB）`;
+              elNativeShareBtn.classList.remove('hidden');
+              elExportSheet.classList.remove('hidden');
+              elExportSheet.setAttribute('aria-hidden', 'false');
+            } else {
+              items.forEach((it, idx) => setTimeout(() => triggerBlobDownload(it.blob, it.fileName), idx * 320));
+              showToast(`沖印完成，已下載 ${slides} 張無縫輪播切片`);
+            }
+          });
+          return;
+        }
+
+        const outW = result.canvas.width;
+        const outH = result.canvas.height;
         result.canvas.toBlob((blob) => {
+          result.canvas.width = 0;
+          result.canvas.height = 0;
           elExportBtn.disabled = false;
           if (!blob) {
             showToast('匯出失敗，請再試一次');
@@ -8532,7 +9516,7 @@
 
           if (canNativeShare) {
             const kb = Math.round(blob.size / 1024);
-            elExportMetaTitle.textContent = `${result.canvas.width}×${result.canvas.height} · ${kb} KB`;
+            elExportMetaTitle.textContent = `${outW}×${outH} · ${kb} KB`;
             elNativeShareBtn.classList.remove('hidden');
             elExportSheet.classList.remove('hidden');
             elExportSheet.setAttribute('aria-hidden', 'false');
@@ -8550,9 +9534,7 @@
   }
 
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
   initUI();
