@@ -2124,6 +2124,11 @@
     return `f/${f.toFixed(1)}`;
   }
 
+  function parseFStopToSlider(fNum) {
+    const f = clamp(fNum, 1.2, 8.0);
+    return clamp(Math.round(100 * Math.log(f / 8.0) / Math.log(1.2 / 8.0)), 0, 100);
+  }
+
   const sliderMap = [
     ['slExposure', 'valExposure', 'exposure', (v) => `${v > 0 ? '+' : ''}${v}`],
     ['slHighlights', 'valHighlights', 'highlights', (v) => `${v > 0 ? '+' : ''}${v}`],
@@ -2591,14 +2596,101 @@
   // =========================================================
   // 介面初始化與事件綁定
   // =========================================================
+  let activeSliderDrag = false;
   let draftReleaseTimer = null;
   function triggerSliderUpdate() {
     schedulePersistLast();
     scheduleRender(true);
     clearTimeout(draftReleaseTimer);
-    draftReleaseTimer = setTimeout(() => {
+    if (!activeSliderDrag) {
+      draftReleaseTimer = setTimeout(() => {
+        scheduleRender(false);
+      }, 140);
+    }
+  }
+
+  function bindSliderDragLifecycle(sl) {
+    const onStart = () => {
+      activeSliderDrag = true;
+      clearTimeout(draftReleaseTimer);
+    };
+    const onEnd = () => {
+      if (!activeSliderDrag) return;
+      activeSliderDrag = false;
+      clearTimeout(draftReleaseTimer);
       scheduleRender(false);
-    }, 170);
+    };
+    sl.addEventListener('pointerdown', onStart, { passive: true });
+    sl.addEventListener('pointerup', onEnd, { passive: true });
+    sl.addEventListener('pointercancel', onEnd, { passive: true });
+    sl.addEventListener('touchend', onEnd, { passive: true });
+    sl.addEventListener('touchcancel', onEnd, { passive: true });
+  }
+
+  // 滑桿右側數值點擊原地直輸（支援正負數、水平角度小數與光圈值反推）
+  function bindDirectValueInput(sliderEl, valEl, opts) {
+    if (!sliderEl || !valEl) return;
+    valEl.classList.add('editable-val');
+    valEl.setAttribute('role', 'button');
+    valEl.setAttribute('tabindex', '0');
+    valEl.setAttribute('title', '點擊直接輸入數值');
+
+    const openEditor = () => {
+      if (valEl.dataset.editing === '1') return;
+      valEl.dataset.editing = '1';
+      haptic(4);
+
+      const inp = document.createElement('input');
+      inp.type = 'number';
+      inp.step = opts.step || 'any';
+      inp.inputMode = 'decimal';
+      inp.className = 'mono-val-input';
+      inp.setAttribute('aria-label', opts.ariaLabel || '輸入數值');
+      inp.value = opts.getEditValue();
+
+      valEl.classList.add('hidden');
+      valEl.insertAdjacentElement('afterend', inp);
+      inp.focus();
+      inp.select();
+
+      let closed = false;
+      const finish = (apply) => {
+        if (closed) return;
+        closed = true;
+        const raw = inp.value.trim();
+        inp.remove();
+        valEl.classList.remove('hidden');
+        delete valEl.dataset.editing;
+        if (apply && raw !== '') {
+          const parsed = Number(raw);
+          if (Number.isFinite(parsed)) {
+            opts.applyValue(parsed);
+          }
+        }
+      };
+
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          finish(true);
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          finish(false);
+        }
+      });
+      inp.addEventListener('blur', () => finish(true));
+    };
+
+    valEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openEditor();
+    });
+    valEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEditor();
+      }
+    });
   }
 
   function initUI() {
@@ -2699,12 +2791,40 @@
     });
 
     // 濾鏡濃度
+    bindSliderDragLifecycle(elIntensitySlider);
     elIntensitySlider.addEventListener('input', () => {
       state.intensity = Number(elIntensitySlider.value);
       elIntensityVal.textContent = `${state.intensity}%`;
       triggerSliderUpdate();
     });
-    elIntensitySlider.addEventListener('change', () => scheduleRender(false));
+    elIntensitySlider.addEventListener('change', () => {
+      activeSliderDrag = false;
+      clearTimeout(draftReleaseTimer);
+      scheduleRender(false);
+    });
+    bindDirectValueInput(elIntensitySlider, elIntensityVal, {
+      ariaLabel: '濾鏡濃度',
+      step: '1',
+      getEditValue: () => String(state.intensity),
+      applyValue: (num) => {
+        const clamped = clamp(Math.round(num), Number(elIntensitySlider.min), Number(elIntensitySlider.max));
+        state.intensity = clamped;
+        elIntensitySlider.value = String(clamped);
+        elIntensityVal.textContent = `${clamped}%`;
+        schedulePersistLast();
+        scheduleRender(false);
+      }
+    });
+
+    // 全域保險：手指移出滑桿軌道放開時仍立即觸發精細補繪
+    const endGlobalSliderDrag = () => {
+      if (!activeSliderDrag) return;
+      activeSliderDrag = false;
+      clearTimeout(draftReleaseTimer);
+      scheduleRender(false);
+    };
+    window.addEventListener('pointerup', endGlobalSliderDrag, { passive: true });
+    window.addEventListener('pointercancel', endGlobalSliderDrag, { passive: true });
 
     // 智慧場景一鍵校正（點擊開關；長按或在取景器銘牌點擊可切換 氛圍優先／白優先）
     let autoLongTimer = null;
@@ -2821,10 +2941,11 @@
       scheduleRender(false);
     });
 
-    // 所有滑桿（拉動時跑縮圖快預覽，放開補清晰版）
+    // 所有滑桿（拖曳期間鎖定極速草稿預覽，放開即補清晰版；點擊數值可原地直輸）
     sliderMap.forEach(([slId, valId, key, fmt]) => {
       const sl = $(slId);
       const valEl = $(valId);
+      bindSliderDragLifecycle(sl);
       sl.addEventListener('input', () => {
         state[key] = Number(sl.value);
         valEl.textContent = fmt(state[key]);
@@ -2832,8 +2953,36 @@
         triggerSliderUpdate();
       });
       sl.addEventListener('change', () => {
+        activeSliderDrag = false;
         clearTimeout(draftReleaseTimer);
         scheduleRender(false);
+      });
+      bindDirectValueInput(sl, valEl, {
+        ariaLabel: key,
+        step: (key === 'straighten' || key === 'focusAperture') ? '0.1' : '1',
+        getEditValue: () => {
+          if (key === 'straighten') return (state.straighten / 10).toFixed(1);
+          if (key === 'focusAperture') return formatFStop(state.focusAperture).replace(/^f\//, '');
+          return String(state[key]);
+        },
+        applyValue: (num) => {
+          const minV = Number(sl.min);
+          const maxV = Number(sl.max);
+          let nextVal;
+          if (key === 'straighten') {
+            nextVal = clamp(Math.round(num * 10), minV, maxV);
+          } else if (key === 'focusAperture') {
+            nextVal = parseFStopToSlider(num);
+          } else {
+            nextVal = clamp(Math.round(num), minV, maxV);
+          }
+          state[key] = nextVal;
+          sl.value = String(nextVal);
+          valEl.textContent = fmt(nextVal);
+          if (key === 'focusAngle') updateFocusOverlayVisual();
+          schedulePersistLast();
+          scheduleRender(false);
+        }
       });
     });
 
@@ -2843,6 +2992,7 @@
         haptic(6);
         document.querySelectorAll('.chip-btn[data-crop]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
         state.crop = btn.dataset.crop;
         state.mainFx = 0.5;
         state.mainFy = 0.5;
@@ -4175,7 +4325,7 @@
     return {
       source: imgObj,
       preview: createResizedCanvas(imgObj, isMain ? 1080 : 720),
-      scrub: createResizedCanvas(imgObj, isMain ? 460 : 340),
+      scrub: createResizedCanvas(imgObj, isMain ? 320 : 240),
       fx: 0.5,
       fy: 0.5,
       exifHour: exifHour !== undefined ? exifHour : null,
@@ -4207,6 +4357,8 @@
         try { oldMain.source.close(); } catch (_) {}
       }
       state.slots[0] = makeSlotEntry(imgObj, true, exifMeta.exifHour);
+      opticalPassCache.key = '';
+      opticalPassCache.pixels = null;
       // 清除舊的 clone 副格（保留使用者自己裝的副圖）
       for (let i = 1; i < 4; i++) {
         if (state.slots[i] && state.slots[i].isClone) state.slots[i] = null;
@@ -5241,8 +5393,9 @@
   let queuedDraft = false;
   function scheduleRender(isDraft) {
     if (!state.slots[0]) return;
-    queuedDraft = isDraft;
-    if (rafId) cancelAnimationFrame(rafId);
+    // 單幀合併排程：不 cancelAnimationFrame，避免高頻觸控拖曳時造成畫面飢餓掉幀
+    queuedDraft = !!isDraft;
+    if (rafId) return;
     rafId = requestAnimationFrame(() => {
       rafId = null;
       renderPreview(queuedDraft);
@@ -5305,6 +5458,10 @@
       elCanvas.height = composed.canvas.height;
     }
     elCanvas.getContext('2d').drawImage(composed.canvas, 0, 0);
+    if (composed.canvas !== gradedCache.main) {
+      composed.canvas.width = 0;
+      composed.canvas.height = 0;
+    }
 
     lastLayoutMeta = composed.meta;
     updateFocusOverlayVisual();
@@ -5607,6 +5764,12 @@
     return organicGrainTile;
   }
 
+  // 階段 0 智慧一級光學像素快取（僅快取預覽／草稿解析度，開啟自動時拖曳暗房滑桿 0ms 複用）
+  const opticalPassCache = {
+    key: '',
+    pixels: null
+  };
+
   function gradeSingleCanvas(sourceCanvas, cropOverride, fx, fy, applyFocus, slotAnalysis) {
     const geoCanvas = applyGeometry(sourceCanvas, cropOverride, state.straighten / 10, fx, fy);
     const w = geoCanvas.width;
@@ -5626,11 +5789,6 @@
       ? computeFilmSynergy(film, intensity, effAnalysis)
       : null;
     const userVib = state.vibrance / 100;
-    if (synergy || Math.abs(userVib) > 0.005) {
-      applySmartOpticalPass(data, w, h, synergy, userVib, state.isDraft);
-      // 寫回畫布以利後續夜景暗部降噪／清晰度模糊與光暈讀取正確的一級光學結果
-      ctx.putImageData(imgData, 0, 0);
-    }
 
     // 夜景參數採 Math.max 合併（防智慧夜景與夜景底片雙重疊加）
     const autoNp = (synergy && synergy.nightWeight > 0.20) ? synergy.nightParams : null;
@@ -5641,6 +5799,33 @@
 
     const needClarity = Math.abs(state.clarity) > 0;
     const needChromaDn = effChromaDenoise > 0;
+
+    if (synergy || Math.abs(userVib) > 0.005) {
+      const canCacheOpt = w <= 1200 && h <= 1200;
+      const optKey = canCacheOpt
+        ? [
+            state.photoVersion, w, h, cropOverride || 'orig',
+            fx !== undefined ? fx.toFixed(3) : '0.500',
+            fy !== undefined ? fy.toFixed(3) : '0.500',
+            state.straighten, state.isDraft ? 'd' : 'p',
+            state.autoActive ? 1 : 0, state.autoWbMode, state.autoSceneOverride,
+            film.id, intensity.toFixed(3), state.vibrance
+          ].join('|')
+        : '';
+      if (canCacheOpt && opticalPassCache.key === optKey && opticalPassCache.pixels && opticalPassCache.pixels.length === data.length) {
+        data.set(opticalPassCache.pixels);
+      } else {
+        applySmartOpticalPass(data, w, h, synergy, userVib, state.isDraft);
+        if (canCacheOpt) {
+          opticalPassCache.key = optKey;
+          opticalPassCache.pixels = new Uint8ClampedArray(data);
+        }
+      }
+      // 僅在需要清晰度或暗部降噪模糊取樣時才先回寫畫布，減少拖曳期 GPU 上傳
+      if (needClarity || needChromaDn) {
+        ctx.putImageData(imgData, 0, 0);
+      }
+    }
 
     let blurData = null;
     if (needClarity || needChromaDn) {
